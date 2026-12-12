@@ -1,0 +1,218 @@
+{
+  "case_id": "case_36",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-16",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_02"
+      },
+      "summary": "Loaded brief for campaign_02",
+      "source_ids": [
+        "campaign_02"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_36"
+      },
+      "summary": "Retrieved 1 scopes",
+      "source_ids": [
+        "scope_1379"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-12-16"
+      },
+      "summary": "Retrieved 0 active ad limits at cutoff",
+      "source_ids": []
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-12-16"
+      },
+      "summary": "Retrieved 2 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_2372",
+        "delivery_2373"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "net_value"
+      },
+      "summary": "Computed 2 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_1379"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 2464,
+      "output_tokens": 411,
+      "estimated_cost_usd": 0.000308,
+      "latency_ms": 2153.9
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_36",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_1379"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_1379"
+        },
+        "spend_usd": 1340.64,
+        "qualifying_outcomes": 280,
+        "primary": {
+          "name": "net_value",
+          "value": 4819.36,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 3.61,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true,
+          "numerator": 42,
+          "denominator": 1162
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_1379"
+        },
+        "spend_usd": 1340.64,
+        "qualifying_outcomes": 224,
+        "primary": {
+          "name": "net_value",
+          "value": 4259.36,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 3.85,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 728
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_11",
+        "element": "ad_copy",
+        "proposed_change": "Incorporate urgency phrasing similar to ad_09 or peer assets to improve conversion efficiency.",
+        "reference": "ad_09",
+        "reason": "ad_09 achieved higher net value contribution per dollar and qualifying outcomes under the same scope.",
+        "source_id": "ad_09"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_09",
+          "ad_11"
+        ],
+        "varied": [
+          "ad_variant_id"
+        ],
+        "held_fixed": [
+          "scope_id",
+          "budget_usd",
+          "platform",
+          "channel"
+        ],
+        "finding": null,
+        "decision_rule": "Select the variant that yields higher net value contribution while keeping late_gift_fulfillment_rate <= 6.0%.",
+        "estimated_cost_usd": 125.0,
+        "available_for_test_usd": 0.0,
+        "fits_budget": false,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_36",
+        "detail": "Objective net_value (net_fulfilled_featured_apple_unit); budget $125; cutoff 2026-12-16; secondary late_gift_fulfillment_rate <= 6.0%."
+      },
+      {
+        "source_id": "scope_1379",
+        "detail": "Eligible placement in Twin Cities (Instagram/instagram_feed, iOS). cap $125."
+      },
+      {
+        "source_id": "delivery_2372",
+        "detail": "ad_09 ran in scope_1379 on 2026-12-01; spend $1340.64, 103491 impressions, 3537 clicks."
+      },
+      {
+        "source_id": "delivery_2373",
+        "detail": "ad_11 ran in scope_1379 on 2026-12-01; spend $1340.64, 82667 impressions, 1967 clicks."
+      },
+      {
+        "source_id": "outcome-report_4980",
+        "detail": "Qualifying outcome net_fulfilled_featured_apple_unit=280 for delivery_2372 (reported 2026-12-06)."
+      },
+      {
+        "source_id": "outcome-report_4982",
+        "detail": "Qualifying outcome net_fulfilled_featured_apple_unit=224 for delivery_2373 (reported 2026-12-06)."
+      },
+      {
+        "source_id": "secondary-report_2383",
+        "detail": "late_gift_fulfillment_rate was 42 of 1162 over 3 days for delivery_2372."
+      },
+      {
+        "source_id": "secondary-report_2384",
+        "detail": "late_gift_fulfillment_rate was 28 of 728 over 3 days for delivery_2373."
+      }
+    ],
+    "rationale": "Ad_09 is funded for the final $125 block because it delivers superior net value contribution ($4,819.36 vs $4,259.36) and higher qualifying outcomes while comfortably meeting the late gift fulfillment limit of 3.61%. No variants are blocked since all active options meet compliance requirements. Unallocated budget is $0.0 as the deterministic baseline fully allocates the block to ad_09."
+  }
+}

@@ -1,0 +1,235 @@
+{
+  "case_id": "case_497",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-08",
+  "mode": "deterministic-offline",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_24"
+      },
+      "summary": "Loaded brief for campaign_24",
+      "source_ids": [
+        "campaign_24"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_497"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_581",
+        "scope_582"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-02-08"
+      },
+      "summary": "Retrieved 0 active ad limits at cutoff",
+      "source_ids": []
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-02-08"
+      },
+      "summary": "Retrieved 3 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_1200",
+        "delivery_1198",
+        "delivery_1199"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_113",
+          "ad_114"
+        ]
+      },
+      "summary": "Inspected 2 local image/video creatives",
+      "source_ids": [
+        "ad_113",
+        "ad_114"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_581"
+      ]
+    }
+  ],
+  "llm_calls": [],
+  "warnings": [
+    "LLM semantic pass failed, using deterministic fallback: LLM call failed after 4 attempts: Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+  ],
+  "plan": {
+    "case_id": "case_497",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_581"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_582"
+        },
+        "spend_usd": 850.56,
+        "qualifying_outcomes": 200,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.25,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 9.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 54,
+          "denominator": 600
+        }
+      },
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_581"
+        },
+        "spend_usd": 680.48,
+        "qualifying_outcomes": 152,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.48,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 80,
+          "denominator": 800
+        }
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_581"
+        },
+        "spend_usd": 680.48,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.08,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 40,
+          "denominator": 500
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_497",
+        "detail": "Objective cost_per_outcome (verified_first_published_working_project); budget $145; cutoff 2026-02-08; secondary post_publish_verification_failure_rate <= 10.0%."
+      },
+      {
+        "source_id": "scope_581",
+        "detail": "Eligible placement in Northeast (LinkedIn/linkedin_feed, iOS). no cap."
+      },
+      {
+        "source_id": "scope_582",
+        "detail": "Ineligible placement in West Coast (LinkedIn/linkedin_feed, Android). no cap."
+      },
+      {
+        "source_id": "delivery_1200",
+        "detail": "ad_113 ran in scope_582 on 2025-09-13; spend $850.56, 40085 impressions, 1025 clicks."
+      },
+      {
+        "source_id": "delivery_1198",
+        "detail": "ad_113 ran in scope_581 on 2025-09-25; spend $680.48, 49519 impressions, 1382 clicks."
+      },
+      {
+        "source_id": "delivery_1199",
+        "detail": "ad_114 ran in scope_581 on 2025-09-25; spend $680.48, 41851 impressions, 832 clicks."
+      },
+      {
+        "source_id": "outcome-report_2510",
+        "detail": "Qualifying outcome verified_first_published_working_project=200 for delivery_1200 (reported 2025-09-17)."
+      },
+      {
+        "source_id": "outcome-report_2506",
+        "detail": "Qualifying outcome verified_first_published_working_project=152 for delivery_1198 (reported 2025-09-29)."
+      },
+      {
+        "source_id": "outcome-report_2508",
+        "detail": "Qualifying outcome verified_first_published_working_project=112 for delivery_1199 (reported 2025-09-29)."
+      },
+      {
+        "source_id": "secondary-report_1269",
+        "detail": "post_publish_verification_failure_rate was 54 of 600 over 3 days for delivery_1200."
+      },
+      {
+        "source_id": "secondary-report_1268",
+        "detail": "post_publish_verification_failure_rate was 40 of 500 over 3 days for delivery_1199."
+      },
+      {
+        "source_id": "secondary-report_1267",
+        "detail": "post_publish_verification_failure_rate was 80 of 800 over 3 days for delivery_1198."
+      }
+    ],
+    "rationale": "Evaluated 3 ad-placement cohorts as of 2026-02-08: 3 passed post_publish_verification_failure_rate <= 10.0%, 0 failed the secondary constraint, and 0 remain pending/unavailable. Allocated $145.0 to the strongest qualifying placements within caps and held $0.0 unallocated."
+  }
+}

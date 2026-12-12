@@ -1,0 +1,228 @@
+{
+  "case_id": "case_67",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-19",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_26"
+      },
+      "summary": "Loaded brief for campaign_26",
+      "source_ids": [
+        "campaign_26"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_67"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_349",
+        "scope_350"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-06-19"
+      },
+      "summary": "Retrieved 0 active ad limits at cutoff",
+      "source_ids": []
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-06-19"
+      },
+      "summary": "Retrieved 3 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_843",
+        "delivery_844",
+        "delivery_845"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "net_value"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_349"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 2377,
+      "output_tokens": 167,
+      "estimated_cost_usd": 0.000228,
+      "latency_ms": 1150.1
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_67",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_349"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_349"
+        },
+        "spend_usd": 958.08,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "net_value",
+          "value": 2401.92,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 5.74,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 488
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_349"
+        },
+        "spend_usd": 958.08,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "net_value",
+          "value": 3745.92,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 6.32,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 190
+        }
+      },
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_350"
+        },
+        "spend_usd": 958.08,
+        "qualifying_outcomes": 200,
+        "primary": {
+          "name": "net_value",
+          "value": 7441.92,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 5.47,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 14,
+          "denominator": 256
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_67",
+        "detail": "Objective net_value (retained_eligible_coastal_collection_order); budget $155; cutoff 2026-06-19; secondary coastal_collection_return_rate <= 8.0%."
+      },
+      {
+        "source_id": "scope_349",
+        "detail": "Eligible placement in New York (Instagram/instagram_feed, iOS). cap $155."
+      },
+      {
+        "source_id": "scope_350",
+        "detail": "Ineligible placement in Osaka (Instagram/instagram_feed, Android). no cap."
+      },
+      {
+        "source_id": "delivery_843",
+        "detail": "ad_123 ran in scope_349 on 2026-05-31; spend $958.08, 75144 impressions, 2093 clicks."
+      },
+      {
+        "source_id": "delivery_844",
+        "detail": "ad_124 ran in scope_349 on 2026-05-31; spend $958.08, 48637 impressions, 882 clicks."
+      },
+      {
+        "source_id": "delivery_845",
+        "detail": "ad_123 ran in scope_350 on 2026-05-31; spend $958.08, 62157 impressions, 1327 clicks."
+      },
+      {
+        "source_id": "outcome-report_1696",
+        "detail": "Qualifying outcome retained_eligible_coastal_collection_order=80 for delivery_843 (reported 2026-06-10)."
+      },
+      {
+        "source_id": "outcome-report_1695",
+        "detail": "Qualifying outcome retained_eligible_coastal_collection_order=112 for delivery_844 (reported 2026-06-08)."
+      },
+      {
+        "source_id": "outcome-report_1698",
+        "detail": "Qualifying outcome retained_eligible_coastal_collection_order=200 for delivery_845 (reported 2026-06-08)."
+      },
+      {
+        "source_id": "secondary-report_912",
+        "detail": "coastal_collection_return_rate was 28 of 488 over 7 days for delivery_843."
+      },
+      {
+        "source_id": "secondary-report_914",
+        "detail": "coastal_collection_return_rate was 14 of 256 over 7 days for delivery_845."
+      },
+      {
+        "source_id": "secondary-report_913",
+        "detail": "coastal_collection_return_rate was 12 of 190 over 7 days for delivery_844."
+      }
+    ],
+    "rationale": "The discrepancy between orders placed and final results is accounted for by product returns, which are tracked and verified against the 8.0% return rate limit. The next $155 is fully allocated to ad_124 in scope_349 based on deterministic baseline allocation guidelines, yielding zero unallocated budget. Both active variants (ad_123 and ad_124) meet the secondary return rate threshold within the eligible US New York Instagram feed scope."
+  }
+}

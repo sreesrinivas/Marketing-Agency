@@ -1,0 +1,263 @@
+{
+  "case_id": "case_217",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-29",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_28"
+      },
+      "summary": "Loaded brief for campaign_28",
+      "source_ids": [
+        "campaign_28"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_217"
+      },
+      "summary": "Retrieved 3 scopes",
+      "source_ids": [
+        "scope_1171",
+        "scope_1172",
+        "scope_1173"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-08-29"
+      },
+      "summary": "Retrieved 0 active ad limits at cutoff",
+      "source_ids": []
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-08-29"
+      },
+      "summary": "Retrieved 4 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_2088",
+        "delivery_2089",
+        "delivery_2086",
+        "delivery_2087"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 4 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_1172"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 2637,
+      "output_tokens": 190,
+      "estimated_cost_usd": 0.000255,
+      "latency_ms": 12369.4
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_217",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1172"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_1173"
+        },
+        "spend_usd": 608.76,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.44,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 400
+        }
+      },
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1171"
+        },
+        "spend_usd": 488.16,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "unavailable",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": null,
+          "numerator": null,
+          "denominator": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1172"
+        },
+        "spend_usd": 516.88,
+        "qualifying_outcomes": 72,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.18,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 8.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 16,
+          "denominator": 192
+        }
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_1172"
+        },
+        "spend_usd": 516.88,
+        "qualifying_outcomes": 56,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.23,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 16,
+          "denominator": 208
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_217",
+        "detail": "Objective cost_per_outcome (verified_first_sandbox_campaign_published); budget $120; cutoff 2026-08-29; secondary first_sandbox_publish_failure_rate <= 10.0%."
+      },
+      {
+        "source_id": "scope_1171",
+        "detail": "Ineligible placement in Texas (Facebook/facebook_feed, web). no cap."
+      },
+      {
+        "source_id": "scope_1172",
+        "detail": "Eligible placement in Texas (Facebook/facebook_feed, web). cap $120."
+      },
+      {
+        "source_id": "scope_1173",
+        "detail": "Ineligible placement in New York (Facebook/facebook_feed, web). no cap."
+      },
+      {
+        "source_id": "delivery_2088",
+        "detail": "ad_132 ran in scope_1173 on 2026-07-21; spend $608.76, 43215 impressions, 998 clicks."
+      },
+      {
+        "source_id": "delivery_2089",
+        "detail": "ad_131 ran in scope_1171 on 2026-07-28; spend $488.16, 43884 impressions, 1012 clicks."
+      },
+      {
+        "source_id": "delivery_2086",
+        "detail": "ad_131 ran in scope_1172 on 2026-08-18; spend $516.88, 41460 impressions, 576 clicks."
+      },
+      {
+        "source_id": "delivery_2087",
+        "detail": "ad_132 ran in scope_1172 on 2026-08-18; spend $516.88, 31623 impressions, 743 clicks."
+      },
+      {
+        "source_id": "outcome-report_4387",
+        "detail": "Qualifying outcome verified_first_sandbox_campaign_published=112 for delivery_2088 (reported 2026-07-25)."
+      },
+      {
+        "source_id": "outcome-report_4383",
+        "detail": "Qualifying outcome verified_first_sandbox_campaign_published=72 for delivery_2086 (reported 2026-08-22)."
+      },
+      {
+        "source_id": "outcome-report_4385",
+        "detail": "Qualifying outcome verified_first_sandbox_campaign_published=56 for delivery_2087 (reported 2026-08-22)."
+      },
+      {
+        "source_id": "secondary-report_2139",
+        "detail": "first_sandbox_publish_failure_rate was 32 of 400 over 3 days for delivery_2088."
+      },
+      {
+        "source_id": "secondary-report_2137",
+        "detail": "first_sandbox_publish_failure_rate was 16 of 192 over 3 days for delivery_2086."
+      },
+      {
+        "source_id": "secondary-report_2138",
+        "detail": "first_sandbox_publish_failure_rate was 16 of 208 over 3 days for delivery_2087."
+      }
+    ],
+    "rationale": "The past campaign report from scope_1173 provides a usable benchmark with an outcome cost of $5.44 and a valid failure rate of 8.0%. Based on deterministic allocation, the entire $120.00 budget is allocated to ad_131 in scope_1172, which meets the success criteria with a confirmed cost per outcome of $7.18 and an 8.33% failure rate. No unallocated budget remains, and no further creative edits or tests are proposed since the deterministic baseline fully satisfies the campaign brief."
+  }
+}

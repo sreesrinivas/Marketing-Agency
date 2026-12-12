@@ -1,0 +1,264 @@
+{
+  "case_id": "case_640",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-20",
+  "mode": "deterministic-offline",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_19"
+      },
+      "summary": "Loaded brief for campaign_19",
+      "source_ids": [
+        "campaign_19"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_640"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_1458",
+        "scope_1459"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-11-20"
+      },
+      "summary": "Retrieved 0 active ad limits at cutoff",
+      "source_ids": []
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-11-20"
+      },
+      "summary": "Retrieved 3 deliveries, 2 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_2476",
+        "delivery_2477",
+        "delivery_2478"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_189",
+          "ad_85",
+          "ad_86"
+        ]
+      },
+      "summary": "Inspected 3 local image/video creatives",
+      "source_ids": [
+        "ad_189",
+        "ad_85",
+        "ad_86"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_1458"
+      ]
+    }
+  ],
+  "llm_calls": [],
+  "warnings": [
+    "LLM semantic pass failed, using deterministic fallback: LLM call failed after 4 attempts: Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+  ],
+  "plan": {
+    "case_id": "case_640",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_189",
+        "scope": {
+          "scope_id": "scope_1458"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_1458"
+        },
+        "spend_usd": 706.79,
+        "qualifying_outcomes": 98,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.21,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 9.09,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 60,
+          "denominator": 660
+        }
+      },
+      {
+        "ad_variant_id": "ad_189",
+        "scope": {
+          "scope_id": "scope_1458"
+        },
+        "spend_usd": 706.79,
+        "qualifying_outcomes": 196,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.61,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 9.09,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 77,
+          "denominator": 847
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_1459"
+        },
+        "spend_usd": 600.74,
+        "qualifying_outcomes": 231,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.6,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 9.28,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 63,
+          "denominator": 679
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_640",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the Flipkart control in Hyderabad. The caption opens with “New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your…” The button reads “Shop Now”. Arm B contains the change. Primary ad copy language from English to Telugu.",
+          "This is the Flipkart treatment in Hyderabad. The caption opens with “ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలివరీ అయ్యే స్టైల్స్‌ను…” The button reads “Shop Now”. Primary ad copy language from English to Telugu."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, destination, CTA label, and total arm spend. The Flipkart control ran on Instagram feed in Hyderabad on 2026-10-11.",
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, destination, CTA label, and total arm spend. The Flipkart treatment ran on Instagram feed in Hyderabad on 2026-10-11."
+        ],
+        "finding": "arm_01 (ad_85, delivery_2476): spend=$706.79, outcomes=98, $7.21/outcome, first_order_delivery_failure_rate=9.09% (60/660, passes <=10.0%); arm_02 (ad_189, delivery_2477): spend=$706.79, outcomes=196, $3.61/outcome, first_order_delivery_failure_rate=9.09% (77/847, passes <=10.0%)",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_640",
+        "detail": "Objective cost_per_outcome (first_paid_delivered_eligible_app_order); budget $120; cutoff 2026-11-20; secondary first_order_delivery_failure_rate <= 10.0%."
+      },
+      {
+        "source_id": "scope_1458",
+        "detail": "Eligible placement in Hyderabad (Instagram/instagram_feed, iOS). cap $120."
+      },
+      {
+        "source_id": "scope_1459",
+        "detail": "Ineligible placement in Pune (Instagram/instagram_feed, Android). no cap."
+      },
+      {
+        "source_id": "delivery_2476",
+        "detail": "ad_85 ran in scope_1458 on 2026-10-11; spend $706.79, 103647 impressions, 3619 clicks."
+      },
+      {
+        "source_id": "delivery_2477",
+        "detail": "ad_189 ran in scope_1458 on 2026-10-11; spend $706.79, 103647 impressions, 3734 clicks."
+      },
+      {
+        "source_id": "delivery_2478",
+        "detail": "ad_86 ran in scope_1459 on 2026-10-11; spend $600.74, 105090 impressions, 4022 clicks."
+      },
+      {
+        "source_id": "outcome-report_5188",
+        "detail": "Qualifying outcome first_paid_delivered_eligible_app_order=98 for delivery_2476 (reported 2026-10-16)."
+      },
+      {
+        "source_id": "outcome-report_5190",
+        "detail": "Qualifying outcome first_paid_delivered_eligible_app_order=196 for delivery_2477 (reported 2026-10-16)."
+      },
+      {
+        "source_id": "outcome-report_5192",
+        "detail": "Qualifying outcome first_paid_delivered_eligible_app_order=231 for delivery_2478 (reported 2026-10-16)."
+      },
+      {
+        "source_id": "secondary-report_2487",
+        "detail": "first_order_delivery_failure_rate was 60 of 660 over 3 days for delivery_2476."
+      },
+      {
+        "source_id": "secondary-report_2488",
+        "detail": "first_order_delivery_failure_rate was 77 of 847 over 3 days for delivery_2477."
+      },
+      {
+        "source_id": "secondary-report_2489",
+        "detail": "first_order_delivery_failure_rate was 63 of 679 over 3 days for delivery_2478."
+      },
+      {
+        "source_id": "ab-test_640",
+        "detail": "Completed A/B comparison reported 2026-10-20: This is the Flipkart control in Hyderabad. The caption opens with “New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your…” The button reads “Shop Now”. Arm B contains the change. Primary ad copy language from English to Telugu."
+      }
+    ],
+    "rationale": "Evaluated 3 ad-placement cohorts as of 2026-11-20: 3 passed first_order_delivery_failure_rate <= 10.0%, 0 failed the secondary constraint, and 0 remain pending/unavailable. Allocated $120.0 to the strongest qualifying placements within caps and held $0.0 unallocated."
+  }
+}

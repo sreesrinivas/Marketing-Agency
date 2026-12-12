@@ -1,0 +1,249 @@
+{
+  "case_id": "case_124",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-04",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_24"
+      },
+      "summary": "Loaded brief for campaign_24",
+      "source_ids": [
+        "campaign_24"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_124"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_381",
+        "scope_382"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-02-04"
+      },
+      "summary": "Retrieved 1 active ad limits at cutoff",
+      "source_ids": [
+        "ad-limit_83"
+      ]
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-02-04"
+      },
+      "summary": "Retrieved 3 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_895",
+        "delivery_893",
+        "delivery_894"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_113",
+          "ad_114"
+        ]
+      },
+      "summary": "Inspected 2 local image/video creatives",
+      "source_ids": [
+        "ad_113",
+        "ad_114"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$73.0",
+      "source_ids": [
+        "scope_381"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 3921,
+      "output_tokens": 162,
+      "estimated_cost_usd": 0.000343,
+      "latency_ms": 12263.8
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_124",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_381"
+        },
+        "allocation_usd": 72.0
+      }
+    ],
+    "unallocated_budget_usd": 73.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_382"
+        },
+        "spend_usd": 191.55,
+        "qualifying_outcomes": 10,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 19.16,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.27,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 16,
+          "denominator": 220
+        }
+      },
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_381"
+        },
+        "spend_usd": 383.05,
+        "qualifying_outcomes": 0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 48,
+          "denominator": 648
+        }
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_381"
+        },
+        "spend_usd": 454.85,
+        "qualifying_outcomes": 50,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.48,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 40,
+          "denominator": 535
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_124",
+        "detail": "Objective cost_per_outcome (verified_first_published_working_project); budget $145; cutoff 2026-02-04; secondary post_publish_verification_failure_rate <= 10.0%."
+      },
+      {
+        "source_id": "scope_381",
+        "detail": "Eligible placement in Northeast (LinkedIn/linkedin_feed, iOS). cap $145."
+      },
+      {
+        "source_id": "scope_382",
+        "detail": "Ineligible placement in West Coast (LinkedIn/linkedin_feed, Android). no cap."
+      },
+      {
+        "source_id": "delivery_895",
+        "detail": "ad_113 ran in scope_382 on 2026-01-11; spend $191.55, 17571 impressions, 431 clicks."
+      },
+      {
+        "source_id": "delivery_893",
+        "detail": "ad_113 ran in scope_381 on 2026-01-20; spend $383.05, 31440 impressions, 1075 clicks."
+      },
+      {
+        "source_id": "delivery_894",
+        "detail": "ad_114 ran in scope_381 on 2026-01-20; spend $454.85, 28955 impressions, 914 clicks."
+      },
+      {
+        "source_id": "outcome-report_1815",
+        "detail": "Qualifying outcome verified_first_published_working_project=10 for delivery_895 (reported 2026-01-19)."
+      },
+      {
+        "source_id": "outcome-report_1811",
+        "detail": "Qualifying outcome verified_first_published_working_project=50 for delivery_894 (reported 2026-01-28)."
+      },
+      {
+        "source_id": "outcome-report_1813",
+        "detail": "Qualifying outcome verified_first_published_working_project=0 for delivery_893 (reported 2026-02-04)."
+      },
+      {
+        "source_id": "secondary-report_964",
+        "detail": "post_publish_verification_failure_rate was 16 of 220 over 3 days for delivery_895."
+      },
+      {
+        "source_id": "secondary-report_962",
+        "detail": "post_publish_verification_failure_rate was 48 of 648 over 3 days for delivery_893."
+      },
+      {
+        "source_id": "secondary-report_963",
+        "detail": "post_publish_verification_failure_rate was 40 of 535 over 3 days for delivery_894."
+      },
+      {
+        "source_id": "ad-limit_83",
+        "detail": "ad_114 in scope_381: max_spend=$72.0, Current approved ceiling for this delivery line."
+      }
+    ],
+    "rationale": "Ad 113 has a settled count of zero qualifying outcomes on scope_381, fulfilling the account note condition to recommend against further testing for ad_113. We commit the baseline allocation of $72.00 to ad_114 on scope_381, leaving $73.00 unallocated due to insufficient eligible alternative delivery lines. Additional budget allocation requires new creative variants or expanded scope eligibility."
+  }
+}

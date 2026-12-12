@@ -1,0 +1,216 @@
+{
+  "case_id": "case_389",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-15",
+  "mode": "deterministic-offline",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_12"
+      },
+      "summary": "Loaded brief for campaign_12",
+      "source_ids": [
+        "campaign_12"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_389"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_527",
+        "scope_528"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-01-15"
+      },
+      "summary": "Retrieved 0 active ad limits at cutoff",
+      "source_ids": []
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-01-15"
+      },
+      "summary": "Retrieved 3 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_1116",
+        "delivery_1117",
+        "delivery_1118"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_527"
+      ]
+    }
+  ],
+  "llm_calls": [],
+  "warnings": [
+    "LLM semantic pass failed, using deterministic fallback: LLM call failed after 4 attempts: Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+  ],
+  "plan": {
+    "case_id": "case_389",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_527"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_527"
+        },
+        "spend_usd": 187.77,
+        "qualifying_outcomes": 45,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "target_company_share_of_booked_demos",
+          "value": 75.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 75.0,
+          "meets_limit": true,
+          "numerator": 60,
+          "denominator": 80
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_527"
+        },
+        "spend_usd": 187.77,
+        "qualifying_outcomes": 57,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.29,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "target_company_share_of_booked_demos",
+          "value": 72.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 75.0,
+          "meets_limit": false,
+          "numerator": 72,
+          "denominator": 100
+        }
+      },
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_528"
+        },
+        "spend_usd": 187.77,
+        "qualifying_outcomes": 90,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.09,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "target_company_share_of_booked_demos",
+          "value": null,
+          "unit": "percent",
+          "status": "unavailable",
+          "operator": ">=",
+          "limit": 75.0,
+          "meets_limit": null,
+          "numerator": null,
+          "denominator": null
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_389",
+        "detail": "Objective cost_per_outcome (attended_qualified_token_spend_demo); budget $130; cutoff 2026-01-15; secondary target_company_share_of_booked_demos >= 75.0%."
+      },
+      {
+        "source_id": "scope_527",
+        "detail": "Eligible placement in Northeast (LinkedIn/linkedin_feed, Windows). cap $130."
+      },
+      {
+        "source_id": "scope_528",
+        "detail": "Ineligible placement in Singapore (LinkedIn/linkedin_feed, Windows). no cap."
+      },
+      {
+        "source_id": "delivery_1116",
+        "detail": "ad_54 ran in scope_527 on 2026-01-01; spend $187.77, 13352 impressions, 381 clicks."
+      },
+      {
+        "source_id": "delivery_1117",
+        "detail": "ad_55 ran in scope_527 on 2026-01-01; spend $187.77, 15121 impressions, 402 clicks."
+      },
+      {
+        "source_id": "delivery_1118",
+        "detail": "ad_54 ran in scope_528 on 2026-01-01; spend $187.77, 14583 impressions, 369 clicks."
+      },
+      {
+        "source_id": "outcome-report_2327",
+        "detail": "Qualifying outcome attended_qualified_token_spend_demo=45 for delivery_1116 (reported 2026-01-11)."
+      },
+      {
+        "source_id": "outcome-report_2326",
+        "detail": "Qualifying outcome attended_qualified_token_spend_demo=57 for delivery_1117 (reported 2026-01-06)."
+      },
+      {
+        "source_id": "outcome-report_2329",
+        "detail": "Qualifying outcome attended_qualified_token_spend_demo=90 for delivery_1118 (reported 2026-01-06)."
+      },
+      {
+        "source_id": "secondary-report_2510",
+        "detail": "target_company_share_of_booked_demos was 72 of 100 over 7 days for delivery_1117."
+      },
+      {
+        "source_id": "secondary-report_2509",
+        "detail": "target_company_share_of_booked_demos was 60 of 80 over 7 days for delivery_1116."
+      }
+    ],
+    "rationale": "Evaluated 3 ad-placement cohorts as of 2026-01-15: 1 passed target_company_share_of_booked_demos >= 75.0%, 1 failed the secondary constraint, and 1 remain pending/unavailable. Allocated $130.0 to the strongest qualifying placements within caps and held $0.0 unallocated."
+  }
+}

@@ -1,0 +1,224 @@
+{
+  "case_id": "case_209",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-15",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_12"
+      },
+      "summary": "Loaded brief for campaign_12",
+      "source_ids": [
+        "campaign_12"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_209"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_425",
+        "scope_426"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-01-15"
+      },
+      "summary": "Retrieved 0 active ad limits at cutoff",
+      "source_ids": []
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-01-15"
+      },
+      "summary": "Retrieved 3 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_961",
+        "delivery_962",
+        "delivery_963"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_425"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 2564,
+      "output_tokens": 238,
+      "estimated_cost_usd": 0.000264,
+      "latency_ms": 1497.4
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_209",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_425"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_425"
+        },
+        "spend_usd": 425.46,
+        "qualifying_outcomes": 150,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.84,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "target_company_share_of_booked_demos",
+          "value": 77.5,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 80.0,
+          "meets_limit": false,
+          "numerator": 93,
+          "denominator": 120
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_425"
+        },
+        "spend_usd": 425.46,
+        "qualifying_outcomes": 114,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.73,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "target_company_share_of_booked_demos",
+          "value": 82.5,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 80.0,
+          "meets_limit": true,
+          "numerator": 99,
+          "denominator": 120
+        }
+      },
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_426"
+        },
+        "spend_usd": 425.46,
+        "qualifying_outcomes": 180,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.36,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "target_company_share_of_booked_demos",
+          "value": null,
+          "unit": "percent",
+          "status": "unavailable",
+          "operator": ">=",
+          "limit": 80.0,
+          "meets_limit": null,
+          "numerator": null,
+          "denominator": null
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_209",
+        "detail": "Objective cost_per_outcome (attended_qualified_token_spend_demo); budget $130; cutoff 2026-01-15; secondary target_company_share_of_booked_demos >= 80.0%."
+      },
+      {
+        "source_id": "scope_425",
+        "detail": "Eligible placement in Northeast (LinkedIn/linkedin_feed, Windows). cap $130."
+      },
+      {
+        "source_id": "scope_426",
+        "detail": "Ineligible placement in Singapore (LinkedIn/linkedin_feed, Windows). no cap."
+      },
+      {
+        "source_id": "delivery_961",
+        "detail": "ad_54 ran in scope_425 on 2026-01-03; spend $425.46, 28448 impressions, 829 clicks."
+      },
+      {
+        "source_id": "delivery_962",
+        "detail": "ad_55 ran in scope_425 on 2026-01-03; spend $425.46, 30080 impressions, 1040 clicks."
+      },
+      {
+        "source_id": "delivery_963",
+        "detail": "ad_54 ran in scope_426 on 2026-01-03; spend $425.46, 27209 impressions, 738 clicks."
+      },
+      {
+        "source_id": "outcome-report_1966",
+        "detail": "Qualifying outcome attended_qualified_token_spend_demo=150 for delivery_961 (reported 2026-01-09)."
+      },
+      {
+        "source_id": "outcome-report_1968",
+        "detail": "Qualifying outcome attended_qualified_token_spend_demo=114 for delivery_962 (reported 2026-01-09)."
+      },
+      {
+        "source_id": "outcome-report_1971",
+        "detail": "Qualifying outcome attended_qualified_token_spend_demo=180 for delivery_963 (reported 2026-01-09)."
+      },
+      {
+        "source_id": "secondary-report_2506",
+        "detail": "target_company_share_of_booked_demos was 93 of 120 over 7 days for delivery_961."
+      },
+      {
+        "source_id": "secondary-report_2508",
+        "detail": "target_company_share_of_booked_demos was 99 of 120 over 7 days for delivery_962."
+      }
+    ],
+    "rationale": "Ad variant ad_54 was blocked in scope_425 because its audited target company share of booked demos reached only 77.5%, failing the 80.0% secondary metric limit. Ad variant ad_55 successfully met the 82.5% audited rate and was fully funded with the $130.00 Northeast budget. No unallocated budget remains, and further testing would require new creative variants targeting higher audience alignment."
+  }
+}

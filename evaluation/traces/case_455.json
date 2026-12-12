@@ -1,0 +1,306 @@
+{
+  "case_id": "case_455",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-19",
+  "mode": "deterministic-offline",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_19"
+      },
+      "summary": "Loaded brief for campaign_19",
+      "source_ids": [
+        "campaign_19"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_455"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_1301",
+        "scope_1302"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-11-19"
+      },
+      "summary": "Retrieved 2 active ad limits at cutoff",
+      "source_ids": [
+        "ad-limit_922",
+        "ad-limit_921"
+      ]
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-11-19"
+      },
+      "summary": "Retrieved 3 deliveries, 2 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_2267",
+        "delivery_2265",
+        "delivery_2266"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_216",
+          "ad_217",
+          "ad_90"
+        ]
+      },
+      "summary": "Inspected 3 local image/video creatives",
+      "source_ids": [
+        "ad_216",
+        "ad_217",
+        "ad_90"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_1301"
+      ]
+    }
+  ],
+  "llm_calls": [],
+  "warnings": [
+    "LLM semantic pass failed, using deterministic fallback: LLM call failed after 4 attempts: Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+  ],
+  "plan": {
+    "case_id": "case_455",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_216",
+        "scope": {
+          "scope_id": "scope_1301"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_90",
+        "scope": {
+          "scope_id": "scope_1302"
+        },
+        "spend_usd": 446.16,
+        "qualifying_outcomes": 132,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.38,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.37,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 42,
+          "denominator": 570
+        }
+      },
+      {
+        "ad_variant_id": "ad_216",
+        "scope": {
+          "scope_id": "scope_1301"
+        },
+        "spend_usd": 509.04,
+        "qualifying_outcomes": 93,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.47,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.46,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 469
+        }
+      },
+      {
+        "ad_variant_id": "ad_217",
+        "scope": {
+          "scope_id": "scope_1301"
+        },
+        "spend_usd": 509.04,
+        "qualifying_outcomes": 69,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.38,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.81,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 448
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_216",
+        "element": "primary copy",
+        "proposed_change": "Test a clearer qualifying-action instruction in the opening copy while holding audience, placement, and CTA fixed.",
+        "reference": null,
+        "reason": "Isolates copy clarity impact on qualifying outcomes without confounding placement changes.",
+        "source_id": "ad_216"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_455",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The planned comparison changed the presentation. The two captions are written in different languages. Use the served ad catalog and export to verify the treatment."
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "finding": "arm_01 (ad_216, delivery_2265): spend=$509.04, outcomes=93, $5.47/outcome, first_order_delivery_failure_rate=7.46% (35/469, passes <=10.0%); arm_02 (ad_217, delivery_2266): spend=$509.04, outcomes=69, $7.38/outcome, first_order_delivery_failure_rate=7.81% (35/448, passes <=10.0%)",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Control (current rollout creative)",
+          "Treatment (proposed single-element edit)"
+        ],
+        "varied": [
+          "Single isolated creative element"
+        ],
+        "held_fixed": [
+          "Eligible audience",
+          "Placement",
+          "Offer",
+          "CTA",
+          "Arm spend"
+        ],
+        "finding": null,
+        "decision_rule": "Switch only if cost_per_outcome improves and first_order_delivery_failure_rate stays <= 10.0% after both arms settle.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_455",
+        "detail": "Objective cost_per_outcome (first_paid_delivered_eligible_app_order); budget $120; cutoff 2026-11-19; secondary first_order_delivery_failure_rate <= 10.0%."
+      },
+      {
+        "source_id": "scope_1301",
+        "detail": "Eligible placement in Hyderabad (Facebook/facebook_feed, iOS). cap $120."
+      },
+      {
+        "source_id": "scope_1302",
+        "detail": "Ineligible placement in Pune (Facebook/facebook_feed, Android). no cap."
+      },
+      {
+        "source_id": "delivery_2267",
+        "detail": "ad_90 ran in scope_1302 on 2026-03-19; spend $446.16, 70435 impressions, 4156 clicks."
+      },
+      {
+        "source_id": "delivery_2265",
+        "detail": "ad_216 ran in scope_1301 on 2026-04-02; spend $509.04, 83940 impressions, 1897 clicks."
+      },
+      {
+        "source_id": "delivery_2266",
+        "detail": "ad_217 ran in scope_1301 on 2026-04-02; spend $509.04, 65278 impressions, 2090 clicks."
+      },
+      {
+        "source_id": "outcome-report_4763",
+        "detail": "Qualifying outcome first_paid_delivered_eligible_app_order=132 for delivery_2267 (reported 2026-03-24)."
+      },
+      {
+        "source_id": "outcome-report_5268",
+        "detail": "Qualifying outcome first_paid_delivered_eligible_app_order=93 for delivery_2265 (reported 2026-11-19)."
+      },
+      {
+        "source_id": "outcome-report_5269",
+        "detail": "Qualifying outcome first_paid_delivered_eligible_app_order=69 for delivery_2266 (reported 2026-11-19)."
+      },
+      {
+        "source_id": "secondary-report_2292",
+        "detail": "first_order_delivery_failure_rate was 42 of 570 over 3 days for delivery_2267."
+      },
+      {
+        "source_id": "secondary-report_2291",
+        "detail": "first_order_delivery_failure_rate was 35 of 448 over 3 days for delivery_2266."
+      },
+      {
+        "source_id": "secondary-report_2290",
+        "detail": "first_order_delivery_failure_rate was 35 of 469 over 3 days for delivery_2265."
+      },
+      {
+        "source_id": "ad-limit_922",
+        "detail": "ad_217 in scope_1301: max_spend=$120.0, Signed trafficking handoff for both trial variants in this placement. The current Hyderabad inventory requires the offer explanation in Telugu body copy. A shared image and English button do not establish body-copy language. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference."
+      },
+      {
+        "source_id": "ad-limit_921",
+        "detail": "ad_216 in scope_1301: max_spend=$120.0, Signed trafficking handoff for both trial variants in this placement. The current Hyderabad inventory requires the offer explanation in Telugu body copy. A shared image and English button do not establish body-copy language. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference."
+      },
+      {
+        "source_id": "ab-test_455",
+        "detail": "Completed A/B comparison reported 2026-11-18: The planned comparison changed the presentation. The two captions are written in different languages. Use the served ad catalog and export to verify the treatment."
+      }
+    ],
+    "rationale": "Evaluated 3 ad-placement cohorts as of 2026-11-19: 3 passed first_order_delivery_failure_rate <= 10.0%, 0 failed the secondary constraint, and 0 remain pending/unavailable. Allocated $120.0 to the strongest qualifying placements within caps and held $0.0 unallocated."
+  }
+}

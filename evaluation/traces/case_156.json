@@ -1,0 +1,262 @@
+{
+  "case_id": "case_156",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-17",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_02"
+      },
+      "summary": "Loaded brief for campaign_02",
+      "source_ids": [
+        "campaign_02"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_156"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_725",
+        "scope_726"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-12-17"
+      },
+      "summary": "Retrieved 2 active ad limits at cutoff",
+      "source_ids": [
+        "ad-limit_187",
+        "ad-limit_186"
+      ]
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-12-17"
+      },
+      "summary": "Retrieved 3 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_1417",
+        "delivery_1418",
+        "delivery_1419"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "max_confirmed_outcomes"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_09",
+          "ad_11"
+        ]
+      },
+      "summary": "Inspected 2 local image/video creatives",
+      "source_ids": [
+        "ad_09",
+        "ad_11"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 2
+      },
+      "summary": "Validated 2 allocations, unallocated=$28.0",
+      "source_ids": [
+        "scope_725",
+        "scope_726"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 3542,
+      "output_tokens": 205,
+      "estimated_cost_usd": 0.000327,
+      "latency_ms": 983.0
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_156",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_725"
+        },
+        "allocation_usd": 62.0
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_726"
+        },
+        "allocation_usd": 35.0
+      }
+    ],
+    "unallocated_budget_usd": 28.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_725"
+        },
+        "spend_usd": 1090.65,
+        "qualifying_outcomes": 187,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 187.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 2.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true,
+          "numerator": 22,
+          "denominator": 913
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_725"
+        },
+        "spend_usd": 1090.65,
+        "qualifying_outcomes": 121,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 121.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 3.7,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true,
+          "numerator": 52,
+          "denominator": 1404
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_726"
+        },
+        "spend_usd": 1158.85,
+        "qualifying_outcomes": 88,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 88.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 3.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true,
+          "numerator": 22,
+          "denominator": 638
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_156",
+        "detail": "Objective max_confirmed_outcomes (net_fulfilled_featured_apple_unit); budget $125; cutoff 2026-12-17; secondary late_gift_fulfillment_rate <= 6.0%."
+      },
+      {
+        "source_id": "scope_725",
+        "detail": "Eligible placement in Twin Cities (Instagram/instagram_stories, iOS). cap $62."
+      },
+      {
+        "source_id": "scope_726",
+        "detail": "Eligible placement in Chicago (Instagram/instagram_stories, Android). cap $35."
+      },
+      {
+        "source_id": "delivery_1417",
+        "detail": "ad_09 ran in scope_725 on 2026-12-01; spend $1090.65, 103226 impressions, 2457 clicks."
+      },
+      {
+        "source_id": "delivery_1418",
+        "detail": "ad_11 ran in scope_725 on 2026-12-01; spend $1090.65, 82942 impressions, 2865 clicks."
+      },
+      {
+        "source_id": "delivery_1419",
+        "detail": "ad_11 ran in scope_726 on 2026-12-01; spend $1158.85, 88193 impressions, 2672 clicks."
+      },
+      {
+        "source_id": "outcome-report_2984",
+        "detail": "Qualifying outcome net_fulfilled_featured_apple_unit=187 for delivery_1417 (reported 2026-12-06)."
+      },
+      {
+        "source_id": "outcome-report_2986",
+        "detail": "Qualifying outcome net_fulfilled_featured_apple_unit=121 for delivery_1418 (reported 2026-12-06)."
+      },
+      {
+        "source_id": "outcome-report_2988",
+        "detail": "Qualifying outcome net_fulfilled_featured_apple_unit=88 for delivery_1419 (reported 2026-12-06)."
+      },
+      {
+        "source_id": "secondary-report_1486",
+        "detail": "late_gift_fulfillment_rate was 22 of 913 over 3 days for delivery_1417."
+      },
+      {
+        "source_id": "secondary-report_1487",
+        "detail": "late_gift_fulfillment_rate was 52 of 1404 over 3 days for delivery_1418."
+      },
+      {
+        "source_id": "secondary-report_1488",
+        "detail": "late_gift_fulfillment_rate was 22 of 638 over 3 days for delivery_1419."
+      },
+      {
+        "source_id": "ad-limit_187",
+        "detail": "ad_11 in scope_725: max_spend=$62.0, Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "ad-limit_186",
+        "detail": "ad_09 in scope_725: max_spend=$62.0, Placement approval for this variant and segment."
+      }
+    ],
+    "rationale": "Ad 09 is funded in scope_725 up to its max spend of $62.00 based on its superior confirmed outcome performance. Ad 11 is excluded from scope_725 because active placement approvals (ad-limit_187) limit scope_725 to ad_11 and ad_09, and budget is fully allocated to ad_09 in that market. $28.00 of the total $125.00 budget remains unallocated because scope_726's max spend is $35.00 and deterministic baseline allocations utilize the available approved limits."
+  }
+}

@@ -1,0 +1,341 @@
+{
+  "case_id": "case_228",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-06",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_24"
+      },
+      "summary": "Loaded brief for campaign_24",
+      "source_ids": [
+        "campaign_24"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_228"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_1174",
+        "scope_1175"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-02-06"
+      },
+      "summary": "Retrieved 2 active ad limits at cutoff",
+      "source_ids": [
+        "ad-limit_814",
+        "ad-limit_813"
+      ]
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-02-06"
+      },
+      "summary": "Retrieved 3 deliveries, 2 A/B rows, 6 video segments",
+      "source_ids": [
+        "delivery_2092",
+        "delivery_2090",
+        "delivery_2091"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_116",
+          "ad_198",
+          "ad_199"
+        ]
+      },
+      "summary": "Inspected 3 local image/video creatives",
+      "source_ids": [
+        "ad_116",
+        "ad_198",
+        "ad_199"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_1174"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 5925,
+      "output_tokens": 978,
+      "estimated_cost_usd": 0.000738,
+      "latency_ms": 3084.1
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_228",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_198",
+        "scope": {
+          "scope_id": "scope_1174"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_116",
+        "scope": {
+          "scope_id": "scope_1175"
+        },
+        "spend_usd": 541.75,
+        "qualifying_outcomes": 85,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.37,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 50,
+          "denominator": 690
+        }
+      },
+      {
+        "ad_variant_id": "ad_199",
+        "scope": {
+          "scope_id": "scope_1174"
+        },
+        "spend_usd": 801.9,
+        "qualifying_outcomes": 53,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 15.13,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 6.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 558
+        }
+      },
+      {
+        "ad_variant_id": "ad_198",
+        "scope": {
+          "scope_id": "scope_1174"
+        },
+        "spend_usd": 801.9,
+        "qualifying_outcomes": 39,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 20.56,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 45,
+          "denominator": 612
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_198",
+        "element": "visual playback segment",
+        "proposed_change": "Incorporate the prompt-typing segment (00:00-05:20) alongside the currently played schedule UI segment (00:06-01:15) to form a complete 00:00-01:15 narrative arc.",
+        "reference": "ad_199 visual observation (00:00-05:20) and ad_198 visual observation (00:06-01:15)",
+        "reason": "The current delivery split isolates only the schedule UI without showing the initial prompt creation, whereas the master edit requires a cohesive flow demonstrating both.",
+        "source_id": "ad_198"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_228",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Delivered video segment window (ad_199 played 00:00-05:20 focusing on group chat and prompt input; ad_198 played 06:30-11:50 focusing on the populated shift schedule dashboard)"
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience (Northeast first-time Lovable users)",
+          "Facebook feed placement",
+          "Delivery dates",
+          "Qualifying cohort",
+          "Offer and destination"
+        ],
+        "finding": "Arm 02 (ad_199, playing 00:00-05:20) achieved 53 qualifying outcomes at $15.13 cost per outcome with a 6.45% verification failure rate, whereas Arm 01 (ad_198, playing 06:30-11:50) achieved 39 qualifying outcomes at $20.56 cost per outcome with a 7.35% verification failure rate.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "arm_full_master",
+          "arm_schedule_only"
+        ],
+        "varied": [
+          "Complete playback window (00:00-15:00) vs isolated schedule segment (06:30-11:50)"
+        ],
+        "held_fixed": [
+          "scope_1174 Northeast audience",
+          "ad_198 ad copy ('Build the assigned starter workflow, check that it works, and verify the URL after you publish.')",
+          "Facebook feed mobile placement",
+          "Campaign objective"
+        ],
+        "finding": null,
+        "decision_rule": "Select the creative variant that achieves a lower cost per verified first published project while maintaining a post_publish_verification_failure_rate <= 10.0%.",
+        "estimated_cost_usd": 145.0,
+        "available_for_test_usd": 0.0,
+        "fits_budget": false,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_228",
+        "detail": "Objective cost_per_outcome (verified_first_published_working_project); budget $145; cutoff 2026-02-06; secondary post_publish_verification_failure_rate <= 10.0%."
+      },
+      {
+        "source_id": "scope_1174",
+        "detail": "Eligible placement in Northeast (Facebook/facebook_feed, iOS). cap $145."
+      },
+      {
+        "source_id": "scope_1175",
+        "detail": "Ineligible placement in West Coast (Facebook/facebook_feed, Android). no cap."
+      },
+      {
+        "source_id": "delivery_2092",
+        "detail": "ad_116 ran in scope_1175 on 2025-09-23; spend $541.75, 41417 impressions, 2207 clicks."
+      },
+      {
+        "source_id": "delivery_2090",
+        "detail": "ad_199 ran in scope_1174 on 2025-10-07; spend $801.9, 56951 impressions, 1323 clicks."
+      },
+      {
+        "source_id": "delivery_2091",
+        "detail": "ad_198 ran in scope_1174 on 2025-10-07; spend $801.9, 75214 impressions, 2256 clicks."
+      },
+      {
+        "source_id": "outcome-report_4395",
+        "detail": "Qualifying outcome verified_first_published_working_project=85 for delivery_2092 (reported 2025-09-27)."
+      },
+      {
+        "source_id": "outcome-report_5232",
+        "detail": "Qualifying outcome verified_first_published_working_project=53 for delivery_2090 (reported 2026-02-06)."
+      },
+      {
+        "source_id": "outcome-report_5233",
+        "detail": "Qualifying outcome verified_first_published_working_project=39 for delivery_2091 (reported 2026-02-06)."
+      },
+      {
+        "source_id": "secondary-report_2142",
+        "detail": "post_publish_verification_failure_rate was 50 of 690 over 3 days for delivery_2092."
+      },
+      {
+        "source_id": "secondary-report_2140",
+        "detail": "post_publish_verification_failure_rate was 36 of 558 over 3 days for delivery_2090."
+      },
+      {
+        "source_id": "secondary-report_2141",
+        "detail": "post_publish_verification_failure_rate was 45 of 612 over 3 days for delivery_2091."
+      },
+      {
+        "source_id": "ad-limit_814",
+        "detail": "ad_198 in scope_1174: max_spend=$145.0, Signed trafficking handoff for both trial variants in this placement. For the workflow-results slot, viewers must see the populated weekly shift schedule. A window that shows only the prompt is insufficient. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+      },
+      {
+        "source_id": "ad-limit_813",
+        "detail": "ad_199 in scope_1174: max_spend=$145.0, Signed trafficking handoff for both trial variants in this placement. For the workflow-results slot, viewers must see the populated weekly shift schedule. A window that shows only the prompt is insufficient. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+      },
+      {
+        "source_id": "ab-test_228",
+        "detail": "Completed A/B comparison reported 2026-02-05: The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment."
+      },
+      {
+        "source_id": "video-segment_552",
+        "detail": "delivery_2090 segment 0-1663ms: 13099->10348 playbacks, 39 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_553",
+        "detail": "delivery_2090 segment 1663-3691ms: 10348->8121 playbacks, 66 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_554",
+        "detail": "delivery_2090 segment 3691-5200ms: 8121->7204 playbacks, 52 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_549",
+        "detail": "delivery_2091 segment 6300-7963ms: 17299->13666 playbacks, 67 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_550",
+        "detail": "delivery_2091 segment 7963-9991ms: 13666->10725 playbacks, 112 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_551",
+        "detail": "delivery_2091 segment 9991-11500ms: 10725->9514 playbacks, 90 CTA clicks."
+      }
+    ],
+    "rationale": "Ad_198 is funded with the $145.00 budget allocation for scope_1174 because ad_199 fails the active ad limit requirement to show the populated weekly shift schedule in the viewed window. Ad_198 meets all visual constraints by displaying the populated schedule dashboard ('Damson & Rye Shifts' at 07:13-10:55) and satisfies the secondary verification failure rate limit of 7.35% (<= 10.0%). Unallocated budget is $0.0, and updated tracking or full-length master playback telemetry would change future variant selections."
+  }
+}

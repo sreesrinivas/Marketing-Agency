@@ -1,0 +1,191 @@
+{
+  "case_id": "case_70",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-23",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_20"
+      },
+      "summary": "Loaded brief for campaign_20",
+      "source_ids": [
+        "campaign_20"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_70"
+      },
+      "summary": "Retrieved 1 scopes",
+      "source_ids": [
+        "scope_351"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-09-23"
+      },
+      "summary": "Retrieved 1 active ad limits at cutoff",
+      "source_ids": [
+        "ad-limit_73"
+      ]
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-09-23"
+      },
+      "summary": "Retrieved 2 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_846",
+        "delivery_847"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 2 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_351"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 2533,
+      "output_tokens": 255,
+      "estimated_cost_usd": 0.000266,
+      "latency_ms": 1319.6
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_70",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_351"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_351"
+        },
+        "spend_usd": 79.45,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.18,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.89,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 3,
+          "denominator": 38
+        }
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_351"
+        },
+        "spend_usd": 79.45,
+        "qualifying_outcomes": 10,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.95,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 3,
+          "denominator": 39
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_70",
+        "detail": "Objective cost_per_outcome (retained_eligible_air_monarch_iv_order); budget $125; cutoff 2026-09-23; secondary eligible_air_monarch_iv_return_rate <= 10.0%."
+      },
+      {
+        "source_id": "scope_351",
+        "detail": "Eligible placement in California (Facebook/facebook_feed, iOS). no cap."
+      },
+      {
+        "source_id": "delivery_846",
+        "detail": "ad_92 ran in scope_351 on 2026-09-12; spend $79.45, 5725 impressions, 184 clicks."
+      },
+      {
+        "source_id": "delivery_847",
+        "detail": "ad_93 ran in scope_351 on 2026-09-12; spend $79.45, 7705 impressions, 216 clicks."
+      },
+      {
+        "source_id": "outcome-report_1701",
+        "detail": "Qualifying outcome retained_eligible_air_monarch_iv_order=10 for delivery_847 (reported 2026-09-20)."
+      },
+      {
+        "source_id": "outcome-report_1703",
+        "detail": "Qualifying outcome retained_eligible_air_monarch_iv_order=19 for delivery_846 (reported 2026-09-23)."
+      },
+      {
+        "source_id": "secondary-report_916",
+        "detail": "eligible_air_monarch_iv_return_rate was 3 of 39 over 7 days for delivery_847."
+      },
+      {
+        "source_id": "secondary-report_915",
+        "detail": "eligible_air_monarch_iv_return_rate was 3 of 38 over 7 days for delivery_846."
+      },
+      {
+        "source_id": "ad-limit_73",
+        "detail": "ad_93 in scope_351: max_spend=$62.0, Current approved ceiling for this delivery line."
+      }
+    ],
+    "rationale": "The entire budget of $125.00 is allocated to ad_92 within scope_351 because it successfully meets the minimum outcome threshold of 8 confirmed outcomes with 19 qualifying outcomes and a superior cost per outcome of $4.18. Ad_93 is blocked from receiving the full budget allocation due to active ad spending limits capping its spend at $62.00. Both options maintain acceptable return rates below the 10% limit, and no unallocated budget remains."
+  }
+}

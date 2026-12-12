@@ -1,0 +1,320 @@
+{
+  "case_id": "case_93",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-06",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_08"
+      },
+      "summary": "Loaded brief for campaign_08",
+      "source_ids": [
+        "campaign_08"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_93"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_1108",
+        "scope_1109"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-11-06"
+      },
+      "summary": "Retrieved 2 active ad limits at cutoff",
+      "source_ids": [
+        "ad-limit_904",
+        "ad-limit_903"
+      ]
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-11-06"
+      },
+      "summary": "Retrieved 3 deliveries, 2 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_2000",
+        "delivery_1998",
+        "delivery_1999"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_214",
+          "ad_215",
+          "ad_40"
+        ]
+      },
+      "summary": "Inspected 3 local image/video creatives",
+      "source_ids": [
+        "ad_214",
+        "ad_215",
+        "ad_40"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_1108"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 4118,
+      "output_tokens": 698,
+      "estimated_cost_usd": 0.000518,
+      "latency_ms": 2603.0
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_93",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_214",
+        "scope": {
+          "scope_id": "scope_1108"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_40",
+        "scope": {
+          "scope_id": "scope_1109"
+        },
+        "spend_usd": 835.44,
+        "qualifying_outcomes": 152,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 6.12,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 48,
+          "denominator": 784
+        }
+      },
+      {
+        "ad_variant_id": "ad_214",
+        "scope": {
+          "scope_id": "scope_1108"
+        },
+        "spend_usd": 703.52,
+        "qualifying_outcomes": 74,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.51,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 4.76,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 504
+        }
+      },
+      {
+        "ad_variant_id": "ad_215",
+        "scope": {
+          "scope_id": "scope_1108"
+        },
+        "spend_usd": 703.52,
+        "qualifying_outcomes": 100,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.04,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 5.97,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 536
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_214",
+        "element": "ad_copy",
+        "proposed_change": "Test a variation focusing on upgrading from Android with the approved matte black device hero.",
+        "reference": "ad_214 media and active limits",
+        "reason": "Ad 214 uses the approved matte black device hero satisfying the inventory handoff while maintaining strong efficiency.",
+        "source_id": "ad-limit_903"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_93",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad_variant_id (ad_214 vs ad_215)"
+        ],
+        "held_fixed": [
+          "eligible randomized audience",
+          "placement",
+          "delivery dates",
+          "qualifying cohort",
+          "offer",
+          "destination"
+        ],
+        "finding": "Ad 214 (matte black device hero) achieved a cost per completed eligible trade-in estimate of $9.51 with an invalid estimate rate of 4.76%, while Ad 215 achieved $7.04 with an invalid estimate rate of 5.97%.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad_copy headline text"
+        ],
+        "held_fixed": [
+          "ad_214 matte black device hero asset",
+          "audience",
+          "placement",
+          "offer",
+          "destination",
+          "CTA"
+        ],
+        "finding": null,
+        "decision_rule": "Select the variant with the lowest cost_per_outcome provided the invalid_estimate_rate remains <= 8.0%.",
+        "estimated_cost_usd": 155.0,
+        "available_for_test_usd": 0.0,
+        "fits_budget": false,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_93",
+        "detail": "Objective cost_per_outcome (first_completed_eligible_trade_in_estimate); budget $155; cutoff 2026-11-06; secondary invalid_estimate_rate <= 8.0%."
+      },
+      {
+        "source_id": "scope_1108",
+        "detail": "Eligible placement in California (Facebook/facebook_feed, iOS). cap $155."
+      },
+      {
+        "source_id": "scope_1109",
+        "detail": "Ineligible placement in New York (Facebook/facebook_feed, Android). no cap."
+      },
+      {
+        "source_id": "delivery_2000",
+        "detail": "ad_40 ran in scope_1109 on 2026-10-02; spend $835.44, 47775 impressions, 1884 clicks."
+      },
+      {
+        "source_id": "delivery_1998",
+        "detail": "ad_214 ran in scope_1108 on 2026-10-16; spend $703.52, 42016 impressions, 1372 clicks."
+      },
+      {
+        "source_id": "delivery_1999",
+        "detail": "ad_215 ran in scope_1108 on 2026-10-16; spend $703.52, 55334 impressions, 1615 clicks."
+      },
+      {
+        "source_id": "outcome-report_4202",
+        "detail": "Qualifying outcome first_completed_eligible_trade_in_estimate=152 for delivery_2000 (reported 2026-10-05)."
+      },
+      {
+        "source_id": "outcome-report_5262",
+        "detail": "Qualifying outcome first_completed_eligible_trade_in_estimate=74 for delivery_1998 (reported 2026-11-06)."
+      },
+      {
+        "source_id": "outcome-report_5263",
+        "detail": "Qualifying outcome first_completed_eligible_trade_in_estimate=100 for delivery_1999 (reported 2026-11-06)."
+      },
+      {
+        "source_id": "secondary-report_2064",
+        "detail": "invalid_estimate_rate was 48 of 784 over 3 days for delivery_2000."
+      },
+      {
+        "source_id": "secondary-report_2062",
+        "detail": "invalid_estimate_rate was 24 of 504 over 3 days for delivery_1998."
+      },
+      {
+        "source_id": "secondary-report_2063",
+        "detail": "invalid_estimate_rate was 32 of 536 over 3 days for delivery_1999."
+      },
+      {
+        "source_id": "ad-limit_904",
+        "detail": "ad_215 in scope_1108: max_spend=$155.0, Signed trafficking handoff for both trial variants in this placement. The dark device hero is the version cleared under this display inventory. A silver-device front-and-back render is not approved for this reservation. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference."
+      },
+      {
+        "source_id": "ad-limit_903",
+        "detail": "ad_214 in scope_1108: max_spend=$155.0, Signed trafficking handoff for both trial variants in this placement. The dark device hero is the version cleared under this display inventory. A silver-device front-and-back render is not approved for this reservation. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference."
+      },
+      {
+        "source_id": "ab-test_93",
+        "detail": "Completed A/B comparison reported 2026-11-05: The planned comparison changed the presentation. Use the served ad catalog and export to verify the treatment."
+      }
+    ],
+    "rationale": "Ad 215 is blocked because the active inventory restriction mandates the dark device hero, leaving Ad 214 as the compliant choice for the California placement today. Ad 214 is funded with the full $155.00 budget, yielding zero unallocated funds with a confirmed historical outcome. A follow-up A/B test keeping the approved dark device asset fixed while varying copy can further optimize performance before the November 10 deadline."
+  }
+}

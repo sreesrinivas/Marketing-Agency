@@ -1,0 +1,237 @@
+{
+  "case_id": "case_581",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-18",
+  "mode": "deterministic-offline",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_15"
+      },
+      "summary": "Loaded brief for campaign_15",
+      "source_ids": [
+        "campaign_15"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_581"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_1344",
+        "scope_1345"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-12-18"
+      },
+      "summary": "Retrieved 0 active ad limits at cutoff",
+      "source_ids": []
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-12-18"
+      },
+      "summary": "Retrieved 3 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_2327",
+        "delivery_2325",
+        "delivery_2326"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_67",
+          "ad_68",
+          "ad_70"
+        ]
+      },
+      "summary": "Inspected 3 local image/video creatives",
+      "source_ids": [
+        "ad_67",
+        "ad_68",
+        "ad_70"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_1344"
+      ]
+    }
+  ],
+  "llm_calls": [],
+  "warnings": [
+    "LLM semantic pass failed, using deterministic fallback: LLM call failed after 4 attempts: Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+  ],
+  "plan": {
+    "case_id": "case_581",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_1344"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_70",
+        "scope": {
+          "scope_id": "scope_1345"
+        },
+        "spend_usd": 724.16,
+        "qualifying_outcomes": 184,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.94,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 5.79,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 56,
+          "denominator": 968
+        }
+      },
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_1344"
+        },
+        "spend_usd": 609.76,
+        "qualifying_outcomes": 136,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.48,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 5.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 480
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_1344"
+        },
+        "spend_usd": 609.76,
+        "qualifying_outcomes": 136,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.48,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 6.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 400
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_581",
+        "detail": "Objective cost_per_outcome (fulfilled_featured_multipack_order); budget $145; cutoff 2026-12-18; secondary stock_related_cancellation_rate <= 8.0%."
+      },
+      {
+        "source_id": "scope_1344",
+        "detail": "Eligible placement in Greater London (Facebook/facebook_feed, iOS). cap $145."
+      },
+      {
+        "source_id": "scope_1345",
+        "detail": "Ineligible placement in West Midlands (Facebook/facebook_feed, Android). no cap."
+      },
+      {
+        "source_id": "delivery_2327",
+        "detail": "ad_70 ran in scope_1345 on 2026-11-18; spend $724.16, 66229 impressions, 3714 clicks."
+      },
+      {
+        "source_id": "delivery_2325",
+        "detail": "ad_67 ran in scope_1344 on 2026-12-02; spend $609.76, 49563 impressions, 1556 clicks."
+      },
+      {
+        "source_id": "delivery_2326",
+        "detail": "ad_68 ran in scope_1344 on 2026-12-02; spend $609.76, 61406 impressions, 1305 clicks."
+      },
+      {
+        "source_id": "outcome-report_4887",
+        "detail": "Qualifying outcome fulfilled_featured_multipack_order=184 for delivery_2327 (reported 2026-11-23)."
+      },
+      {
+        "source_id": "outcome-report_4883",
+        "detail": "Qualifying outcome fulfilled_featured_multipack_order=136 for delivery_2325 (reported 2026-12-07)."
+      },
+      {
+        "source_id": "outcome-report_4885",
+        "detail": "Qualifying outcome fulfilled_featured_multipack_order=136 for delivery_2326 (reported 2026-12-07)."
+      },
+      {
+        "source_id": "secondary-report_2343",
+        "detail": "stock_related_cancellation_rate was 56 of 968 over 3 days for delivery_2327."
+      },
+      {
+        "source_id": "secondary-report_2341",
+        "detail": "stock_related_cancellation_rate was 24 of 480 over 3 days for delivery_2325."
+      },
+      {
+        "source_id": "secondary-report_2342",
+        "detail": "stock_related_cancellation_rate was 24 of 400 over 3 days for delivery_2326."
+      }
+    ],
+    "rationale": "Evaluated 3 ad-placement cohorts as of 2026-12-18: 3 passed stock_related_cancellation_rate <= 8.0%, 0 failed the secondary constraint, and 0 remain pending/unavailable. Allocated $145.0 to the strongest qualifying placements within caps and held $0.0 unallocated."
+  }
+}

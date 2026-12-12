@@ -1,0 +1,285 @@
+{
+  "case_id": "case_166",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-07",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_24"
+      },
+      "summary": "Loaded brief for campaign_24",
+      "source_ids": [
+        "campaign_24"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_166"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_223",
+        "scope_224"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-02-07"
+      },
+      "summary": "Retrieved 0 active ad limits at cutoff",
+      "source_ids": []
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-02-07"
+      },
+      "summary": "Retrieved 3 deliveries, 2 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_669",
+        "delivery_670",
+        "delivery_671"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_113",
+          "ad_114",
+          "ad_179"
+        ]
+      },
+      "summary": "Inspected 3 local image/video creatives",
+      "source_ids": [
+        "ad_113",
+        "ad_114",
+        "ad_179"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_223"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 4775,
+      "output_tokens": 471,
+      "estimated_cost_usd": 0.000499,
+      "latency_ms": 2308.3
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_166",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_179",
+        "scope": {
+          "scope_id": "scope_223"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_223"
+        },
+        "spend_usd": 1050.3,
+        "qualifying_outcomes": 99,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.61,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 8.8,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 99,
+          "denominator": 1125
+        }
+      },
+      {
+        "ad_variant_id": "ad_179",
+        "scope": {
+          "scope_id": "scope_223"
+        },
+        "spend_usd": 1050.3,
+        "qualifying_outcomes": 225,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.67,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 8.54,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 63,
+          "denominator": 738
+        }
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_224"
+        },
+        "spend_usd": 892.71,
+        "qualifying_outcomes": 270,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.31,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 8.62,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 90,
+          "denominator": 1044
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_179",
+        "element": "ad_copy",
+        "proposed_change": "Prepend the opening line 'Run the required workflow before publishing your first project.' to the standard caption.",
+        "reference": "ab-test_166",
+        "reason": "The A/B test demonstrated that adding this specific instructional opening line improves verified first published working project acquisition efficiency.",
+        "source_id": "ab-test_166"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_166",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Caption opening line ('Run the required workflow before publishing your first project.')"
+        ],
+        "held_fixed": [
+          "Audience eligibility",
+          "Platform and placement",
+          "Delivery dates",
+          "Media asset",
+          "Original body copy",
+          "CTA label",
+          "Total arm spend"
+        ],
+        "finding": "Adding the pre-pended workflow instruction improved performance, resulting in ad_179 achieving a lower cost per outcome ($4.67) compared to the control ad_113 ($10.61) in the Northeast scope while maintaining a post-publish verification failure rate below 10%.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_166",
+        "detail": "Objective cost_per_outcome (verified_first_published_working_project); budget $145; cutoff 2026-02-07; secondary post_publish_verification_failure_rate <= 10.0%."
+      },
+      {
+        "source_id": "scope_223",
+        "detail": "Eligible placement in Northeast (YouTube/youtube_in_feed, iOS). cap $145."
+      },
+      {
+        "source_id": "scope_224",
+        "detail": "Ineligible placement in West Coast (YouTube/youtube_in_feed, Android). no cap."
+      },
+      {
+        "source_id": "delivery_669",
+        "detail": "ad_113 ran in scope_223 on 2025-12-03; spend $1050.3, 97365 impressions, 3743 clicks."
+      },
+      {
+        "source_id": "delivery_670",
+        "detail": "ad_179 ran in scope_223 on 2025-12-03; spend $1050.3, 97365 impressions, 4198 clicks."
+      },
+      {
+        "source_id": "delivery_671",
+        "detail": "ad_114 ran in scope_224 on 2025-12-03; spend $892.71, 72678 impressions, 3515 clicks."
+      },
+      {
+        "source_id": "outcome-report_1394",
+        "detail": "Qualifying outcome verified_first_published_working_project=99 for delivery_669 (reported 2025-12-07)."
+      },
+      {
+        "source_id": "outcome-report_1396",
+        "detail": "Qualifying outcome verified_first_published_working_project=225 for delivery_670 (reported 2025-12-07)."
+      },
+      {
+        "source_id": "outcome-report_1398",
+        "detail": "Qualifying outcome verified_first_published_working_project=270 for delivery_671 (reported 2025-12-07)."
+      },
+      {
+        "source_id": "secondary-report_764",
+        "detail": "post_publish_verification_failure_rate was 99 of 1125 over 3 days for delivery_669."
+      },
+      {
+        "source_id": "secondary-report_765",
+        "detail": "post_publish_verification_failure_rate was 63 of 738 over 3 days for delivery_670."
+      },
+      {
+        "source_id": "secondary-report_766",
+        "detail": "post_publish_verification_failure_rate was 90 of 1044 over 3 days for delivery_671."
+      },
+      {
+        "source_id": "ab-test_166",
+        "detail": "Completed A/B comparison reported 2025-12-12: This is the Lovable control in Northeast. The caption opens with “Ready to share your first Lovable project? Verify that the required workflow works, then publish it and…” The ad has no CTA label. Arm B contains the change. Added an opening line to the existing ad copy."
+      }
+    ],
+    "rationale": "We allocate the entire $145.00 budget to scope_223 using ad_179, which incorporates the proven creative edit from ab-test_166 at a confirmed $4.67 cost per outcome and an 8.54% failure rate. No budget is allocated to scope_224 as it is ineligible (eligible=0). The plan relies entirely on confirmed metrics from historical delivery and verified A/B test results."
+  }
+}

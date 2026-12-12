@@ -1,0 +1,193 @@
+{
+  "case_id": "case_492",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-18",
+  "mode": "deterministic-offline",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_26"
+      },
+      "summary": "Loaded brief for campaign_26",
+      "source_ids": [
+        "campaign_26"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_492"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_966",
+        "scope_967"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-06-18"
+      },
+      "summary": "Retrieved 2 active ad limits at cutoff",
+      "source_ids": [
+        "ad-limit_389",
+        "ad-limit_387"
+      ]
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-06-18"
+      },
+      "summary": "Retrieved 2 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_1787",
+        "delivery_1788"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "net_value"
+      },
+      "summary": "Computed 2 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$78.0",
+      "source_ids": [
+        "scope_967"
+      ]
+    }
+  ],
+  "llm_calls": [],
+  "warnings": [
+    "LLM semantic pass failed, using deterministic fallback: LLM call failed after 4 attempts: Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+  ],
+  "plan": {
+    "case_id": "case_492",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_967"
+        },
+        "allocation_usd": 77.0
+      }
+    ],
+    "unallocated_budget_usd": 78.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_966"
+        },
+        "spend_usd": 943.32,
+        "qualifying_outcomes": 276,
+        "primary": {
+          "name": "net_value",
+          "value": 10648.68,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 4.76,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 504
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_967"
+        },
+        "spend_usd": 943.32,
+        "qualifying_outcomes": 204,
+        "primary": {
+          "name": "net_value",
+          "value": 7624.68,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 4.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 276
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_492",
+        "detail": "Objective net_value (retained_eligible_coastal_collection_order); budget $155; cutoff 2026-06-18; secondary coastal_collection_return_rate <= 8.0%."
+      },
+      {
+        "source_id": "scope_966",
+        "detail": "Eligible placement in New York (Instagram/instagram_stories, iOS). cap $155."
+      },
+      {
+        "source_id": "scope_967",
+        "detail": "Eligible placement in Massachusetts (Instagram/instagram_stories, Android). cap $125."
+      },
+      {
+        "source_id": "delivery_1787",
+        "detail": "ad_123 ran in scope_966 on 2026-06-06; spend $943.32, 66192 impressions, 1848 clicks."
+      },
+      {
+        "source_id": "delivery_1788",
+        "detail": "ad_124 ran in scope_967 on 2026-06-06; spend $943.32, 87770 impressions, 1848 clicks."
+      },
+      {
+        "source_id": "outcome-report_3754",
+        "detail": "Qualifying outcome retained_eligible_coastal_collection_order=276 for delivery_1787 (reported 2026-06-14)."
+      },
+      {
+        "source_id": "outcome-report_3756",
+        "detail": "Qualifying outcome retained_eligible_coastal_collection_order=204 for delivery_1788 (reported 2026-06-14)."
+      },
+      {
+        "source_id": "secondary-report_1856",
+        "detail": "coastal_collection_return_rate was 24 of 504 over 7 days for delivery_1787."
+      },
+      {
+        "source_id": "secondary-report_1857",
+        "detail": "coastal_collection_return_rate was 12 of 276 over 7 days for delivery_1788."
+      },
+      {
+        "source_id": "ad-limit_389",
+        "detail": "ad_124 in scope_967: max_spend=$77.0, Approved local backup capacity."
+      },
+      {
+        "source_id": "ad-limit_387",
+        "detail": "ad_123 in scope_966: max_spend=$0.0, Updated operations approval for stock and contribution by Coastal Collection SKU. Availability is local and cannot be transferred."
+      }
+    ],
+    "rationale": "Evaluated 2 ad-placement cohorts as of 2026-06-18: 2 passed coastal_collection_return_rate <= 8.0%, 0 failed the secondary constraint, and 0 remain pending/unavailable. Allocated $77.0 to the strongest qualifying placements within caps and held $78.0 unallocated."
+  }
+}

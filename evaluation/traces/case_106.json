@@ -1,0 +1,299 @@
+{
+  "case_id": "case_106",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-18",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_25"
+      },
+      "summary": "Loaded brief for campaign_25",
+      "source_ids": [
+        "campaign_25"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_106"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_1118",
+        "scope_1119"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-07-18"
+      },
+      "summary": "Retrieved 0 active ad limits at cutoff",
+      "source_ids": []
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-07-18"
+      },
+      "summary": "Retrieved 3 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_2013",
+        "delivery_2011",
+        "delivery_2012"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_117",
+          "ad_119",
+          "ad_122"
+        ]
+      },
+      "summary": "Inspected 3 local image/video creatives",
+      "source_ids": [
+        "ad_117",
+        "ad_119",
+        "ad_122"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_1118"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "vlm_media_inspection",
+      "input_tokens": 1357,
+      "output_tokens": 272,
+      "estimated_cost_usd": 0.000183,
+      "latency_ms": 1148.5
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "vlm_media_inspection",
+      "input_tokens": 1359,
+      "output_tokens": 234,
+      "estimated_cost_usd": 0.000172,
+      "latency_ms": 12483.9
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 3979,
+      "output_tokens": 469,
+      "estimated_cost_usd": 0.000439,
+      "latency_ms": 1890.1
+    }
+  ],
+  "warnings": [
+    "Media inspection fallback for ad_118: LLM call failed after 4 attempts: Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+  ],
+  "plan": {
+    "case_id": "case_106",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_1118"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_1119"
+        },
+        "spend_usd": 1182.48,
+        "qualifying_outcomes": 325,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.64,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 7.61,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 49,
+          "denominator": 644
+        }
+      },
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_1118"
+        },
+        "spend_usd": 1003.99,
+        "qualifying_outcomes": 195,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.15,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 8.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 29,
+          "denominator": 348
+        }
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_1118"
+        },
+        "spend_usd": 1003.99,
+        "qualifying_outcomes": 143,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.02,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 252
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "visual_and_copy_styling",
+        "proposed_change": "Incorporate crystal or decorative styling and emphasize clear call functionality in open-ear clip creatives, inspired by Anker soundcore's design focus.",
+        "reference": "ad_119",
+        "reason": "Anker soundcore's peer creative (ad_119) effectively highlights style and crystal accessories ('Open-ear and on-trend. AeroClip 2 pairs the clearest calls with a look for every outfit'), which can inform future JBL creative tests to drive engagement targets.",
+        "source_id": "ad_119"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_117",
+          "ad_118"
+        ],
+        "varied": [
+          "ad_variant_id"
+        ],
+        "held_fixed": [
+          "platform",
+          "channel",
+          "device",
+          "audience",
+          "country"
+        ],
+        "finding": null,
+        "decision_rule": "Select the ad variant that achieves a lower cost per retained Soundgear Clips order while maintaining an eligible return rate <= 10.0%.",
+        "estimated_cost_usd": 150.0,
+        "available_for_test_usd": 0.0,
+        "fits_budget": false,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_106",
+        "detail": "Objective cost_per_outcome (retained_eligible_soundgear_clips_order); budget $150; cutoff 2026-07-18; secondary eligible_soundgear_clips_return_rate <= 10.0%."
+      },
+      {
+        "source_id": "scope_1118",
+        "detail": "Eligible placement in California (Facebook/facebook_feed, iOS). cap $150."
+      },
+      {
+        "source_id": "scope_1119",
+        "detail": "Ineligible placement in Florida (Facebook/facebook_feed, Android). no cap."
+      },
+      {
+        "source_id": "delivery_2013",
+        "detail": "ad_118 ran in scope_1119 on 2026-06-09; spend $1182.48, 96025 impressions, 3055 clicks."
+      },
+      {
+        "source_id": "delivery_2011",
+        "detail": "ad_117 ran in scope_1118 on 2026-07-07; spend $1003.99, 82589 impressions, 1872 clicks."
+      },
+      {
+        "source_id": "delivery_2012",
+        "detail": "ad_118 ran in scope_1118 on 2026-07-07; spend $1003.99, 60189 impressions, 1252 clicks."
+      },
+      {
+        "source_id": "outcome-report_4229",
+        "detail": "Qualifying outcome retained_eligible_soundgear_clips_order=325 for delivery_2013 (reported 2026-06-16)."
+      },
+      {
+        "source_id": "outcome-report_4225",
+        "detail": "Qualifying outcome retained_eligible_soundgear_clips_order=195 for delivery_2011 (reported 2026-07-14)."
+      },
+      {
+        "source_id": "outcome-report_4227",
+        "detail": "Qualifying outcome retained_eligible_soundgear_clips_order=143 for delivery_2012 (reported 2026-07-14)."
+      },
+      {
+        "source_id": "secondary-report_2076",
+        "detail": "eligible_soundgear_clips_return_rate was 49 of 644 over 7 days for delivery_2013."
+      },
+      {
+        "source_id": "secondary-report_2074",
+        "detail": "eligible_soundgear_clips_return_rate was 29 of 348 over 7 days for delivery_2011."
+      },
+      {
+        "source_id": "secondary-report_2075",
+        "detail": "eligible_soundgear_clips_return_rate was 18 of 252 over 7 days for delivery_2012."
+      }
+    ],
+    "rationale": "We cannot directly set an engagement target using Anker soundcore metrics since Anker is a competing peer brand, but we can draw aesthetic inspiration from their lifestyle creative for future tests. Client spend in scope_1118 makes sense for retained Soundgear Clips orders using ad_117 based on the deterministic baseline allocation. Scope_1119 is ineligible, and all active variants meet the secondary return rate limit of <= 10.0%."
+  }
+}

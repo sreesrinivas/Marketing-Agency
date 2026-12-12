@@ -1,0 +1,235 @@
+{
+  "case_id": "case_461",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-18",
+  "mode": "deterministic-offline",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_21"
+      },
+      "summary": "Loaded brief for campaign_21",
+      "source_ids": [
+        "campaign_21"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_461"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_560",
+        "scope_561"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-10-18"
+      },
+      "summary": "Retrieved 0 active ad limits at cutoff",
+      "source_ids": []
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-10-18"
+      },
+      "summary": "Retrieved 3 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_1168",
+        "delivery_1166",
+        "delivery_1167"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_97",
+          "ad_98"
+        ]
+      },
+      "summary": "Inspected 2 local image/video creatives",
+      "source_ids": [
+        "ad_97",
+        "ad_98"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_560"
+      ]
+    }
+  ],
+  "llm_calls": [],
+  "warnings": [
+    "LLM semantic pass failed, using deterministic fallback: LLM call failed after 4 attempts: Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+  ],
+  "plan": {
+    "case_id": "case_461",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_560"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_561"
+        },
+        "spend_usd": 969.2,
+        "qualifying_outcomes": 270,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.59,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 9.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 72,
+          "denominator": 800
+        }
+      },
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_560"
+        },
+        "spend_usd": 775.4,
+        "qualifying_outcomes": 210,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.69,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 67,
+          "denominator": 670
+        }
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_560"
+        },
+        "spend_usd": 775.4,
+        "qualifying_outcomes": 160,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.85,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 40,
+          "denominator": 500
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_461",
+        "detail": "Objective cost_per_outcome (fulfilled_first_app_order_from_new_install); budget $130; cutoff 2026-10-18; secondary seven_day_uninstall_rate <= 10.0%."
+      },
+      {
+        "source_id": "scope_560",
+        "detail": "Eligible placement in Colorado (Google Ads/google_display, iOS). no cap."
+      },
+      {
+        "source_id": "scope_561",
+        "detail": "Ineligible placement in Texas (Google Ads/google_display, Android). no cap."
+      },
+      {
+        "source_id": "delivery_1168",
+        "detail": "ad_97 ran in scope_561 on 2026-06-11; spend $969.2, 110733 impressions, 2469 clicks."
+      },
+      {
+        "source_id": "delivery_1166",
+        "detail": "ad_97 ran in scope_560 on 2026-06-23; spend $775.4, 73501 impressions, 2129 clicks."
+      },
+      {
+        "source_id": "delivery_1167",
+        "detail": "ad_98 ran in scope_560 on 2026-06-23; spend $775.4, 60094 impressions, 1593 clicks."
+      },
+      {
+        "source_id": "outcome-report_2441",
+        "detail": "Qualifying outcome fulfilled_first_app_order_from_new_install=270 for delivery_1168 (reported 2026-06-15)."
+      },
+      {
+        "source_id": "outcome-report_2437",
+        "detail": "Qualifying outcome fulfilled_first_app_order_from_new_install=210 for delivery_1166 (reported 2026-06-27)."
+      },
+      {
+        "source_id": "outcome-report_2439",
+        "detail": "Qualifying outcome fulfilled_first_app_order_from_new_install=160 for delivery_1167 (reported 2026-06-27)."
+      },
+      {
+        "source_id": "secondary-report_1237",
+        "detail": "seven_day_uninstall_rate was 72 of 800 over 7 days for delivery_1168."
+      },
+      {
+        "source_id": "secondary-report_1235",
+        "detail": "seven_day_uninstall_rate was 67 of 670 over 7 days for delivery_1166."
+      },
+      {
+        "source_id": "secondary-report_1236",
+        "detail": "seven_day_uninstall_rate was 40 of 500 over 7 days for delivery_1167."
+      }
+    ],
+    "rationale": "Evaluated 3 ad-placement cohorts as of 2026-10-18: 3 passed seven_day_uninstall_rate <= 10.0%, 0 failed the secondary constraint, and 0 remain pending/unavailable. Allocated $130.0 to the strongest qualifying placements within caps and held $0.0 unallocated."
+  }
+}

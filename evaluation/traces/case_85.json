@@ -1,0 +1,286 @@
+{
+  "case_id": "case_85",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-17",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_21"
+      },
+      "summary": "Loaded brief for campaign_21",
+      "source_ids": [
+        "campaign_21"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_85"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_213",
+        "scope_214"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-10-17"
+      },
+      "summary": "Retrieved 0 active ad limits at cutoff",
+      "source_ids": []
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-10-17"
+      },
+      "summary": "Retrieved 3 deliveries, 2 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_654",
+        "delivery_655",
+        "delivery_656"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_174",
+          "ad_97",
+          "ad_98"
+        ]
+      },
+      "summary": "Inspected 3 local image/video creatives",
+      "source_ids": [
+        "ad_174",
+        "ad_97",
+        "ad_98"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_213"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 3652,
+      "output_tokens": 537,
+      "estimated_cost_usd": 0.000435,
+      "latency_ms": 2064.6
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_85",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_213"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_213"
+        },
+        "spend_usd": 476.84,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.68,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 9.47,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 63,
+          "denominator": 665
+        }
+      },
+      {
+        "ad_variant_id": "ad_174",
+        "scope": {
+          "scope_id": "scope_213"
+        },
+        "spend_usd": 476.84,
+        "qualifying_outcomes": 147,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.24,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": null,
+          "numerator": null,
+          "denominator": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_214"
+        },
+        "spend_usd": 405.37,
+        "qualifying_outcomes": 182,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.23,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 8.85,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 70,
+          "denominator": 791
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_174",
+        "element": "ad_copy",
+        "proposed_change": "Prepend the opening line 'Check the PUMA app for products you can order during the drop.\\n' to the existing body copy.",
+        "reference": "ab-test_85 arm_02",
+        "reason": "The A/B test in Colorado demonstrates that adding this opening line successfully increased fulfilled first app orders from 84 to 147 while maintaining strong performance.",
+        "source_id": "ab-test_85"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_85",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Opening line of ad copy ('Check the PUMA app for products you can order during the drop.')"
+        ],
+        "held_fixed": [
+          "Audience eligibility",
+          "Platform and placement",
+          "Delivery dates",
+          "Media asset",
+          "Offer",
+          "Original body copy",
+          "CTA label",
+          "Total arm spend"
+        ],
+        "finding": "Arm A (ad_97) generated 84 qualifying outcomes at a 5.68 USD cost per outcome with a 9.47% seven-day uninstall rate. Arm B (ad_174) generated 147 qualifying outcomes at a 3.24 USD cost per outcome with pending secondary metric status.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_85",
+        "detail": "Objective cost_per_outcome (fulfilled_first_app_order_from_new_install); budget $130; cutoff 2026-10-17; secondary seven_day_uninstall_rate <= 10.0%."
+      },
+      {
+        "source_id": "scope_213",
+        "detail": "Eligible placement in Colorado (Instagram/instagram_feed, iOS). cap $130."
+      },
+      {
+        "source_id": "scope_214",
+        "detail": "Ineligible placement in Texas (Instagram/instagram_feed, Android). no cap."
+      },
+      {
+        "source_id": "delivery_654",
+        "detail": "ad_97 ran in scope_213 on 2026-10-02; spend $476.84, 36804 impressions, 2520 clicks."
+      },
+      {
+        "source_id": "delivery_655",
+        "detail": "ad_174 ran in scope_213 on 2026-10-02; spend $476.84, 36804 impressions, 2912 clicks."
+      },
+      {
+        "source_id": "delivery_656",
+        "detail": "ad_98 ran in scope_214 on 2026-10-02; spend $405.37, 32284 impressions, 2520 clicks."
+      },
+      {
+        "source_id": "outcome-report_1364",
+        "detail": "Qualifying outcome fulfilled_first_app_order_from_new_install=84 for delivery_654 (reported 2026-10-10)."
+      },
+      {
+        "source_id": "outcome-report_1366",
+        "detail": "Qualifying outcome fulfilled_first_app_order_from_new_install=147 for delivery_655 (reported 2026-10-10)."
+      },
+      {
+        "source_id": "outcome-report_1368",
+        "detail": "Qualifying outcome fulfilled_first_app_order_from_new_install=182 for delivery_656 (reported 2026-10-10)."
+      },
+      {
+        "source_id": "secondary-report_748",
+        "detail": "seven_day_uninstall_rate was 63 of 665 over 7 days for delivery_654."
+      },
+      {
+        "source_id": "secondary-report_749",
+        "detail": "seven_day_uninstall_rate pending for delivery_655 (expected 2026-10-22)."
+      },
+      {
+        "source_id": "secondary-report_751",
+        "detail": "seven_day_uninstall_rate was 70 of 791 over 7 days for delivery_656."
+      },
+      {
+        "source_id": "ab-test_85",
+        "detail": "Completed A/B comparison reported 2026-10-15: This is the PUMA control in Colorado. The caption opens with “Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.” The button reads “Install Now”. Arm B contains the change. Added an opening line to the existing ad copy."
+      }
+    ],
+    "rationale": "The team can apply the proposed creative edit in Colorado as tested in ab-test_85, since ad_174 successfully improved performance with 147 outcomes at a 3.24 USD cost per outcome compared to ad_97's 84 outcomes at 5.68 USD. The deterministic baseline allocates the 130.0 USD budget entirely to ad_97 pending full confirmation, but the empirical A/B findings strongly support deploying the variant. Excluded options like ad_98 target Texas rather than Colorado, while ad_97 serves as the baseline control."
+  }
+}

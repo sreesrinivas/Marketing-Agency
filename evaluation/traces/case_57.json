@@ -1,0 +1,263 @@
+{
+  "case_id": "case_57",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-15",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_06"
+      },
+      "summary": "Loaded brief for campaign_06",
+      "source_ids": [
+        "campaign_06"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_57"
+      },
+      "summary": "Retrieved 3 scopes",
+      "source_ids": [
+        "scope_1084",
+        "scope_1085",
+        "scope_1086"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-03-15"
+      },
+      "summary": "Retrieved 0 active ad limits at cutoff",
+      "source_ids": []
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-03-15"
+      },
+      "summary": "Retrieved 4 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_1966",
+        "delivery_1967",
+        "delivery_1964",
+        "delivery_1965"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 4 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_1085"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 3102,
+      "output_tokens": 157,
+      "estimated_cost_usd": 0.00028,
+      "latency_ms": 1175.7
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_57",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_1085"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_1086"
+        },
+        "spend_usd": 504.4,
+        "qualifying_outcomes": 124,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.07,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 8.04,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 224
+        }
+      },
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_1084"
+        },
+        "spend_usd": 404.44,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "unavailable",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": null,
+          "numerator": null,
+          "denominator": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_1085"
+        },
+        "spend_usd": 428.28,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 180
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_1085"
+        },
+        "spend_usd": 428.28,
+        "qualifying_outcomes": 68,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.3,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 16,
+          "denominator": 240
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_57",
+        "detail": "Objective cost_per_outcome (four_distinct_lines_active_and_ports_complete); budget $145; cutoff 2026-03-15; secondary number_transfer_failure_rate <= 10.0%."
+      },
+      {
+        "source_id": "scope_1084",
+        "detail": "Ineligible placement in Dallas–Fort Worth (Facebook/facebook_feed, iOS). no cap."
+      },
+      {
+        "source_id": "scope_1085",
+        "detail": "Eligible placement in Dallas–Fort Worth (Facebook/facebook_feed, iOS). cap $145."
+      },
+      {
+        "source_id": "scope_1086",
+        "detail": "Ineligible placement in Houston (Facebook/facebook_feed, Android). no cap."
+      },
+      {
+        "source_id": "delivery_1966",
+        "detail": "ad_29 ran in scope_1086 on 2026-02-04; spend $504.4, 35003 impressions, 613 clicks."
+      },
+      {
+        "source_id": "delivery_1967",
+        "detail": "ad_28 ran in scope_1084 on 2026-02-11; spend $404.44, 26876 impressions, 1044 clicks."
+      },
+      {
+        "source_id": "delivery_1964",
+        "detail": "ad_28 ran in scope_1085 on 2026-03-04; spend $428.28, 27240 impressions, 680 clicks."
+      },
+      {
+        "source_id": "delivery_1965",
+        "detail": "ad_29 ran in scope_1085 on 2026-03-04; spend $428.28, 29557 impressions, 640 clicks."
+      },
+      {
+        "source_id": "outcome-report_4132",
+        "detail": "Qualifying outcome four_distinct_lines_active_and_ports_complete=124 for delivery_1966 (reported 2026-02-12)."
+      },
+      {
+        "source_id": "outcome-report_4128",
+        "detail": "Qualifying outcome four_distinct_lines_active_and_ports_complete=84 for delivery_1964 (reported 2026-03-12)."
+      },
+      {
+        "source_id": "outcome-report_4130",
+        "detail": "Qualifying outcome four_distinct_lines_active_and_ports_complete=68 for delivery_1965 (reported 2026-03-12)."
+      },
+      {
+        "source_id": "secondary-report_2034",
+        "detail": "number_transfer_failure_rate was 18 of 224 over 3 days for delivery_1966."
+      },
+      {
+        "source_id": "secondary-report_2032",
+        "detail": "number_transfer_failure_rate was 12 of 180 over 3 days for delivery_1964."
+      },
+      {
+        "source_id": "secondary-report_2033",
+        "detail": "number_transfer_failure_rate was 16 of 240 over 3 days for delivery_1965."
+      }
+    ],
+    "rationale": "Budget is allocated entirely to scope_1085 using ad_28, which achieves the lowest confirmed cost per qualifying outcome of $5.10 while satisfying the transfer failure rate limit of 6.67%. Other scopes are either ineligible or lack sufficient performance data within the specified delivery constraints. No additional creative edits or comparisons are required as the deterministic baseline allocation fully utilizes the $145.00 budget."
+  }
+}

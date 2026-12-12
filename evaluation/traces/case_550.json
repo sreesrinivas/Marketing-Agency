@@ -1,0 +1,297 @@
+{
+  "case_id": "case_550",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-19",
+  "mode": "deterministic-offline",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_02"
+      },
+      "summary": "Loaded brief for campaign_02",
+      "source_ids": [
+        "campaign_02"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_550"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_131",
+        "scope_132"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-12-19"
+      },
+      "summary": "Retrieved 0 active ad limits at cutoff",
+      "source_ids": []
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-12-19"
+      },
+      "summary": "Retrieved 3 deliveries, 2 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_529",
+        "delivery_530",
+        "delivery_531"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "max_confirmed_outcomes"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_09",
+          "ad_11",
+          "ad_145"
+        ]
+      },
+      "summary": "Inspected 3 local image/video creatives",
+      "source_ids": [
+        "ad_09",
+        "ad_11",
+        "ad_145"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_131"
+      ]
+    }
+  ],
+  "llm_calls": [],
+  "warnings": [
+    "LLM semantic pass failed, using deterministic fallback: LLM call failed after 4 attempts: Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+  ],
+  "plan": {
+    "case_id": "case_550",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_145",
+        "scope": {
+          "scope_id": "scope_131"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_131"
+        },
+        "spend_usd": 864.64,
+        "qualifying_outcomes": 91,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 91.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 5.49,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 637
+        }
+      },
+      {
+        "ad_variant_id": "ad_145",
+        "scope": {
+          "scope_id": "scope_131"
+        },
+        "spend_usd": 864.64,
+        "qualifying_outcomes": 154,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 154.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 5.36,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true,
+          "numerator": 42,
+          "denominator": 784
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_132"
+        },
+        "spend_usd": 735.0,
+        "qualifying_outcomes": 189,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 189.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 4.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true,
+          "numerator": 39,
+          "denominator": 806
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_145",
+        "element": "primary copy",
+        "proposed_change": "Test a clearer qualifying-action instruction in the opening copy while holding audience, placement, and CTA fixed.",
+        "reference": null,
+        "reason": "Isolates copy clarity impact on qualifying outcomes without confounding placement changes.",
+        "source_id": "ad_145"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_550",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the Target control in Twin Cities. Arm B contains the change. Added an opening line to the existing ad copy. The caption opens with “Apple Watch Series 12. Buy now & save 5% with Target Circle Card. Restrictions apply. See…” The button reads “Shop Now”.",
+          "This is the Target treatment in Twin Cities. Added an opening line to the existing ad copy. The caption opens with “Check holiday pickup availability for this Apple Watch before you order.” The button reads “Shop Now”."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Target control ran on Facebook feed in Twin Cities on 2026-12-07.",
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Target treatment ran on Facebook feed in Twin Cities on 2026-12-07."
+        ],
+        "finding": "arm_01 (ad_09, delivery_529): spend=$864.64, outcomes=91, 91 outcomes, late_gift_fulfillment_rate=5.49% (35/637, passes <=6.0%); arm_02 (ad_145, delivery_530): spend=$864.64, outcomes=154, 154 outcomes, late_gift_fulfillment_rate=5.36% (42/784, passes <=6.0%)",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Control (current rollout creative)",
+          "Treatment (proposed single-element edit)"
+        ],
+        "varied": [
+          "Single isolated creative element"
+        ],
+        "held_fixed": [
+          "Eligible audience",
+          "Placement",
+          "Offer",
+          "CTA",
+          "Arm spend"
+        ],
+        "finding": null,
+        "decision_rule": "Switch only if max_confirmed_outcomes improves and late_gift_fulfillment_rate stays <= 6.0% after both arms settle.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_550",
+        "detail": "Objective max_confirmed_outcomes (net_fulfilled_featured_apple_unit); budget $125; cutoff 2026-12-19; secondary late_gift_fulfillment_rate <= 6.0%."
+      },
+      {
+        "source_id": "scope_131",
+        "detail": "Eligible placement in Twin Cities (Facebook/facebook_feed, iOS). cap $125."
+      },
+      {
+        "source_id": "scope_132",
+        "detail": "Ineligible placement in Chicago (Facebook/facebook_feed, Android). no cap."
+      },
+      {
+        "source_id": "delivery_529",
+        "detail": "ad_09 ran in scope_131 on 2026-12-07; spend $864.64, 57641 impressions, 1927 clicks."
+      },
+      {
+        "source_id": "delivery_530",
+        "detail": "ad_145 ran in scope_131 on 2026-12-07; spend $864.64, 57641 impressions, 2013 clicks."
+      },
+      {
+        "source_id": "delivery_531",
+        "detail": "ad_11 ran in scope_132 on 2026-12-07; spend $735.0, 44147 impressions, 2156 clicks."
+      },
+      {
+        "source_id": "outcome-report_1114",
+        "detail": "Qualifying outcome net_fulfilled_featured_apple_unit=91 for delivery_529 (reported 2026-12-12)."
+      },
+      {
+        "source_id": "outcome-report_1116",
+        "detail": "Qualifying outcome net_fulfilled_featured_apple_unit=154 for delivery_530 (reported 2026-12-12)."
+      },
+      {
+        "source_id": "outcome-report_1118",
+        "detail": "Qualifying outcome net_fulfilled_featured_apple_unit=189 for delivery_531 (reported 2026-12-12)."
+      },
+      {
+        "source_id": "secondary-report_618",
+        "detail": "late_gift_fulfillment_rate was 35 of 637 over 3 days for delivery_529."
+      },
+      {
+        "source_id": "secondary-report_619",
+        "detail": "late_gift_fulfillment_rate was 42 of 784 over 3 days for delivery_530."
+      },
+      {
+        "source_id": "secondary-report_620",
+        "detail": "late_gift_fulfillment_rate was 39 of 806 over 3 days for delivery_531."
+      },
+      {
+        "source_id": "ab-test_550",
+        "detail": "Completed A/B comparison reported 2026-12-16: This is the Target control in Twin Cities. Arm B contains the change. Added an opening line to the existing ad copy. The caption opens with “Apple Watch Series 12. Buy now & save 5% with Target Circle Card. Restrictions apply. See…” The button reads “Shop Now”."
+      }
+    ],
+    "rationale": "Evaluated 3 ad-placement cohorts as of 2026-12-19: 3 passed late_gift_fulfillment_rate <= 6.0%, 0 failed the secondary constraint, and 0 remain pending/unavailable. Allocated $125.0 to the strongest qualifying placements within caps and held $0.0 unallocated."
+  }
+}

@@ -1,0 +1,284 @@
+{
+  "case_id": "case_134",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-12",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_04"
+      },
+      "summary": "Loaded brief for campaign_04",
+      "source_ids": [
+        "campaign_04"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_134"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_142",
+        "scope_143"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-12-12"
+      },
+      "summary": "Retrieved 0 active ad limits at cutoff",
+      "source_ids": []
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-12-12"
+      },
+      "summary": "Retrieved 3 deliveries, 2 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_546",
+        "delivery_547",
+        "delivery_548"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_148",
+          "ad_21",
+          "ad_23"
+        ]
+      },
+      "summary": "Inspected 3 local image/video creatives",
+      "source_ids": [
+        "ad_148",
+        "ad_21",
+        "ad_23"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_142"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 4952,
+      "output_tokens": 574,
+      "estimated_cost_usd": 0.000544,
+      "latency_ms": 2285.2
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_134",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_148",
+        "scope": {
+          "scope_id": "scope_142"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_142"
+        },
+        "spend_usd": 506.16,
+        "qualifying_outcomes": 66,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.67,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 7.27,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 48,
+          "denominator": 660
+        }
+      },
+      {
+        "ad_variant_id": "ad_148",
+        "scope": {
+          "scope_id": "scope_142"
+        },
+        "spend_usd": 506.16,
+        "qualifying_outcomes": 150,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.37,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 6.54,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 42,
+          "denominator": 642
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_143"
+        },
+        "spend_usd": 430.2,
+        "qualifying_outcomes": 180,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.39,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 7.23,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 498
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_148",
+        "element": "ad_copy and cta",
+        "proposed_change": "Prepend the opening line 'Find a participating Secret Santa poster to start your gift claim.' to the primary body copy and update the CTA button from 'Learn More' to 'See Details'.",
+        "reference": "ab-test_134",
+        "reason": "This specific creative edit (tested in arm_02 / ad_148) significantly improved the confirmed free-gift claim rate and reduced cost per outcome compared to the control ad_21.",
+        "source_id": "ab-test_134"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_134",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Opening line added to ad copy ('Find a participating Secret Santa poster to start your gift claim.')",
+          "CTA changed from 'Learn More' to 'See Details'"
+        ],
+        "held_fixed": [
+          "Audience eligibility ('Adults near participating Secret Santa posters')",
+          "Platform and placement (Facebook feed, mobile, iOS)",
+          "Delivery dates and total arm spend",
+          "Media asset (secret-santa-jeff-6s video)",
+          "Original body copy and offer"
+        ],
+        "finding": "Arm B (ad_148) achieved a substantially lower cost per confirmed outcome ($3.37 vs $7.67) and higher confirmed outcomes (150 vs 66) than Arm A control (ad_21), while maintaining a safe rejected eligible area claim rate of 6.54% (well below the 8.0% limit).",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_134",
+        "detail": "Objective cost_per_outcome (confirmed_eligible_gift_claim); budget $135; cutoff 2026-12-12; secondary rejected_eligible_area_claim_rate <= 8.0%."
+      },
+      {
+        "source_id": "scope_142",
+        "detail": "Eligible placement in Greater London (Facebook/facebook_feed, iOS). cap $135."
+      },
+      {
+        "source_id": "scope_143",
+        "detail": "Ineligible placement in West Midlands (Facebook/facebook_feed, Android). no cap."
+      },
+      {
+        "source_id": "delivery_546",
+        "detail": "ad_21 ran in scope_142 on 2026-11-25; spend $506.16, 41060 impressions, 1626 clicks."
+      },
+      {
+        "source_id": "delivery_547",
+        "detail": "ad_148 ran in scope_142 on 2026-11-25; spend $506.16, 41060 impressions, 1739 clicks."
+      },
+      {
+        "source_id": "delivery_548",
+        "detail": "ad_23 ran in scope_143 on 2026-11-25; spend $430.2, 46524 impressions, 2315 clicks."
+      },
+      {
+        "source_id": "outcome-report_1148",
+        "detail": "Qualifying outcome confirmed_eligible_gift_claim=66 for delivery_546 (reported 2026-11-28)."
+      },
+      {
+        "source_id": "outcome-report_1150",
+        "detail": "Qualifying outcome confirmed_eligible_gift_claim=150 for delivery_547 (reported 2026-11-28)."
+      },
+      {
+        "source_id": "outcome-report_1152",
+        "detail": "Qualifying outcome confirmed_eligible_gift_claim=180 for delivery_548 (reported 2026-11-28)."
+      },
+      {
+        "source_id": "secondary-report_636",
+        "detail": "rejected_eligible_area_claim_rate was 48 of 660 over 3 days for delivery_546."
+      },
+      {
+        "source_id": "secondary-report_637",
+        "detail": "rejected_eligible_area_claim_rate was 42 of 642 over 3 days for delivery_547."
+      },
+      {
+        "source_id": "secondary-report_638",
+        "detail": "rejected_eligible_area_claim_rate was 36 of 498 over 3 days for delivery_548."
+      },
+      {
+        "source_id": "ab-test_134",
+        "detail": "Completed A/B comparison reported 2026-12-04: This is the Cadbury control in Greater London. The caption opens with “What if you could send a free gift, in secret, to someone special? Look out for a poster near you…” The button reads “Learn More”. Arm B contains the change. Added an opening line to the existing ad copy. The CTA changed from “Learn More” to “See Details”."
+      }
+    ],
+    "rationale": "The deterministic baseline allocation fully funds ad_148 in scope_142 up to the $135.00 budget limit, as it proved superior in A/B test ab-test_134 with a cost per outcome of $3.37 and secondary rejection rate of 6.54%. No ads were blocked because all active variations meet the required visual, copy, and secondary limit thresholds. There is no unallocated budget remaining, and further testing or expansion would require additional regional eligibility or budget."
+  }
+}

@@ -1,0 +1,231 @@
+{
+  "case_id": "case_477",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-04",
+  "mode": "deterministic-offline",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_03"
+      },
+      "summary": "Loaded brief for campaign_03",
+      "source_ids": [
+        "campaign_03"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_477"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_568",
+        "scope_569"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-06-04"
+      },
+      "summary": "Retrieved 2 active ad limits at cutoff",
+      "source_ids": [
+        "ad-limit_721",
+        "ad-limit_719"
+      ]
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-06-04"
+      },
+      "summary": "Retrieved 3 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_1178",
+        "delivery_1179",
+        "delivery_1180"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "max_confirmed_outcomes"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$14.0",
+      "source_ids": [
+        "scope_568"
+      ]
+    }
+  ],
+  "llm_calls": [],
+  "warnings": [
+    "LLM semantic pass failed, using deterministic fallback: LLM call failed after 4 attempts: Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+  ],
+  "plan": {
+    "case_id": "case_477",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_568"
+        },
+        "allocation_usd": 116.0
+      }
+    ],
+    "unallocated_budget_usd": 14.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_568"
+        },
+        "spend_usd": 1183.49,
+        "qualifying_outcomes": 253,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 253.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.89,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 99,
+          "denominator": 1254
+        }
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_568"
+        },
+        "spend_usd": 1183.49,
+        "qualifying_outcomes": 187,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 187.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 55,
+          "denominator": 770
+        }
+      },
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_569"
+        },
+        "spend_usd": 1183.49,
+        "qualifying_outcomes": 308,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 308.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.82,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 66,
+          "denominator": 968
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_477",
+        "detail": "Objective max_confirmed_outcomes (first_fulfilled_attributed_app_order); budget $130; cutoff 2026-06-04; secondary seven_day_uninstall_rate <= 10.0%."
+      },
+      {
+        "source_id": "scope_568",
+        "detail": "Eligible placement in Seattle (Facebook/facebook_feed, iOS). no cap."
+      },
+      {
+        "source_id": "scope_569",
+        "detail": "Ineligible placement in Vancouver (Facebook/facebook_feed, iOS). no cap."
+      },
+      {
+        "source_id": "delivery_1178",
+        "detail": "ad_13 ran in scope_568 on 2026-05-22; spend $1183.49, 79243 impressions, 3149 clicks."
+      },
+      {
+        "source_id": "delivery_1179",
+        "detail": "ad_12 ran in scope_568 on 2026-05-22; spend $1183.49, 86355 impressions, 4379 clicks."
+      },
+      {
+        "source_id": "delivery_1180",
+        "detail": "ad_13 ran in scope_569 on 2026-05-22; spend $1183.49, 105281 impressions, 4499 clicks."
+      },
+      {
+        "source_id": "outcome-report_2462",
+        "detail": "Qualifying outcome first_fulfilled_attributed_app_order=253 for delivery_1178 (reported 2026-05-28)."
+      },
+      {
+        "source_id": "outcome-report_2464",
+        "detail": "Qualifying outcome first_fulfilled_attributed_app_order=187 for delivery_1179 (reported 2026-05-28)."
+      },
+      {
+        "source_id": "outcome-report_2467",
+        "detail": "Qualifying outcome first_fulfilled_attributed_app_order=308 for delivery_1180 (reported 2026-05-28)."
+      },
+      {
+        "source_id": "secondary-report_1247",
+        "detail": "seven_day_uninstall_rate was 99 of 1254 over 7 days for delivery_1178."
+      },
+      {
+        "source_id": "secondary-report_1248",
+        "detail": "seven_day_uninstall_rate was 55 of 770 over 7 days for delivery_1179."
+      },
+      {
+        "source_id": "secondary-report_1249",
+        "detail": "seven_day_uninstall_rate was 66 of 968 over 7 days for delivery_1180."
+      },
+      {
+        "source_id": "ad-limit_721",
+        "detail": "ad_13 in scope_568: max_spend=$57.0, Signed indivisible booking for the next flight: $57 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement."
+      },
+      {
+        "source_id": "ad-limit_719",
+        "detail": "ad_12 in scope_568: max_spend=$116.0, Signed indivisible booking for the next flight: $116 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement."
+      }
+    ],
+    "rationale": "Evaluated 3 ad-placement cohorts as of 2026-06-04: 3 passed seven_day_uninstall_rate <= 10.0%, 0 failed the secondary constraint, and 0 remain pending/unavailable. Allocated $116.0 to the strongest qualifying placements within caps and held $14.0 unallocated."
+  }
+}

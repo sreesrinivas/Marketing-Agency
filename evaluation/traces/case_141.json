@@ -1,0 +1,243 @@
+{
+  "case_id": "case_141",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-26",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_22"
+      },
+      "summary": "Loaded brief for campaign_22",
+      "source_ids": [
+        "campaign_22"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_141"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_387",
+        "scope_388"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-07-26"
+      },
+      "summary": "Retrieved 0 active ad limits at cutoff",
+      "source_ids": []
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-07-26"
+      },
+      "summary": "Retrieved 3 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_905",
+        "delivery_903",
+        "delivery_904"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_101",
+          "ad_102"
+        ]
+      },
+      "summary": "Inspected 2 local image/video creatives",
+      "source_ids": [
+        "ad_101",
+        "ad_102"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_387"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 3762,
+      "output_tokens": 229,
+      "estimated_cost_usd": 0.000351,
+      "latency_ms": 1150.9
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_141",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_387"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_388"
+        },
+        "spend_usd": 1123.4,
+        "qualifying_outcomes": 270,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.16,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 7.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 56,
+          "denominator": 800
+        }
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_387"
+        },
+        "spend_usd": 898.7,
+        "qualifying_outcomes": 210,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.28,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 9.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": false,
+          "numerator": 45,
+          "denominator": 500
+        }
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_387"
+        },
+        "spend_usd": 898.7,
+        "qualifying_outcomes": 160,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.62,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 6.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 45,
+          "denominator": 750
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_141",
+        "detail": "Objective cost_per_outcome (fulfilled_paid_featured_tiramisu_drink_order); budget $135; cutoff 2026-07-26; secondary paid_pickup_cancellation_rate <= 8.0%."
+      },
+      {
+        "source_id": "scope_387",
+        "detail": "Eligible placement in Los Angeles (Facebook/facebook_feed, iPadOS). cap $135."
+      },
+      {
+        "source_id": "scope_388",
+        "detail": "Ineligible placement in Orange County (Facebook/facebook_feed, Android). no cap."
+      },
+      {
+        "source_id": "delivery_905",
+        "detail": "ad_102 ran in scope_388 on 2026-06-26; spend $1123.4, 71412 impressions, 2108 clicks."
+      },
+      {
+        "source_id": "delivery_903",
+        "detail": "ad_102 ran in scope_387 on 2026-07-08; spend $898.7, 43549 impressions, 1213 clicks."
+      },
+      {
+        "source_id": "delivery_904",
+        "detail": "ad_101 ran in scope_387 on 2026-07-08; spend $898.7, 41174 impressions, 1686 clicks."
+      },
+      {
+        "source_id": "outcome-report_1839",
+        "detail": "Qualifying outcome fulfilled_paid_featured_tiramisu_drink_order=270 for delivery_905 (reported 2026-06-29)."
+      },
+      {
+        "source_id": "outcome-report_1835",
+        "detail": "Qualifying outcome fulfilled_paid_featured_tiramisu_drink_order=210 for delivery_903 (reported 2026-07-11)."
+      },
+      {
+        "source_id": "outcome-report_1837",
+        "detail": "Qualifying outcome fulfilled_paid_featured_tiramisu_drink_order=160 for delivery_904 (reported 2026-07-11)."
+      },
+      {
+        "source_id": "secondary-report_974",
+        "detail": "paid_pickup_cancellation_rate was 56 of 800 over 3 days for delivery_905."
+      },
+      {
+        "source_id": "secondary-report_972",
+        "detail": "paid_pickup_cancellation_rate was 45 of 500 over 3 days for delivery_903."
+      },
+      {
+        "source_id": "secondary-report_973",
+        "detail": "paid_pickup_cancellation_rate was 45 of 750 over 3 days for delivery_904."
+      }
+    ],
+    "rationale": "Ad 101 in scope_387 is funded for the $135 budget because it meets the secondary limit with a 6.0% cancellation rate (below the 8% cap). Ad 102 in scope_387 is excluded as its 9.0% cancellation rate violates the 8% threshold. Ad 102 in scope_388 is ineligible as specified by campaign scope constraints."
+  }
+}

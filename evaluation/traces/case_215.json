@@ -1,0 +1,339 @@
+{
+  "case_id": "case_215",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-04",
+  "mode": "deterministic-offline",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_18"
+      },
+      "summary": "Loaded brief for campaign_18",
+      "source_ids": [
+        "campaign_18"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_215"
+      },
+      "summary": "Retrieved 3 scopes",
+      "source_ids": [
+        "scope_780",
+        "scope_781",
+        "scope_782"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-07-04"
+      },
+      "summary": "Retrieved 0 active ad limits at cutoff",
+      "source_ids": []
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-07-04"
+      },
+      "summary": "Retrieved 6 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_1511",
+        "delivery_1512",
+        "delivery_1513",
+        "delivery_1514",
+        "delivery_1515",
+        "delivery_1516"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 6 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_781"
+      ]
+    }
+  ],
+  "llm_calls": [],
+  "warnings": [
+    "LLM semantic pass failed, using deterministic fallback: LLM call failed after 4 attempts: Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+  ],
+  "plan": {
+    "case_id": "case_215",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_781"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_780"
+        },
+        "spend_usd": 479.75,
+        "qualifying_outcomes": 95,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.05,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.27,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 40,
+          "denominator": 550
+        }
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_780"
+        },
+        "spend_usd": 479.75,
+        "qualifying_outcomes": 55,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.94,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 45,
+          "denominator": 567
+        }
+      },
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_781"
+        },
+        "spend_usd": 479.75,
+        "qualifying_outcomes": 50,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.6,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.32,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 15,
+          "denominator": 205
+        }
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_781"
+        },
+        "spend_usd": 479.75,
+        "qualifying_outcomes": 115,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 265
+        }
+      },
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_782"
+        },
+        "spend_usd": 1279.4,
+        "qualifying_outcomes": 110,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.63,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.74,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 60,
+          "denominator": 775
+        }
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_782"
+        },
+        "spend_usd": 906.2,
+        "qualifying_outcomes": 155,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.85,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.75,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 55,
+          "denominator": 710
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_215",
+        "detail": "Objective cost_per_outcome (fulfilled_eligible_first_grocery_order); budget $160; cutoff 2026-07-04; secondary substitution_rate <= 10.0%."
+      },
+      {
+        "source_id": "scope_780",
+        "detail": "Ineligible placement in Atlanta (Facebook/facebook_feed, iOS). no cap."
+      },
+      {
+        "source_id": "scope_781",
+        "detail": "Eligible placement in Atlanta (Facebook/facebook_feed, web). cap $160."
+      },
+      {
+        "source_id": "scope_782",
+        "detail": "Ineligible placement in Chicago (Facebook/facebook_feed, Android). no cap."
+      },
+      {
+        "source_id": "delivery_1511",
+        "detail": "ad_81 ran in scope_780 on 2026-06-18; spend $479.75, 32574 impressions, 1305 clicks."
+      },
+      {
+        "source_id": "delivery_1512",
+        "detail": "ad_82 ran in scope_780 on 2026-06-18; spend $479.75, 42671 impressions, 1290 clicks."
+      },
+      {
+        "source_id": "delivery_1513",
+        "detail": "ad_81 ran in scope_781 on 2026-06-18; spend $479.75, 31869 impressions, 1090 clicks."
+      },
+      {
+        "source_id": "delivery_1514",
+        "detail": "ad_82 ran in scope_781 on 2026-06-18; spend $479.75, 41321 impressions, 1170 clicks."
+      },
+      {
+        "source_id": "delivery_1515",
+        "detail": "ad_81 ran in scope_782 on 2026-06-18; spend $1279.4, 87383 impressions, 2265 clicks."
+      },
+      {
+        "source_id": "delivery_1516",
+        "detail": "ad_82 ran in scope_782 on 2026-06-18; spend $906.2, 60244 impressions, 2750 clicks."
+      },
+      {
+        "source_id": "outcome-report_3178",
+        "detail": "Qualifying outcome fulfilled_eligible_first_grocery_order=95 for delivery_1511 (reported 2026-06-22)."
+      },
+      {
+        "source_id": "outcome-report_3180",
+        "detail": "Qualifying outcome fulfilled_eligible_first_grocery_order=55 for delivery_1512 (reported 2026-06-22)."
+      },
+      {
+        "source_id": "outcome-report_3182",
+        "detail": "Qualifying outcome fulfilled_eligible_first_grocery_order=50 for delivery_1513 (reported 2026-06-22)."
+      },
+      {
+        "source_id": "outcome-report_3184",
+        "detail": "Qualifying outcome fulfilled_eligible_first_grocery_order=115 for delivery_1514 (reported 2026-06-22)."
+      },
+      {
+        "source_id": "outcome-report_3186",
+        "detail": "Qualifying outcome fulfilled_eligible_first_grocery_order=110 for delivery_1515 (reported 2026-06-22)."
+      },
+      {
+        "source_id": "outcome-report_3188",
+        "detail": "Qualifying outcome fulfilled_eligible_first_grocery_order=155 for delivery_1516 (reported 2026-06-22)."
+      },
+      {
+        "source_id": "secondary-report_1581",
+        "detail": "substitution_rate was 45 of 567 over 3 days for delivery_1512."
+      },
+      {
+        "source_id": "secondary-report_1580",
+        "detail": "substitution_rate was 40 of 550 over 3 days for delivery_1511."
+      },
+      {
+        "source_id": "secondary-report_1583",
+        "detail": "substitution_rate was 20 of 265 over 3 days for delivery_1514."
+      },
+      {
+        "source_id": "secondary-report_1584",
+        "detail": "substitution_rate was 60 of 775 over 3 days for delivery_1515."
+      },
+      {
+        "source_id": "secondary-report_1585",
+        "detail": "substitution_rate was 55 of 710 over 3 days for delivery_1516."
+      },
+      {
+        "source_id": "secondary-report_1582",
+        "detail": "substitution_rate was 15 of 205 over 3 days for delivery_1513."
+      }
+    ],
+    "rationale": "Evaluated 6 ad-placement cohorts as of 2026-07-04: 6 passed substitution_rate <= 10.0%, 0 failed the secondary constraint, and 0 remain pending/unavailable. Allocated $160.0 to the strongest qualifying placements within caps and held $0.0 unallocated."
+  }
+}

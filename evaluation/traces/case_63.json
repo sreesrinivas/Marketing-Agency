@@ -1,0 +1,263 @@
+{
+  "case_id": "case_63",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-13",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_06"
+      },
+      "summary": "Loaded brief for campaign_06",
+      "source_ids": [
+        "campaign_06"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_63"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_345",
+        "scope_346"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-03-13"
+      },
+      "summary": "Retrieved 2 active ad limits at cutoff",
+      "source_ids": [
+        "ad-limit_709",
+        "ad-limit_707"
+      ]
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-03-13"
+      },
+      "summary": "Retrieved 3 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_837",
+        "delivery_838",
+        "delivery_839"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "max_confirmed_outcomes"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_28",
+          "ad_29"
+        ]
+      },
+      "summary": "Inspected 2 local image/video creatives",
+      "source_ids": [
+        "ad_28",
+        "ad_29"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$14.0",
+      "source_ids": [
+        "scope_345"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "vlm_media_inspection",
+      "input_tokens": 5719,
+      "output_tokens": 463,
+      "estimated_cost_usd": 0.000568,
+      "latency_ms": 1740.5
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "stage": "strategic_reasoning",
+      "input_tokens": 4016,
+      "output_tokens": 329,
+      "estimated_cost_usd": 0.001066,
+      "latency_ms": 56877.4
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_63",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_345"
+        },
+        "allocation_usd": 131.0
+      }
+    ],
+    "unallocated_budget_usd": 14.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_345"
+        },
+        "spend_usd": 414.16,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 48.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 468
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_345"
+        },
+        "spend_usd": 414.16,
+        "qualifying_outcomes": 64,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 64.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.46,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 268
+        }
+      },
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_346"
+        },
+        "spend_usd": 414.16,
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 108.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.26,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 27,
+          "denominator": 372
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_63",
+        "detail": "Objective max_confirmed_outcomes (four_distinct_lines_active_and_ports_complete); budget $145; cutoff 2026-03-13; secondary number_transfer_failure_rate <= 10.0%."
+      },
+      {
+        "source_id": "scope_345",
+        "detail": "Eligible placement in Dallas–Fort Worth (Instagram/instagram_feed, iOS). no cap."
+      },
+      {
+        "source_id": "scope_346",
+        "detail": "Ineligible placement in Monterrey (Instagram/instagram_feed, Android). no cap."
+      },
+      {
+        "source_id": "delivery_837",
+        "detail": "ad_28 ran in scope_345 on 2026-02-13; spend $414.16, 31024 impressions, 1242 clicks."
+      },
+      {
+        "source_id": "delivery_838",
+        "detail": "ad_29 ran in scope_345 on 2026-02-13; spend $414.16, 28937 impressions, 958 clicks."
+      },
+      {
+        "source_id": "delivery_839",
+        "detail": "ad_28 ran in scope_346 on 2026-02-13; spend $414.16, 34935 impressions, 827 clicks."
+      },
+      {
+        "source_id": "outcome-report_1682",
+        "detail": "Qualifying outcome four_distinct_lines_active_and_ports_complete=48 for delivery_837 (reported 2026-02-23)."
+      },
+      {
+        "source_id": "outcome-report_1681",
+        "detail": "Qualifying outcome four_distinct_lines_active_and_ports_complete=64 for delivery_838 (reported 2026-02-21)."
+      },
+      {
+        "source_id": "outcome-report_1684",
+        "detail": "Qualifying outcome four_distinct_lines_active_and_ports_complete=108 for delivery_839 (reported 2026-02-21)."
+      },
+      {
+        "source_id": "secondary-report_907",
+        "detail": "number_transfer_failure_rate was 20 of 268 over 3 days for delivery_838."
+      },
+      {
+        "source_id": "secondary-report_908",
+        "detail": "number_transfer_failure_rate was 27 of 372 over 3 days for delivery_839."
+      },
+      {
+        "source_id": "secondary-report_906",
+        "detail": "number_transfer_failure_rate was 36 of 468 over 3 days for delivery_837."
+      },
+      {
+        "source_id": "ad-limit_709",
+        "detail": "ad_29 in scope_345: max_spend=$62.0, Signed indivisible booking for the next flight: $62 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement."
+      },
+      {
+        "source_id": "ad-limit_707",
+        "detail": "ad_28 in scope_345: max_spend=$131.0, Signed indivisible booking for the next flight: $131 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement."
+      }
+    ],
+    "rationale": "Ad ad_28 in Dallas–Fort Worth (scope_345) is funded for its full $131.00 signed block, projecting 15 completed four-line households ((131.00 / 414.16) * 48 rounded down) with a compliant 7.69% transfer failure rate. In comparison, ad_29's $62.00 block yields only 9 projected households ((62.00 / 414.16) * 64 rounded down), while scope_346 is ineligible and excluded. With AT&T restricted to booking at most one indivisible block, $14.00 of the $145.00 budget remains unallocated; revised block quotes or updated conversion rates shifting projected yield in favor of ad_29 would alter this plan."
+  }
+}

@@ -1,0 +1,273 @@
+{
+  "case_id": "case_424",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-22",
+  "mode": "deterministic-offline",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_10"
+      },
+      "summary": "Loaded brief for campaign_10",
+      "source_ids": [
+        "campaign_10"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_424"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_165",
+        "scope_166"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-08-22"
+      },
+      "summary": "Retrieved 0 active ad limits at cutoff",
+      "source_ids": []
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-08-22"
+      },
+      "summary": "Retrieved 3 deliveries, 2 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_581",
+        "delivery_582",
+        "delivery_583"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_157",
+          "ad_46",
+          "ad_47"
+        ]
+      },
+      "summary": "Inspected 3 local image/video creatives",
+      "source_ids": [
+        "ad_157",
+        "ad_46",
+        "ad_47"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_165"
+      ]
+    }
+  ],
+  "llm_calls": [],
+  "warnings": [
+    "LLM semantic pass failed, using deterministic fallback: LLM call failed after 4 attempts: Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+  ],
+  "plan": {
+    "case_id": "case_424",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_157",
+        "scope": {
+          "scope_id": "scope_165"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_165"
+        },
+        "spend_usd": 544.24,
+        "qualifying_outcomes": 52,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.47,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 336
+        }
+      },
+      {
+        "ad_variant_id": "ad_157",
+        "scope": {
+          "scope_id": "scope_165"
+        },
+        "spend_usd": 544.24,
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.04,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 7.07,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 396
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_166"
+        },
+        "spend_usd": 462.6,
+        "qualifying_outcomes": 128,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.61,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 7.07,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 396
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_157",
+        "element": "primary copy",
+        "proposed_change": "Test a clearer qualifying-action instruction in the opening copy while holding audience, placement, and CTA fixed.",
+        "reference": null,
+        "reason": "Isolates copy clarity impact on qualifying outcomes without confounding placement changes.",
+        "source_id": "ad_157"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_424",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the NVIDIA control in Northeast. The caption opens with “Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure…” The button reads “Learn more”. Arm B contains the change. Added an opening line to the existing ad copy.",
+          "This is the NVIDIA treatment in Northeast. The caption opens with “Start here if you are planning AI factory infrastructure.” The button reads “Learn more”. Added an opening line to the existing ad copy."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The NVIDIA control ran on Facebook feed in Northeast on 2026-03-28.",
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The NVIDIA treatment ran on Facebook feed in Northeast on 2026-03-28."
+        ],
+        "finding": "arm_01 (ad_46, delivery_581): spend=$544.24, outcomes=52, $10.47/outcome, failed_guide_delivery_rate=7.14% (24/336, passes <=8.0%); arm_02 (ad_157, delivery_582): spend=$544.24, outcomes=108, $5.04/outcome, failed_guide_delivery_rate=7.07% (28/396, passes <=8.0%)",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_424",
+        "detail": "Objective cost_per_outcome (unique_confirmed_ai_factory_guide_download); budget $120; cutoff 2026-08-22; secondary failed_guide_delivery_rate <= 8.0%."
+      },
+      {
+        "source_id": "scope_165",
+        "detail": "Eligible placement in Northeast (Facebook/facebook_feed, iOS). cap $120."
+      },
+      {
+        "source_id": "scope_166",
+        "detail": "Ineligible placement in West Coast (Facebook/facebook_feed, Android). no cap."
+      },
+      {
+        "source_id": "delivery_581",
+        "detail": "ad_46 ran in scope_165 on 2026-03-28; spend $544.24, 40478 impressions, 1739 clicks."
+      },
+      {
+        "source_id": "delivery_582",
+        "detail": "ad_157 ran in scope_165 on 2026-03-28; spend $544.24, 40478 impressions, 1853 clicks."
+      },
+      {
+        "source_id": "delivery_583",
+        "detail": "ad_47 ran in scope_166 on 2026-03-28; spend $462.6, 31731 impressions, 1741 clicks."
+      },
+      {
+        "source_id": "outcome-report_1218",
+        "detail": "Qualifying outcome unique_confirmed_ai_factory_guide_download=52 for delivery_581 (reported 2026-03-31)."
+      },
+      {
+        "source_id": "outcome-report_1220",
+        "detail": "Qualifying outcome unique_confirmed_ai_factory_guide_download=108 for delivery_582 (reported 2026-03-31)."
+      },
+      {
+        "source_id": "outcome-report_1222",
+        "detail": "Qualifying outcome unique_confirmed_ai_factory_guide_download=128 for delivery_583 (reported 2026-03-31)."
+      },
+      {
+        "source_id": "secondary-report_672",
+        "detail": "failed_guide_delivery_rate was 24 of 336 over 3 days for delivery_581."
+      },
+      {
+        "source_id": "secondary-report_673",
+        "detail": "failed_guide_delivery_rate was 28 of 396 over 3 days for delivery_582."
+      },
+      {
+        "source_id": "secondary-report_674",
+        "detail": "failed_guide_delivery_rate was 28 of 396 over 3 days for delivery_583."
+      },
+      {
+        "source_id": "ab-test_424",
+        "detail": "Completed A/B comparison reported 2026-04-06: This is the NVIDIA control in Northeast. The caption opens with “Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure…” The button reads “Learn more”. Arm B contains the change. Added an opening line to the existing ad copy."
+      }
+    ],
+    "rationale": "Evaluated 3 ad-placement cohorts as of 2026-08-22: 3 passed failed_guide_delivery_rate <= 8.0%, 0 failed the secondary constraint, and 0 remain pending/unavailable. Allocated $120.0 to the strongest qualifying placements within caps and held $0.0 unallocated."
+  }
+}

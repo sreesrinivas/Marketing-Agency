@@ -1,0 +1,257 @@
+{
+  "case_id": "case_138",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-09",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_04"
+      },
+      "summary": "Loaded brief for campaign_04",
+      "source_ids": [
+        "campaign_04"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_138"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_295",
+        "scope_296"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-12-09"
+      },
+      "summary": "Retrieved 1 active ad limits at cutoff",
+      "source_ids": [
+        "ad-limit_22"
+      ]
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-12-09"
+      },
+      "summary": "Retrieved 3 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_762",
+        "delivery_763",
+        "delivery_764"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_21",
+          "ad_23"
+        ]
+      },
+      "summary": "Inspected 2 local image/video creatives",
+      "source_ids": [
+        "ad_21",
+        "ad_23"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 2
+      },
+      "summary": "Validated 2 allocations, unallocated=$46.0",
+      "source_ids": [
+        "scope_295",
+        "scope_296"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 4185,
+      "output_tokens": 167,
+      "estimated_cost_usd": 0.000364,
+      "latency_ms": 1160.5
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_138",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_295"
+        },
+        "allocation_usd": 58.0
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_296"
+        },
+        "allocation_usd": 77.0
+      }
+    ],
+    "unallocated_budget_usd": 46.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_295"
+        },
+        "spend_usd": 112.0,
+        "qualifying_outcomes": 24,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.67,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 3,
+          "denominator": 51
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_296"
+        },
+        "spend_usd": 112.0,
+        "qualifying_outcomes": 18,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.22,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 3,
+          "denominator": 48
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_295"
+        },
+        "spend_usd": 112.0,
+        "qualifying_outcomes": 31,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.61,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 10.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": false,
+          "numerator": 6,
+          "denominator": 59
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_138",
+        "detail": "Objective cost_per_outcome (confirmed_eligible_gift_claim); budget $181; cutoff 2026-12-09; secondary rejected_eligible_area_claim_rate <= 8.0%."
+      },
+      {
+        "source_id": "scope_295",
+        "detail": "Eligible placement in Greater London (Facebook/facebook_feed, iOS). cap $76."
+      },
+      {
+        "source_id": "scope_296",
+        "detail": "Eligible placement in West Midlands (Facebook/facebook_feed, Android). cap $77."
+      },
+      {
+        "source_id": "delivery_762",
+        "detail": "ad_21 ran in scope_295 on 2026-11-28; spend $112.0, 6010 impressions, 186 clicks."
+      },
+      {
+        "source_id": "delivery_763",
+        "detail": "ad_23 ran in scope_296 on 2026-11-28; spend $112.0, 6420 impressions, 225 clicks."
+      },
+      {
+        "source_id": "delivery_764",
+        "detail": "ad_23 ran in scope_295 on 2026-11-28; spend $112.0, 6830 impressions, 264 clicks."
+      },
+      {
+        "source_id": "outcome-report_1523",
+        "detail": "Qualifying outcome confirmed_eligible_gift_claim=24 for delivery_762 (reported 2026-12-01)."
+      },
+      {
+        "source_id": "outcome-report_1525",
+        "detail": "Qualifying outcome confirmed_eligible_gift_claim=18 for delivery_763 (reported 2026-12-01)."
+      },
+      {
+        "source_id": "outcome-report_1527",
+        "detail": "Qualifying outcome confirmed_eligible_gift_claim=31 for delivery_764 (reported 2026-12-01)."
+      },
+      {
+        "source_id": "secondary-report_831",
+        "detail": "rejected_eligible_area_claim_rate was 3 of 51 over 3 days for delivery_762."
+      },
+      {
+        "source_id": "secondary-report_832",
+        "detail": "rejected_eligible_area_claim_rate was 3 of 48 over 3 days for delivery_763."
+      },
+      {
+        "source_id": "secondary-report_833",
+        "detail": "rejected_eligible_area_claim_rate was 6 of 59 over 3 days for delivery_764."
+      },
+      {
+        "source_id": "ad-limit_22",
+        "detail": "ad_21 in scope_295: max_spend=$58.0, Signed placement clearance for the current rollout. London talent clearance for the new overlay begins 2026-12-10. The existing booth cut remains approved for rollout. Media is $23 per arm with no setup charge. The slot takes 19 unique eligible people per arm, with 24 available per arm and room to assign 21 per arm each day. Allow two days after delivery for the claims review. Compute the result date by adding full delivery days and then full review days to the start date. The start date is day zero."
+      }
+    ],
+    "rationale": "The deterministic baseline allocation funds London (scope_295) with ad_21 ($58.00) and West Midlands (scope_296) with ad_23 ($77.00), leaving an unallocated budget of $46.00. No ad variants violate the active ad limits or visual/copy constraints provided in the case data. Therefore, the supported regional rollout allocation remains valid and compliant with all performance and safety thresholds."
+  }
+}

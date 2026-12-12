@@ -1,0 +1,191 @@
+{
+  "case_id": "case_43",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-24",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_09"
+      },
+      "summary": "Loaded brief for campaign_09",
+      "source_ids": [
+        "campaign_09"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_43"
+      },
+      "summary": "Retrieved 1 scopes",
+      "source_ids": [
+        "scope_333"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-03-24"
+      },
+      "summary": "Retrieved 1 active ad limits at cutoff",
+      "source_ids": [
+        "ad-limit_71"
+      ]
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-03-24"
+      },
+      "summary": "Retrieved 2 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_820",
+        "delivery_821"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 2 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_333"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 2570,
+      "output_tokens": 216,
+      "estimated_cost_usd": 0.000258,
+      "latency_ms": 1444.6
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_43",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_333"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_333"
+        },
+        "spend_usd": 82.98,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.15,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 4,
+          "denominator": 56
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_333"
+        },
+        "spend_usd": 82.98,
+        "qualifying_outcomes": 11,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.54,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 6,
+          "denominator": 81
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_43",
+        "detail": "Objective cost_per_outcome (retained_eligible_fold8_switcher_order); budget $160; cutoff 2026-03-24; secondary eligible_fold8_return_rate <= 10.0%."
+      },
+      {
+        "source_id": "scope_333",
+        "detail": "Eligible placement in California (Instagram/instagram_feed, iOS). cap $160."
+      },
+      {
+        "source_id": "delivery_820",
+        "detail": "ad_41 ran in scope_333 on 2026-03-13; spend $82.98, 4901 impressions, 146 clicks."
+      },
+      {
+        "source_id": "delivery_821",
+        "detail": "ad_42 ran in scope_333 on 2026-03-13; spend $82.98, 8662 impressions, 252 clicks."
+      },
+      {
+        "source_id": "outcome-report_1641",
+        "detail": "Qualifying outcome retained_eligible_fold8_switcher_order=11 for delivery_821 (reported 2026-03-21)."
+      },
+      {
+        "source_id": "outcome-report_1643",
+        "detail": "Qualifying outcome retained_eligible_fold8_switcher_order=20 for delivery_820 (reported 2026-03-24)."
+      },
+      {
+        "source_id": "secondary-report_889",
+        "detail": "eligible_fold8_return_rate was 4 of 56 over 7 days for delivery_820."
+      },
+      {
+        "source_id": "secondary-report_890",
+        "detail": "eligible_fold8_return_rate was 6 of 81 over 7 days for delivery_821."
+      },
+      {
+        "source_id": "ad-limit_71",
+        "detail": "ad_42 in scope_333: max_spend=$80.0, Current approved ceiling for this delivery line."
+      }
+    ],
+    "rationale": "We can fully commit the $160 budget to ad_41 because it meets the minimum threshold of 9 confirmed outcomes (achieving 20 qualifying outcomes), satisfies the return rate limit of 7.14% (well below the 10.0% max limit), and delivers an optimal cost per outcome of $4.15. Ad_42 is constrained by its approved delivery ceiling limit of $80.00 and has a higher cost per outcome of $7.54, leaving 0.0 unallocated budget in the deterministic baseline allocation. No further creative edits or tests are required as ad_41 successfully captures the full budget while strictly satisfying all constraints."
+  }
+}

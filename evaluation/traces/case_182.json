@@ -1,0 +1,274 @@
+{
+  "case_id": "case_182",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-13",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_12"
+      },
+      "summary": "Loaded brief for campaign_12",
+      "source_ids": [
+        "campaign_12"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_182"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_307",
+        "scope_308"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-01-13"
+      },
+      "summary": "Retrieved 1 active ad limits at cutoff",
+      "source_ids": [
+        "ad-limit_40"
+      ]
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-01-13"
+      },
+      "summary": "Retrieved 3 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_780",
+        "delivery_781",
+        "delivery_782"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 2
+      },
+      "summary": "Validated 2 allocations, unallocated=$63.0",
+      "source_ids": [
+        "scope_307",
+        "scope_308"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 2716,
+      "output_tokens": 584,
+      "estimated_cost_usd": 0.000379,
+      "latency_ms": 1934.6
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_182",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_307"
+        },
+        "allocation_usd": 60.0
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_308"
+        },
+        "allocation_usd": 73.0
+      }
+    ],
+    "unallocated_budget_usd": 63.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_307"
+        },
+        "spend_usd": 102.0,
+        "qualifying_outcomes": 25,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.08,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 17.31,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true,
+          "numerator": 9,
+          "denominator": 52
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_308"
+        },
+        "spend_usd": 102.0,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 18.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true,
+          "numerator": 9,
+          "denominator": 50
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_307"
+        },
+        "spend_usd": 102.0,
+        "qualifying_outcomes": 32,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.19,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 23.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": false,
+          "numerator": 14,
+          "denominator": 60
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_160",
+        "element": "ad_copy",
+        "proposed_change": "Incorporate a concrete cost-ownership example to make the offer clearer for finance teams.",
+        "reference": "ad_160",
+        "reason": "Tests whether a concrete cost-ownership example improves engagement and demo attendance for finance teams.",
+        "source_id": "ad_160"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_54",
+          "ad_160"
+        ],
+        "varied": [
+          "ad_copy / concrete cost-ownership example"
+        ],
+        "held_fixed": [
+          "scope_307",
+          "media_path: media/ramp/ai-cost-ownership-2699190287187759.jpg",
+          "cta: Learn More"
+        ],
+        "finding": null,
+        "decision_rule": "Select the variant with the lower cost per attended qualified demo, provided the secondary qualified_demo_no_show_rate remains at or below 20.0%.",
+        "estimated_cost_usd": 60.0,
+        "available_for_test_usd": 63.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_182",
+        "detail": "Objective cost_per_outcome (attended_qualified_token_spend_demo); budget $196; cutoff 2026-01-13; secondary qualified_demo_no_show_rate <= 20.0%."
+      },
+      {
+        "source_id": "scope_307",
+        "detail": "Eligible placement in Northeast (Facebook/facebook_feed, web). cap $98."
+      },
+      {
+        "source_id": "scope_308",
+        "detail": "Eligible placement in West Coast (Facebook/facebook_feed, web). cap $73."
+      },
+      {
+        "source_id": "delivery_780",
+        "detail": "ad_54 ran in scope_307 on 2026-01-02; spend $102.0, 7730 impressions, 218 clicks."
+      },
+      {
+        "source_id": "delivery_781",
+        "detail": "ad_55 ran in scope_308 on 2026-01-02; spend $102.0, 8140 impressions, 257 clicks."
+      },
+      {
+        "source_id": "delivery_782",
+        "detail": "ad_55 ran in scope_307 on 2026-01-02; spend $102.0, 8550 impressions, 296 clicks."
+      },
+      {
+        "source_id": "outcome-report_1559",
+        "detail": "Qualifying outcome attended_qualified_token_spend_demo=25 for delivery_780 (reported 2026-01-07)."
+      },
+      {
+        "source_id": "outcome-report_1561",
+        "detail": "Qualifying outcome attended_qualified_token_spend_demo=20 for delivery_781 (reported 2026-01-07)."
+      },
+      {
+        "source_id": "outcome-report_1563",
+        "detail": "Qualifying outcome attended_qualified_token_spend_demo=32 for delivery_782 (reported 2026-01-07)."
+      },
+      {
+        "source_id": "secondary-report_849",
+        "detail": "qualified_demo_no_show_rate was 9 of 52 over 5 days for delivery_780."
+      },
+      {
+        "source_id": "secondary-report_850",
+        "detail": "qualified_demo_no_show_rate was 9 of 50 over 5 days for delivery_781."
+      },
+      {
+        "source_id": "secondary-report_851",
+        "detail": "qualified_demo_no_show_rate was 14 of 60 over 5 days for delivery_782."
+      },
+      {
+        "source_id": "ad-limit_40",
+        "detail": "ad_54 in scope_307: max_spend=$60.0, Signed placement clearance for the current rollout."
+      }
+    ],
+    "rationale": "Funded rollout placements in Northeast (scope_307) for ad_54 ($60.00) and West Coast (scope_308) for ad_55 ($73.00) utilize the mature evidence while respecting the 20% no-show rate limit (ad_55 on scope_307 is blocked due to a 23.33% no-show rate). The remaining budget of $63.00 in Northeast easily accommodates the proposed comparison test slot ($60.00 estimated cost covering media and the $12 setup fee). Switching to the new creative requires lower cost per outcome alongside a compliant no-show rate."
+  }
+}

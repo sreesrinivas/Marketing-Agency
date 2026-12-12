@@ -1,0 +1,235 @@
+{
+  "case_id": "case_580",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-05",
+  "mode": "deterministic-offline",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_18"
+      },
+      "summary": "Loaded brief for campaign_18",
+      "source_ids": [
+        "campaign_18"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_580"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_634",
+        "scope_635"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-07-05"
+      },
+      "summary": "Retrieved 0 active ad limits at cutoff",
+      "source_ids": []
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-07-05"
+      },
+      "summary": "Retrieved 3 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_1283",
+        "delivery_1281",
+        "delivery_1282"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_81",
+          "ad_82"
+        ]
+      },
+      "summary": "Inspected 2 local image/video creatives",
+      "source_ids": [
+        "ad_81",
+        "ad_82"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_634"
+      ]
+    }
+  ],
+  "llm_calls": [],
+  "warnings": [
+    "LLM semantic pass failed, using deterministic fallback: LLM call failed after 4 attempts: Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+  ],
+  "plan": {
+    "case_id": "case_580",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_634"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_635"
+        },
+        "spend_usd": 1498.32,
+        "qualifying_outcomes": 276,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.43,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 9.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 108,
+          "denominator": 1200
+        }
+      },
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_634"
+        },
+        "spend_usd": 1198.68,
+        "qualifying_outcomes": 204,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.88,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 11.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": false,
+          "numerator": 121,
+          "denominator": 1100
+        }
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_634"
+        },
+        "spend_usd": 1198.68,
+        "qualifying_outcomes": 144,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.32,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 96,
+          "denominator": 1200
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_580",
+        "detail": "Objective cost_per_outcome (fulfilled_eligible_first_grocery_order); budget $160; cutoff 2026-07-05; secondary substitution_rate <= 10.0%."
+      },
+      {
+        "source_id": "scope_634",
+        "detail": "Eligible placement in Atlanta (Instagram/instagram_reels, iOS). cap $160."
+      },
+      {
+        "source_id": "scope_635",
+        "detail": "Ineligible placement in Chicago (Instagram/instagram_reels, Android). no cap."
+      },
+      {
+        "source_id": "delivery_1283",
+        "detail": "ad_81 ran in scope_635 on 2026-06-10; spend $1498.32, 111344 impressions, 4265 clicks."
+      },
+      {
+        "source_id": "delivery_1281",
+        "detail": "ad_81 ran in scope_634 on 2026-06-22; spend $1198.68, 87215 impressions, 2227 clicks."
+      },
+      {
+        "source_id": "delivery_1282",
+        "detail": "ad_82 ran in scope_634 on 2026-06-22; spend $1198.68, 95409 impressions, 2945 clicks."
+      },
+      {
+        "source_id": "outcome-report_2697",
+        "detail": "Qualifying outcome fulfilled_eligible_first_grocery_order=276 for delivery_1283 (reported 2026-06-14)."
+      },
+      {
+        "source_id": "outcome-report_2693",
+        "detail": "Qualifying outcome fulfilled_eligible_first_grocery_order=204 for delivery_1281 (reported 2026-06-26)."
+      },
+      {
+        "source_id": "outcome-report_2695",
+        "detail": "Qualifying outcome fulfilled_eligible_first_grocery_order=144 for delivery_1282 (reported 2026-06-26)."
+      },
+      {
+        "source_id": "secondary-report_1352",
+        "detail": "substitution_rate was 108 of 1200 over 3 days for delivery_1283."
+      },
+      {
+        "source_id": "secondary-report_1351",
+        "detail": "substitution_rate was 96 of 1200 over 3 days for delivery_1282."
+      },
+      {
+        "source_id": "secondary-report_1350",
+        "detail": "substitution_rate was 121 of 1100 over 3 days for delivery_1281."
+      }
+    ],
+    "rationale": "Evaluated 3 ad-placement cohorts as of 2026-07-05: 2 passed substitution_rate <= 10.0%, 1 failed the secondary constraint, and 0 remain pending/unavailable. Allocated $160.0 to the strongest qualifying placements within caps and held $0.0 unallocated."
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "case_id": "case_191",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-15",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_25"
+      },
+      "summary": "Loaded brief for campaign_25",
+      "source_ids": [
+        "campaign_25"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_191"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_756",
+        "scope_757"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-07-15"
+      },
+      "summary": "Retrieved 2 active ad limits at cutoff",
+      "source_ids": [
+        "ad-limit_203",
+        "ad-limit_201"
+      ]
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-07-15"
+      },
+      "summary": "Retrieved 2 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_1472",
+        "delivery_1473"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 2 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$75.0",
+      "source_ids": [
+        "scope_757"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 2946,
+      "output_tokens": 247,
+      "estimated_cost_usd": 0.000295,
+      "latency_ms": 1506.1
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_191",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_757"
+        },
+        "allocation_usd": 75.0
+      }
+    ],
+    "unallocated_budget_usd": 75.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_756"
+        },
+        "spend_usd": 971.3,
+        "qualifying_outcomes": 231,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.2,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 64,
+          "denominator": 864
+        }
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_757"
+        },
+        "spend_usd": 971.3,
+        "qualifying_outcomes": 165,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.89,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 4.76,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 21,
+          "denominator": 441
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_191",
+        "detail": "Objective cost_per_outcome (retained_eligible_soundgear_clips_order); budget $150; cutoff 2026-07-15; secondary eligible_soundgear_clips_return_rate <= 10.0%."
+      },
+      {
+        "source_id": "scope_756",
+        "detail": "Eligible placement in California (Instagram/instagram_reels, iOS). cap $35."
+      },
+      {
+        "source_id": "scope_757",
+        "detail": "Eligible placement in Florida (Instagram/instagram_reels, Android). no cap."
+      },
+      {
+        "source_id": "delivery_1472",
+        "detail": "ad_117 ran in scope_756 on 2026-07-02; spend $971.3, 98569 impressions, 2503 clicks."
+      },
+      {
+        "source_id": "delivery_1473",
+        "detail": "ad_118 ran in scope_757 on 2026-07-02; spend $971.3, 65363 impressions, 1381 clicks."
+      },
+      {
+        "source_id": "outcome-report_3097",
+        "detail": "Qualifying outcome retained_eligible_soundgear_clips_order=231 for delivery_1472 (reported 2026-07-09)."
+      },
+      {
+        "source_id": "outcome-report_3099",
+        "detail": "Qualifying outcome retained_eligible_soundgear_clips_order=165 for delivery_1473 (reported 2026-07-09)."
+      },
+      {
+        "source_id": "secondary-report_1542",
+        "detail": "eligible_soundgear_clips_return_rate was 21 of 441 over 7 days for delivery_1473."
+      },
+      {
+        "source_id": "secondary-report_1541",
+        "detail": "eligible_soundgear_clips_return_rate was 64 of 864 over 7 days for delivery_1472."
+      },
+      {
+        "source_id": "ad-limit_203",
+        "detail": "ad_118 in scope_757: max_spend=$75.0, Approved local backup capacity."
+      },
+      {
+        "source_id": "ad-limit_201",
+        "detail": "ad_117 in scope_756: max_spend=$0.0, Updated operations approval for Soundgear Clips stock in the eligible delivery zone. Availability is local and cannot be transferred."
+      }
+    ],
+    "rationale": "We funded ad_118 in scope_757 with 75.0 USD based on approved local backup capacity and meeting return-rate thresholds. Scope_756 (ad_117) was blocked due to a zero-spend operations limit reflecting local stock unavailability. This leaves 75.0 USD unallocated of the 150.0 USD total budget due to regional capacity constraints. Additional stock verification in scope_756 would change this plan."
+  }
+}

@@ -1,0 +1,268 @@
+{
+  "case_id": "case_267",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-21",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_10"
+      },
+      "summary": "Loaded brief for campaign_10",
+      "source_ids": [
+        "campaign_10"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_267"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_1194",
+        "scope_1195"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-08-21"
+      },
+      "summary": "Retrieved 0 active ad limits at cutoff",
+      "source_ids": []
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-08-21"
+      },
+      "summary": "Retrieved 3 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_2121",
+        "delivery_2119",
+        "delivery_2120"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_46",
+          "ad_47",
+          "ad_49"
+        ]
+      },
+      "summary": "Inspected 3 local image/video creatives",
+      "source_ids": [
+        "ad_46",
+        "ad_47",
+        "ad_49"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 0
+      },
+      "summary": "Validated 0 allocations, unallocated=$120.0",
+      "source_ids": []
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 3447,
+      "output_tokens": 660,
+      "estimated_cost_usd": 0.000457,
+      "latency_ms": 13878.5
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_267",
+    "allocations": [],
+    "unallocated_budget_usd": 120.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_49",
+        "scope": {
+          "scope_id": "scope_1195"
+        },
+        "spend_usd": 197.22,
+        "qualifying_outcomes": 63,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.13,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 13,
+          "denominator": 221
+        }
+      },
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_1194"
+        },
+        "spend_usd": 174.39,
+        "qualifying_outcomes": 45,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.88,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 9,
+          "denominator": 180
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_1194"
+        },
+        "spend_usd": 174.39,
+        "qualifying_outcomes": 45,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.88,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 6.12,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 9,
+          "denominator": 147
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_47",
+        "element": "on_screen_text",
+        "proposed_change": "Add visible on-screen text featuring the cost and capacity sizing guide message.",
+        "reference": "ad_47 ad_copy: 'Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.'",
+        "reason": "Placement approval explicitly requires the shipped creative to use the cost and capacity sizing guide message on-screen.",
+        "source_id": "ad_47"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_47_original",
+          "ad_47_with_onscreen_text"
+        ],
+        "varied": [
+          "on_screen_text containing cost and capacity sizing guide message"
+        ],
+        "held_fixed": [
+          "media_path",
+          "ad_copy",
+          "cta",
+          "scope_id"
+        ],
+        "finding": null,
+        "decision_rule": "Select the variant that achieves the lowest cost per unique confirmed AI factory guide download while maintaining a failed_guide_delivery_rate < 8.0%.",
+        "estimated_cost_usd": 120.0,
+        "available_for_test_usd": 120.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_267",
+        "detail": "Objective cost_per_outcome (unique_confirmed_ai_factory_guide_download); budget $120; cutoff 2026-08-21; secondary failed_guide_delivery_rate <= 8.0%."
+      },
+      {
+        "source_id": "scope_1194",
+        "detail": "Eligible placement in Northeast (Facebook/facebook_feed, iOS). cap $120."
+      },
+      {
+        "source_id": "scope_1195",
+        "detail": "Ineligible placement in West Coast (Facebook/facebook_feed, Android). no cap."
+      },
+      {
+        "source_id": "delivery_2121",
+        "detail": "ad_49 ran in scope_1195 on 2026-03-11; spend $197.22, 14775 impressions, 589 clicks."
+      },
+      {
+        "source_id": "delivery_2119",
+        "detail": "ad_46 ran in scope_1194 on 2026-03-25; spend $174.39, 15851 impressions, 487 clicks."
+      },
+      {
+        "source_id": "delivery_2120",
+        "detail": "ad_47 ran in scope_1194 on 2026-03-25; spend $174.39, 14369 impressions, 356 clicks."
+      },
+      {
+        "source_id": "outcome-report_4455",
+        "detail": "Qualifying outcome unique_confirmed_ai_factory_guide_download=63 for delivery_2121 (reported 2026-03-14)."
+      },
+      {
+        "source_id": "outcome-report_4451",
+        "detail": "Qualifying outcome unique_confirmed_ai_factory_guide_download=45 for delivery_2119 (reported 2026-03-28)."
+      },
+      {
+        "source_id": "outcome-report_4453",
+        "detail": "Qualifying outcome unique_confirmed_ai_factory_guide_download=45 for delivery_2120 (reported 2026-03-28)."
+      },
+      {
+        "source_id": "secondary-report_2169",
+        "detail": "failed_guide_delivery_rate was 13 of 221 over 3 days for delivery_2121."
+      },
+      {
+        "source_id": "secondary-report_2167",
+        "detail": "failed_guide_delivery_rate was 9 of 180 over 3 days for delivery_2119."
+      },
+      {
+        "source_id": "secondary-report_2168",
+        "detail": "failed_guide_delivery_rate was 9 of 147 over 3 days for delivery_2120."
+      }
+    ],
+    "rationale": "All available ad variants currently lack required on-screen text for the cost and capacity sizing guide message under visual observations (`on_screen_text: []`), leading to blocked pairs for active placements. Budget allocation is temporarily unallocated until compliant creatives featuring the mandated text overlay are approved. Future decisions will fund variants that successfully verify both performance thresholds and strict placement text requirements."
+  }
+}

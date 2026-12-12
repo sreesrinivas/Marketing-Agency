@@ -1,0 +1,191 @@
+{
+  "case_id": "case_114",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-01",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_18"
+      },
+      "summary": "Loaded brief for campaign_18",
+      "source_ids": [
+        "campaign_18"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_114"
+      },
+      "summary": "Retrieved 1 scopes",
+      "source_ids": [
+        "scope_372"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-07-01"
+      },
+      "summary": "Retrieved 1 active ad limits at cutoff",
+      "source_ids": [
+        "ad-limit_80"
+      ]
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-07-01"
+      },
+      "summary": "Retrieved 2 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_880",
+        "delivery_881"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 2 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_372"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 2422,
+      "output_tokens": 187,
+      "estimated_cost_usd": 0.000238,
+      "latency_ms": 1231.7
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_114",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_372"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_372"
+        },
+        "spend_usd": 114.08,
+        "qualifying_outcomes": 21,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.43,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.89,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 6,
+          "denominator": 76
+        }
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_372"
+        },
+        "spend_usd": 114.08,
+        "qualifying_outcomes": 12,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.51,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.53,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 7,
+          "denominator": 93
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_114",
+        "detail": "Objective cost_per_outcome (fulfilled_eligible_first_grocery_order); budget $160; cutoff 2026-07-01; secondary substitution_rate <= 10.0%."
+      },
+      {
+        "source_id": "scope_372",
+        "detail": "Eligible placement in Atlanta (Instagram/instagram_reels, iOS). cap $160."
+      },
+      {
+        "source_id": "delivery_880",
+        "detail": "ad_81 ran in scope_372 on 2026-06-20; spend $114.08, 8027 impressions, 139 clicks."
+      },
+      {
+        "source_id": "delivery_881",
+        "detail": "ad_82 ran in scope_372 on 2026-06-20; spend $114.08, 11054 impressions, 307 clicks."
+      },
+      {
+        "source_id": "outcome-report_1781",
+        "detail": "Qualifying outcome fulfilled_eligible_first_grocery_order=12 for delivery_881 (reported 2026-06-24)."
+      },
+      {
+        "source_id": "outcome-report_1783",
+        "detail": "Qualifying outcome fulfilled_eligible_first_grocery_order=21 for delivery_880 (reported 2026-07-01)."
+      },
+      {
+        "source_id": "secondary-report_949",
+        "detail": "substitution_rate was 6 of 76 over 3 days for delivery_880."
+      },
+      {
+        "source_id": "secondary-report_950",
+        "detail": "substitution_rate was 7 of 93 over 3 days for delivery_881."
+      },
+      {
+        "source_id": "ad-limit_80",
+        "detail": "ad_82 in scope_372: max_spend=$80.0, Current approved ceiling for this delivery line."
+      }
+    ],
+    "rationale": "We committed the full $160 budget to ad_81 because it achieved 21 confirmed outcomes (exceeding the 10-outcome threshold) at an efficient cost per outcome of $5.43 and a safe substitution rate of 7.89%. Ad_82 was also evaluated with 12 confirmed outcomes, but its higher cost per outcome of $9.51 made ad_81 the optimal choice for the entire allocation. There is zero unallocated budget remaining, and no additional creative edits or tests were required."
+  }
+}

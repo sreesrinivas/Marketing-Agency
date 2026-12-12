@@ -1,0 +1,254 @@
+{
+  "case_id": "case_231",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-22",
+  "mode": "deterministic-offline",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_05"
+      },
+      "summary": "Loaded brief for campaign_05",
+      "source_ids": [
+        "campaign_05"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_231"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_438",
+        "scope_439"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-02-22"
+      },
+      "summary": "Retrieved 0 active ad limits at cutoff",
+      "source_ids": []
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-02-22"
+      },
+      "summary": "Retrieved 3 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_982",
+        "delivery_980",
+        "delivery_981"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_24",
+          "ad_25"
+        ]
+      },
+      "summary": "Inspected 2 local image/video creatives",
+      "source_ids": [
+        "ad_24",
+        "ad_25"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_438"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "vlm_media_inspection",
+      "input_tokens": 1332,
+      "output_tokens": 307,
+      "estimated_cost_usd": 0.000192,
+      "latency_ms": 1446.1
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "vlm_media_inspection",
+      "input_tokens": 1334,
+      "output_tokens": 337,
+      "estimated_cost_usd": 0.000201,
+      "latency_ms": 1442.0
+    }
+  ],
+  "warnings": [
+    "LLM semantic pass failed, using deterministic fallback: LLM call failed after 4 attempts: Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+  ],
+  "plan": {
+    "case_id": "case_231",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_438"
+        },
+        "allocation_usd": 140.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_439"
+        },
+        "spend_usd": 313.98,
+        "qualifying_outcomes": 81,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.88,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 7.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 21,
+          "denominator": 300
+        }
+      },
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_438"
+        },
+        "spend_usd": 251.19,
+        "qualifying_outcomes": 63,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.99,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 9.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": false,
+          "numerator": 18,
+          "denominator": 200
+        }
+      },
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_438"
+        },
+        "spend_usd": 251.19,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.23,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 6.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 200
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_231",
+        "detail": "Objective cost_per_outcome (unique_confirmed_intended_guide_download); budget $140; cutoff 2026-02-22; secondary failed_guide_delivery_rate <= 8.0%."
+      },
+      {
+        "source_id": "scope_438",
+        "detail": "Eligible placement in United States (LinkedIn/linkedin_feed, iOS). no cap."
+      },
+      {
+        "source_id": "scope_439",
+        "detail": "Ineligible placement in Canada (LinkedIn/linkedin_feed, Android). no cap."
+      },
+      {
+        "source_id": "delivery_982",
+        "detail": "ad_24 ran in scope_439 on 2025-08-18; spend $313.98, 22995 impressions, 725 clicks."
+      },
+      {
+        "source_id": "delivery_980",
+        "detail": "ad_24 ran in scope_438 on 2025-08-30; spend $251.19, 12823 impressions, 561 clicks."
+      },
+      {
+        "source_id": "delivery_981",
+        "detail": "ad_25 ran in scope_438 on 2025-08-30; spend $251.19, 13434 impressions, 433 clicks."
+      },
+      {
+        "source_id": "outcome-report_2014",
+        "detail": "Qualifying outcome unique_confirmed_intended_guide_download=81 for delivery_982 (reported 2025-08-21)."
+      },
+      {
+        "source_id": "outcome-report_2010",
+        "detail": "Qualifying outcome unique_confirmed_intended_guide_download=63 for delivery_980 (reported 2025-09-02)."
+      },
+      {
+        "source_id": "outcome-report_2012",
+        "detail": "Qualifying outcome unique_confirmed_intended_guide_download=48 for delivery_981 (reported 2025-09-02)."
+      },
+      {
+        "source_id": "secondary-report_1051",
+        "detail": "failed_guide_delivery_rate was 21 of 300 over 3 days for delivery_982."
+      },
+      {
+        "source_id": "secondary-report_1049",
+        "detail": "failed_guide_delivery_rate was 18 of 200 over 3 days for delivery_980."
+      },
+      {
+        "source_id": "secondary-report_1050",
+        "detail": "failed_guide_delivery_rate was 12 of 200 over 3 days for delivery_981."
+      }
+    ],
+    "rationale": "Evaluated 3 ad-placement cohorts as of 2026-02-22: 2 passed failed_guide_delivery_rate <= 8.0%, 1 failed the secondary constraint, and 0 remain pending/unavailable. Allocated $140.0 to the strongest qualifying placements within caps and held $0.0 unallocated."
+  }
+}

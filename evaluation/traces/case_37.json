@@ -1,0 +1,280 @@
+{
+  "case_id": "case_37",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-15",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_21"
+      },
+      "summary": "Loaded brief for campaign_21",
+      "source_ids": [
+        "campaign_21"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_37"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_655",
+        "scope_656"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-10-15"
+      },
+      "summary": "Retrieved 2 active ad limits at cutoff",
+      "source_ids": [
+        "ad-limit_132",
+        "ad-limit_131"
+      ]
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-10-15"
+      },
+      "summary": "Retrieved 3 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_1314",
+        "delivery_1315",
+        "delivery_1316"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_97",
+          "ad_98"
+        ]
+      },
+      "summary": "Inspected 2 local image/video creatives",
+      "source_ids": [
+        "ad_97",
+        "ad_98"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 2
+      },
+      "summary": "Validated 2 allocations, unallocated=$30.0",
+      "source_ids": [
+        "scope_655",
+        "scope_656"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "vlm_media_inspection",
+      "input_tokens": 1347,
+      "output_tokens": 290,
+      "estimated_cost_usd": 0.000188,
+      "latency_ms": 1920.3
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "vlm_media_inspection",
+      "input_tokens": 1343,
+      "output_tokens": 246,
+      "estimated_cost_usd": 0.000175,
+      "latency_ms": 1189.3
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 3191,
+      "output_tokens": 234,
+      "estimated_cost_usd": 0.00031,
+      "latency_ms": 1395.9
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_37",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_655"
+        },
+        "allocation_usd": 65.0
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_656"
+        },
+        "allocation_usd": 35.0
+      }
+    ],
+    "unallocated_budget_usd": 30.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_655"
+        },
+        "spend_usd": 1045.0,
+        "qualifying_outcomes": 154,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.79,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.91,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 88,
+          "denominator": 1112
+        }
+      },
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_655"
+        },
+        "spend_usd": 1045.0,
+        "qualifying_outcomes": 88,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.88,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 33,
+          "denominator": 561
+        }
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_656"
+        },
+        "spend_usd": 1110.34,
+        "qualifying_outcomes": 55,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 20.19,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 22,
+          "denominator": 352
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_37",
+        "detail": "Objective cost_per_outcome (fulfilled_first_app_order_from_new_install); budget $130; cutoff 2026-10-15; secondary seven_day_uninstall_rate <= 10.0%."
+      },
+      {
+        "source_id": "scope_655",
+        "detail": "Eligible placement in Colorado (Facebook/facebook_feed, iOS). cap $65."
+      },
+      {
+        "source_id": "scope_656",
+        "detail": "Eligible placement in Texas (Facebook/facebook_feed, Android). cap $35."
+      },
+      {
+        "source_id": "delivery_1314",
+        "detail": "ad_98 ran in scope_655 on 2026-09-04; spend $1045.0, 82906 impressions, 3179 clicks."
+      },
+      {
+        "source_id": "delivery_1315",
+        "detail": "ad_97 ran in scope_655 on 2026-09-04; spend $1045.0, 64213 impressions, 2492 clicks."
+      },
+      {
+        "source_id": "delivery_1316",
+        "detail": "ad_98 ran in scope_656 on 2026-09-04; spend $1110.34, 60837 impressions, 1335 clicks."
+      },
+      {
+        "source_id": "outcome-report_2768",
+        "detail": "Qualifying outcome fulfilled_first_app_order_from_new_install=154 for delivery_1314 (reported 2026-09-08)."
+      },
+      {
+        "source_id": "outcome-report_2770",
+        "detail": "Qualifying outcome fulfilled_first_app_order_from_new_install=88 for delivery_1315 (reported 2026-09-08)."
+      },
+      {
+        "source_id": "outcome-report_2772",
+        "detail": "Qualifying outcome fulfilled_first_app_order_from_new_install=55 for delivery_1316 (reported 2026-09-08)."
+      },
+      {
+        "source_id": "secondary-report_1385",
+        "detail": "seven_day_uninstall_rate was 22 of 352 over 7 days for delivery_1316."
+      },
+      {
+        "source_id": "secondary-report_1384",
+        "detail": "seven_day_uninstall_rate was 33 of 561 over 7 days for delivery_1315."
+      },
+      {
+        "source_id": "secondary-report_1383",
+        "detail": "seven_day_uninstall_rate was 88 of 1112 over 7 days for delivery_1314."
+      },
+      {
+        "source_id": "ad-limit_132",
+        "detail": "ad_97 in scope_655: max_spend=$65.0, Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "ad-limit_131",
+        "detail": "ad_98 in scope_655: max_spend=$65.0, Placement approval for this variant and segment."
+      }
+    ],
+    "rationale": "Based on the delivery-level performance and active ad limits, ad_98 is funded in scope_655 ($65.00 max spend) and scope_656 ($35.00 max spend) as it achieves a lower cost per fulfilled first app order while meeting the secondary uninstall rate limit of <= 10.0%. Ad_97 is excluded in scope_655 due to a higher cost per outcome ($11.88 vs $6.79 for ad_98). The remaining $30.00 of the total $130.00 budget is unallocated because scope_656 has reached its maximum spend limit of $35.00 and no other approved ad limits exist for the remaining budget."
+  }
+}

@@ -1,0 +1,286 @@
+{
+  "case_id": "case_112",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-20",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_19"
+      },
+      "summary": "Loaded brief for campaign_19",
+      "source_ids": [
+        "campaign_19"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_112"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_204",
+        "scope_205"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-11-20"
+      },
+      "summary": "Retrieved 0 active ad limits at cutoff",
+      "source_ids": []
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-11-20"
+      },
+      "summary": "Retrieved 3 deliveries, 2 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_640",
+        "delivery_641",
+        "delivery_642"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_172",
+          "ad_85",
+          "ad_86"
+        ]
+      },
+      "summary": "Inspected 3 local image/video creatives",
+      "source_ids": [
+        "ad_172",
+        "ad_85",
+        "ad_86"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_204"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 4548,
+      "output_tokens": 503,
+      "estimated_cost_usd": 0.000492,
+      "latency_ms": 1922.8
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_112",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_172",
+        "scope": {
+          "scope_id": "scope_204"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_204"
+        },
+        "spend_usd": 863.12,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.71,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 9.09,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 55,
+          "denominator": 605
+        }
+      },
+      {
+        "ad_variant_id": "ad_172",
+        "scope": {
+          "scope_id": "scope_204"
+        },
+        "spend_usd": 863.12,
+        "qualifying_outcomes": 224,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.85,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 8.85,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 80,
+          "denominator": 904
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_205"
+        },
+        "spend_usd": 733.6,
+        "qualifying_outcomes": 264,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.78,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 9.28,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 72,
+          "denominator": 776
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_172",
+        "element": "ad_copy and cta",
+        "proposed_change": "Prepend the opening line 'Check delivery for your PIN code before browsing the first-order offer.' and change the button CTA from 'Shop Now' to 'Learn More'.",
+        "reference": "ab-test_112",
+        "reason": "This single creative edit improved first paid delivered eligible app orders, achieving a lower cost per outcome ($3.85 for ad_172 vs $7.71 for control ad_85) while keeping delivery failure rates within limits.",
+        "source_id": "ab-test_112"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_112",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Opening line added to ad copy",
+          "CTA button changed from 'Shop Now' to 'Learn More'"
+        ],
+        "held_fixed": [
+          "Audience eligibility",
+          "Platform and placement",
+          "Delivery dates",
+          "Media asset",
+          "Offer",
+          "Original body copy",
+          "Total arm spend"
+        ],
+        "finding": "Adding the PIN-code delivery check opening line and updating the CTA to 'Learn More' improved efficiency, lowering the cost per outcome from $7.71 (ad_85) to $3.85 (ad_172).",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_112",
+        "detail": "Objective cost_per_outcome (first_paid_delivered_eligible_app_order); budget $120; cutoff 2026-11-20; secondary first_order_delivery_failure_rate <= 10.0%."
+      },
+      {
+        "source_id": "scope_204",
+        "detail": "Eligible placement in Hyderabad (Google Ads/google_display, iOS). cap $120."
+      },
+      {
+        "source_id": "scope_205",
+        "detail": "Ineligible placement in Pune (Google Ads/google_display, Android). no cap."
+      },
+      {
+        "source_id": "delivery_640",
+        "detail": "ad_85 ran in scope_204 on 2026-07-25; spend $863.12, 135908 impressions, 3267 clicks."
+      },
+      {
+        "source_id": "delivery_641",
+        "detail": "ad_172 ran in scope_204 on 2026-07-25; spend $863.12, 135908 impressions, 3629 clicks."
+      },
+      {
+        "source_id": "delivery_642",
+        "detail": "ad_86 ran in scope_205 on 2026-07-25; spend $733.6, 157678 impressions, 4072 clicks."
+      },
+      {
+        "source_id": "outcome-report_1336",
+        "detail": "Qualifying outcome first_paid_delivered_eligible_app_order=112 for delivery_640 (reported 2026-07-30)."
+      },
+      {
+        "source_id": "outcome-report_1338",
+        "detail": "Qualifying outcome first_paid_delivered_eligible_app_order=224 for delivery_641 (reported 2026-07-30)."
+      },
+      {
+        "source_id": "outcome-report_1340",
+        "detail": "Qualifying outcome first_paid_delivered_eligible_app_order=264 for delivery_642 (reported 2026-07-30)."
+      },
+      {
+        "source_id": "secondary-report_734",
+        "detail": "first_order_delivery_failure_rate was 55 of 605 over 3 days for delivery_640."
+      },
+      {
+        "source_id": "secondary-report_735",
+        "detail": "first_order_delivery_failure_rate was 80 of 904 over 3 days for delivery_641."
+      },
+      {
+        "source_id": "secondary-report_736",
+        "detail": "first_order_delivery_failure_rate was 72 of 776 over 3 days for delivery_642."
+      },
+      {
+        "source_id": "ab-test_112",
+        "detail": "Completed A/B comparison reported 2026-08-03: This is the Flipkart control in Hyderabad. The caption opens with “New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your…” The button reads “Shop Now”. Arm B contains the change. Added an opening line to the existing ad copy. The CTA changed from “Shop Now” to “Learn More”."
+      }
+    ],
+    "rationale": "The account team's single creative edit (tested in ab-test_112) successfully reduced the cost per first paid delivered eligible app order from $7.71 to $3.85. We can claim this improved ordering efficiency and repeat the winning variant ad_172 across eligible regional scopes. Deterministic baseline allocations fully fund ad_172 for the active scope within the $120.0 budget constraint."
+  }
+}

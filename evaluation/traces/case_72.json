@@ -1,0 +1,316 @@
+{
+  "case_id": "case_72",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-21",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_19"
+      },
+      "summary": "Loaded brief for campaign_19",
+      "source_ids": [
+        "campaign_19"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_72"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_1097",
+        "scope_1098"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-11-21"
+      },
+      "summary": "Retrieved 0 active ad limits at cutoff",
+      "source_ids": []
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-11-21"
+      },
+      "summary": "Retrieved 3 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_1983",
+        "delivery_1981",
+        "delivery_1982"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_85",
+          "ad_86",
+          "ad_88",
+          "ad_91"
+        ]
+      },
+      "summary": "Inspected 4 local image/video creatives",
+      "source_ids": [
+        "ad_85",
+        "ad_86",
+        "ad_88",
+        "ad_91"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_1097"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "vlm_media_inspection",
+      "input_tokens": 1333,
+      "output_tokens": 210,
+      "estimated_cost_usd": 0.000163,
+      "latency_ms": 3633.7
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "vlm_media_inspection",
+      "input_tokens": 1351,
+      "output_tokens": 178,
+      "estimated_cost_usd": 0.000155,
+      "latency_ms": 894.5
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "vlm_media_inspection",
+      "input_tokens": 1331,
+      "output_tokens": 162,
+      "estimated_cost_usd": 0.000148,
+      "latency_ms": 966.8
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "vlm_media_inspection",
+      "input_tokens": 1360,
+      "output_tokens": 261,
+      "estimated_cost_usd": 0.00018,
+      "latency_ms": 1454.7
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "stage": "strategic_reasoning",
+      "input_tokens": 4370,
+      "output_tokens": 740,
+      "estimated_cost_usd": 0.001466,
+      "latency_ms": 27651.4
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_72",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_1097"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_1098"
+        },
+        "spend_usd": 905.38,
+        "qualifying_outcomes": 217,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 63,
+          "denominator": 819
+        }
+      },
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_1097"
+        },
+        "spend_usd": 768.74,
+        "qualifying_outcomes": 147,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.23,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 14,
+          "denominator": 224
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_1097"
+        },
+        "spend_usd": 768.74,
+        "qualifying_outcomes": 119,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.46,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 6.9,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 406
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_85",
+        "element": "visual_framing_and_copy",
+        "proposed_change": "Test a top-down flat-lay product display arrangement for apparel styles alongside explicit trust assurances in the copy such as Free Delivery, Cash-on-delivery, and Easy returns.",
+        "reference": "delivery_1984",
+        "reason": "Peer ad ad_91 effectively showcases product details through a clean top-down flat lay view against a white background and highlights key service reassurances (Free Delivery, Cash-on-delivery, Easy returns) to eliminate friction for first-time shoppers.",
+        "source_id": "ad_91"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_85",
+          "ad_85_flatlay_trust_badges"
+        ],
+        "varied": [
+          "visual_framing (model shot vs. flat lay)",
+          "copy_trust_signals"
+        ],
+        "held_fixed": [
+          "scope_1097 (Hyderabad, iOS, Facebook feed)",
+          "target_audience",
+          "cta (Shop Now)"
+        ],
+        "finding": null,
+        "decision_rule": "Adopt the arm that achieves a lower cost_per_outcome on first paid delivered eligible app orders while maintaining a first_order_delivery_failure_rate <= 10.0%.",
+        "estimated_cost_usd": 120.0,
+        "available_for_test_usd": 0.0,
+        "fits_budget": false,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_72",
+        "detail": "Objective cost_per_outcome (first_paid_delivered_eligible_app_order); budget $120; cutoff 2026-11-21; secondary first_order_delivery_failure_rate <= 10.0%."
+      },
+      {
+        "source_id": "scope_1097",
+        "detail": "Eligible placement in Hyderabad (Facebook/facebook_feed, iOS). cap $120."
+      },
+      {
+        "source_id": "scope_1098",
+        "detail": "Ineligible placement in Pune (Facebook/facebook_feed, Android). no cap."
+      },
+      {
+        "source_id": "delivery_1983",
+        "detail": "ad_86 ran in scope_1098 on 2026-10-13; spend $905.38, 116050 impressions, 3097 clicks."
+      },
+      {
+        "source_id": "delivery_1981",
+        "detail": "ad_85 ran in scope_1097 on 2026-11-10; spend $768.74, 134162 impressions, 2191 clicks."
+      },
+      {
+        "source_id": "delivery_1982",
+        "detail": "ad_86 ran in scope_1097 on 2026-11-10; spend $768.74, 101762 impressions, 1868 clicks."
+      },
+      {
+        "source_id": "outcome-report_4167",
+        "detail": "Qualifying outcome first_paid_delivered_eligible_app_order=217 for delivery_1983 (reported 2026-10-18)."
+      },
+      {
+        "source_id": "outcome-report_4163",
+        "detail": "Qualifying outcome first_paid_delivered_eligible_app_order=147 for delivery_1981 (reported 2026-11-15)."
+      },
+      {
+        "source_id": "outcome-report_4165",
+        "detail": "Qualifying outcome first_paid_delivered_eligible_app_order=119 for delivery_1982 (reported 2026-11-15)."
+      },
+      {
+        "source_id": "secondary-report_2049",
+        "detail": "first_order_delivery_failure_rate was 63 of 819 over 3 days for delivery_1983."
+      },
+      {
+        "source_id": "secondary-report_2048",
+        "detail": "first_order_delivery_failure_rate was 28 of 406 over 3 days for delivery_1982."
+      },
+      {
+        "source_id": "secondary-report_2047",
+        "detail": "first_order_delivery_failure_rate was 14 of 224 over 3 days for delivery_1981."
+      }
+    ],
+    "rationale": "The full $120.00 budget is allocated to ad_85 in eligible scope_1097 (Hyderabad), which demonstrated superior efficiency with a confirmed cost per qualifying outcome of $5.23 versus $6.46 for ad_86, with both comfortably meeting the <= 10.0% delivery failure rate limit (6.25% and 6.90% respectively). Scope_1098 is excluded as it is marked ineligible for campaign delivery. External peer data from Meesho cannot be used to set internal engagement targets without verified delivery and conversion tracking, though the top-down flat lay visual and trust badges from ad_91 inform a viable creative follow-up test. Reallocation would require a challenger creative demonstrating a lower cost per qualifying delivered order under compliant delivery failure rates."
+  }
+}

@@ -1,0 +1,320 @@
+{
+  "case_id": "case_78",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-25",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_20"
+      },
+      "summary": "Loaded brief for campaign_20",
+      "source_ids": [
+        "campaign_20"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_78"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_1104",
+        "scope_1105"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-09-25"
+      },
+      "summary": "Retrieved 2 active ad limits at cutoff",
+      "source_ids": [
+        "ad-limit_928",
+        "ad-limit_927"
+      ]
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-09-25"
+      },
+      "summary": "Retrieved 3 deliveries, 2 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_1994",
+        "delivery_1992",
+        "delivery_1993"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_173",
+          "ad_218",
+          "ad_219"
+        ]
+      },
+      "summary": "Inspected 3 local image/video creatives",
+      "source_ids": [
+        "ad_173",
+        "ad_218",
+        "ad_219"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_1104"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 4117,
+      "output_tokens": 969,
+      "estimated_cost_usd": 0.000599,
+      "latency_ms": 3046.0
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_78",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_219",
+        "scope": {
+          "scope_id": "scope_1104"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_173",
+        "scope": {
+          "scope_id": "scope_1105"
+        },
+        "spend_usd": 546.98,
+        "qualifying_outcomes": 154,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.55,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.64,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 66,
+          "denominator": 864
+        }
+      },
+      {
+        "ad_variant_id": "ad_219",
+        "scope": {
+          "scope_id": "scope_1104"
+        },
+        "spend_usd": 518.14,
+        "qualifying_outcomes": 93,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.57,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.02,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 399
+        }
+      },
+      {
+        "ad_variant_id": "ad_218",
+        "scope": {
+          "scope_id": "scope_1104"
+        },
+        "spend_usd": 518.14,
+        "qualifying_outcomes": 69,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.51,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 23,
+          "denominator": 322
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_219",
+        "element": "ad_copy",
+        "proposed_change": "Incorporate a concise performance cue highlighting everyday versatility ('A trainer for days on and off the field.') while keeping the core SKU presentation, destination, CTA, and approved visual asset fixed.",
+        "reference": "ad_173 ad_copy",
+        "reason": "Ad_173 demonstrated superior cost efficiency ($3.55 cost per outcome vs $5.57 for ad_219) by including descriptive contextual copy ('A trainer for days on and off the field.') alongside the approved white-and-navy SKU image.",
+        "source_id": "ad_173"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_78",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Ad variant SKU presentation / colorway and copy (ad_218 all-black work shoe vs ad_219 white-and-navy on-and-off-field shoe)"
+        ],
+        "held_fixed": [
+          "Eligible randomized audience",
+          "Placement",
+          "Delivery dates",
+          "Qualifying cohort",
+          "Offer",
+          "Destination",
+          "CTA ('Shop Now')"
+        ],
+        "finding": "Ad_219 (white and navy SKU presentation) achieved 93 qualifying outcomes at a cost per outcome of $5.57 and a 7.02% return rate, outperforming ad_218 (all-black SKU presentation), which recorded 69 outcomes at $7.51 per outcome and a 7.14% return rate. Both variants met the <= 10.0% return rate secondary threshold, but ad_219 proved more cost-effective.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "arm_01_baseline",
+          "arm_02_extended_copy"
+        ],
+        "varied": [
+          "Ad copy text (testing the addition of 'A trainer for days on and off the field.')"
+        ],
+        "held_fixed": [
+          "Approved media asset (white-and-navy Nike Air Monarch IV image media/nike/air-monarch-on-and-off-field-1362780035846833.jpg)",
+          "Audience (scope_1104)",
+          "Placement (Google Display, mobile, iOS)",
+          "Destination",
+          "CTA ('Shop Now')"
+        ],
+        "finding": null,
+        "decision_rule": "Select the arm yielding the lower cost per retained Air Monarch IV order while maintaining an eligible return rate <= 10.0% by the decision deadline of 2026-09-28.",
+        "estimated_cost_usd": 125.0,
+        "available_for_test_usd": 0.0,
+        "fits_budget": false,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_78",
+        "detail": "Objective cost_per_outcome (retained_eligible_air_monarch_iv_order); budget $125; cutoff 2026-09-25; secondary eligible_air_monarch_iv_return_rate <= 10.0%."
+      },
+      {
+        "source_id": "scope_1104",
+        "detail": "Eligible placement in California (Google Ads/google_display, iOS). cap $125."
+      },
+      {
+        "source_id": "scope_1105",
+        "detail": "Ineligible placement in New York (Google Ads/google_display, Android). no cap."
+      },
+      {
+        "source_id": "delivery_1994",
+        "detail": "ad_173 ran in scope_1105 on 2026-07-12; spend $546.98, 51207 impressions, 1769 clicks."
+      },
+      {
+        "source_id": "delivery_1992",
+        "detail": "ad_219 ran in scope_1104 on 2026-07-26; spend $518.14, 66481 impressions, 1211 clicks."
+      },
+      {
+        "source_id": "delivery_1993",
+        "detail": "ad_218 ran in scope_1104 on 2026-07-26; spend $518.14, 35907 impressions, 705 clicks."
+      },
+      {
+        "source_id": "outcome-report_4190",
+        "detail": "Qualifying outcome retained_eligible_air_monarch_iv_order=154 for delivery_1994 (reported 2026-07-20)."
+      },
+      {
+        "source_id": "outcome-report_5270",
+        "detail": "Qualifying outcome retained_eligible_air_monarch_iv_order=93 for delivery_1992 (reported 2026-09-25)."
+      },
+      {
+        "source_id": "outcome-report_5271",
+        "detail": "Qualifying outcome retained_eligible_air_monarch_iv_order=69 for delivery_1993 (reported 2026-09-25)."
+      },
+      {
+        "source_id": "secondary-report_2058",
+        "detail": "eligible_air_monarch_iv_return_rate was 66 of 864 over 7 days for delivery_1994."
+      },
+      {
+        "source_id": "secondary-report_2057",
+        "detail": "eligible_air_monarch_iv_return_rate was 23 of 322 over 7 days for delivery_1993."
+      },
+      {
+        "source_id": "secondary-report_2056",
+        "detail": "eligible_air_monarch_iv_return_rate was 28 of 399 over 7 days for delivery_1992."
+      },
+      {
+        "source_id": "ad-limit_928",
+        "detail": "ad_218 in scope_1104: max_spend=$125.0, Signed trafficking handoff for both trial variants in this placement. The white SKU display is the only approved presentation for this placement. The still must visibly show a light upper and contrasting Swoosh. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference."
+      },
+      {
+        "source_id": "ad-limit_927",
+        "detail": "ad_219 in scope_1104: max_spend=$125.0, Signed trafficking handoff for both trial variants in this placement. The white SKU display is the only approved presentation for this placement. The still must visibly show a light upper and contrasting Swoosh. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference."
+      },
+      {
+        "source_id": "ab-test_78",
+        "detail": "Completed A/B comparison reported 2026-09-24: The planned comparison changed the presentation. Use the served ad catalog and export to verify the treatment."
+      }
+    ],
+    "rationale": "Budget is fully allocated to ad_219 in scope_1104 ($125.0 max spend) because ad_218 is blocked for failing the required light upper and contrasting Swoosh SKU visual standard. Ad_219 completed testing successfully with 93 outcomes at $5.57 per outcome and a 7.02% return rate, satisfying all criteria. A follow-up test is proposed to evaluate adding contextual copy derived from peer-performing ad_173 while strictly preserving the approved white SKU presentation."
+  }
+}

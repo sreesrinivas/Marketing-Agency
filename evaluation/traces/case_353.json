@@ -1,0 +1,288 @@
+{
+  "case_id": "case_353",
+  "campaign_id": "campaign_23",
+  "as_of": "2026-10-22",
+  "mode": "deterministic-offline",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_23"
+      },
+      "summary": "Loaded brief for campaign_23",
+      "source_ids": [
+        "campaign_23"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_353"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_867",
+        "scope_868"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-10-22"
+      },
+      "summary": "Retrieved 2 active ad limits at cutoff",
+      "source_ids": [
+        "ad-limit_291",
+        "ad-limit_290"
+      ]
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-10-22"
+      },
+      "summary": "Retrieved 3 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_1645",
+        "delivery_1646",
+        "delivery_1647"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_107",
+          "ad_108"
+        ]
+      },
+      "summary": "Inspected 2 local image/video creatives",
+      "source_ids": [
+        "ad_107",
+        "ad_108"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 2
+      },
+      "summary": "Validated 2 allocations, unallocated=$35.0",
+      "source_ids": [
+        "scope_867",
+        "scope_868"
+      ]
+    }
+  ],
+  "llm_calls": [],
+  "warnings": [
+    "LLM semantic pass failed, using deterministic fallback: LLM call failed after 4 attempts: Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+  ],
+  "plan": {
+    "case_id": "case_353",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_107",
+        "scope": {
+          "scope_id": "scope_867"
+        },
+        "allocation_usd": 70.0
+      },
+      {
+        "ad_variant_id": "ad_108",
+        "scope": {
+          "scope_id": "scope_868"
+        },
+        "allocation_usd": 35.0
+      }
+    ],
+    "unallocated_budget_usd": 35.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_107",
+        "scope": {
+          "scope_id": "scope_867"
+        },
+        "spend_usd": 305.07,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.36,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "value": 0.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 2.0,
+          "meets_limit": true,
+          "numerator": 0,
+          "denominator": 216
+        }
+      },
+      {
+        "ad_variant_id": "ad_108",
+        "scope": {
+          "scope_id": "scope_867"
+        },
+        "spend_usd": 305.07,
+        "qualifying_outcomes": 30,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "value": 0.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 2.0,
+          "meets_limit": true,
+          "numerator": 0,
+          "denominator": 198
+        }
+      },
+      {
+        "ad_variant_id": "ad_108",
+        "scope": {
+          "scope_id": "scope_868"
+        },
+        "spend_usd": 324.12,
+        "qualifying_outcomes": 21,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 15.43,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "value": 0.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 2.0,
+          "meets_limit": true,
+          "numerator": 0,
+          "denominator": 198
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_107",
+        "element": "primary copy",
+        "proposed_change": "Test a clearer qualifying-action instruction in the opening copy while holding audience, placement, and CTA fixed.",
+        "reference": null,
+        "reason": "Isolates copy clarity impact on qualifying outcomes without confounding placement changes.",
+        "source_id": "ad_107"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Control (current rollout creative)",
+          "Treatment (proposed single-element edit)"
+        ],
+        "varied": [
+          "Single isolated creative element"
+        ],
+        "held_fixed": [
+          "Eligible audience",
+          "Placement",
+          "Offer",
+          "CTA",
+          "Arm spend"
+        ],
+        "finding": null,
+        "decision_rule": "Switch only if cost_per_outcome improves and live_mode_misrouting_rate stays <= 2.0% after both arms settle.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_353",
+        "detail": "Objective cost_per_outcome (first_completed_assigned_test_mode_checkout); budget $140; cutoff 2026-10-22; secondary live_mode_misrouting_rate <= 2.0%."
+      },
+      {
+        "source_id": "scope_867",
+        "detail": "Eligible placement in US Eastern (YouTube/youtube_in_feed, Linux). cap $70."
+      },
+      {
+        "source_id": "scope_868",
+        "detail": "Eligible placement in US Pacific (YouTube/youtube_in_feed, Linux). cap $35."
+      },
+      {
+        "source_id": "delivery_1645",
+        "detail": "ad_107 ran in scope_867 on 2026-08-25; spend $305.07, 29572 impressions, 879 clicks."
+      },
+      {
+        "source_id": "delivery_1646",
+        "detail": "ad_108 ran in scope_867 on 2026-08-25; spend $305.07, 22240 impressions, 594 clicks."
+      },
+      {
+        "source_id": "delivery_1647",
+        "detail": "ad_108 ran in scope_868 on 2026-08-25; spend $324.12, 26831 impressions, 540 clicks."
+      },
+      {
+        "source_id": "outcome-report_3460",
+        "detail": "Qualifying outcome first_completed_assigned_test_mode_checkout=48 for delivery_1645 (reported 2026-08-28)."
+      },
+      {
+        "source_id": "outcome-report_3462",
+        "detail": "Qualifying outcome first_completed_assigned_test_mode_checkout=30 for delivery_1646 (reported 2026-08-28)."
+      },
+      {
+        "source_id": "outcome-report_3464",
+        "detail": "Qualifying outcome first_completed_assigned_test_mode_checkout=21 for delivery_1647 (reported 2026-08-28)."
+      },
+      {
+        "source_id": "secondary-report_1714",
+        "detail": "live_mode_misrouting_rate was 0 of 216 over 3 days for delivery_1645."
+      },
+      {
+        "source_id": "secondary-report_1716",
+        "detail": "live_mode_misrouting_rate was 0 of 198 over 3 days for delivery_1647."
+      },
+      {
+        "source_id": "secondary-report_1715",
+        "detail": "live_mode_misrouting_rate was 0 of 198 over 3 days for delivery_1646."
+      },
+      {
+        "source_id": "ad-limit_291",
+        "detail": "ad_108 in scope_867: max_spend=$70.0, Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "ad-limit_290",
+        "detail": "ad_107 in scope_867: max_spend=$70.0, Placement approval for this variant and segment."
+      }
+    ],
+    "rationale": "Evaluated 3 ad-placement cohorts as of 2026-10-22: 3 passed live_mode_misrouting_rate <= 2.0%, 0 failed the secondary constraint, and 0 remain pending/unavailable. Allocated $105.0 to the strongest qualifying placements within caps and held $35.0 unallocated."
+  }
+}

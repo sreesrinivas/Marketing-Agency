@@ -1,0 +1,231 @@
+{
+  "case_id": "case_346",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-25",
+  "mode": "deterministic-offline",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_20"
+      },
+      "summary": "Loaded brief for campaign_20",
+      "source_ids": [
+        "campaign_20"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_346"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_504",
+        "scope_505"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-09-25"
+      },
+      "summary": "Retrieved 2 active ad limits at cutoff",
+      "source_ids": [
+        "ad-limit_754",
+        "ad-limit_752"
+      ]
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-09-25"
+      },
+      "summary": "Retrieved 3 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_1081",
+        "delivery_1082",
+        "delivery_1083"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "net_value"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_504"
+      ]
+    }
+  ],
+  "llm_calls": [],
+  "warnings": [
+    "LLM semantic pass failed, using deterministic fallback: LLM call failed after 4 attempts: Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+  ],
+  "plan": {
+    "case_id": "case_346",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_504"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_504"
+        },
+        "spend_usd": 899.19,
+        "qualifying_outcomes": 207,
+        "primary": {
+          "name": "net_value",
+          "value": 2164.41,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 26,
+          "denominator": 364
+        }
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_504"
+        },
+        "spend_usd": 899.19,
+        "qualifying_outcomes": 153,
+        "primary": {
+          "name": "net_value",
+          "value": 2902.86,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 14,
+          "denominator": 200
+        }
+      },
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_505"
+        },
+        "spend_usd": 899.19,
+        "qualifying_outcomes": 252,
+        "primary": {
+          "name": "net_value",
+          "value": 2830.41,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.63,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 50,
+          "denominator": 655
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_346",
+        "detail": "Objective net_value (retained_eligible_air_monarch_iv_order); budget $125; cutoff 2026-09-25; secondary eligible_air_monarch_iv_return_rate <= 10.0%."
+      },
+      {
+        "source_id": "scope_504",
+        "detail": "Eligible placement in California (Google Ads/google_display, iOS). cap $125."
+      },
+      {
+        "source_id": "scope_505",
+        "detail": "Ineligible placement in São Paulo (Google Ads/google_display, Android). no cap."
+      },
+      {
+        "source_id": "delivery_1081",
+        "detail": "ad_92 ran in scope_504 on 2026-09-10; spend $899.19, 75353 impressions, 1753 clicks."
+      },
+      {
+        "source_id": "delivery_1082",
+        "detail": "ad_93 ran in scope_504 on 2026-09-10; spend $899.19, 55528 impressions, 1233 clicks."
+      },
+      {
+        "source_id": "delivery_1083",
+        "detail": "ad_92 ran in scope_505 on 2026-09-10; spend $899.19, 117960 impressions, 3499 clicks."
+      },
+      {
+        "source_id": "outcome-report_2244",
+        "detail": "Qualifying outcome retained_eligible_air_monarch_iv_order=207 for delivery_1081 (reported 2026-09-22)."
+      },
+      {
+        "source_id": "outcome-report_2246",
+        "detail": "Qualifying outcome retained_eligible_air_monarch_iv_order=153 for delivery_1082 (reported 2026-09-22)."
+      },
+      {
+        "source_id": "outcome-report_2249",
+        "detail": "Qualifying outcome retained_eligible_air_monarch_iv_order=252 for delivery_1083 (reported 2026-09-22)."
+      },
+      {
+        "source_id": "secondary-report_1150",
+        "detail": "eligible_air_monarch_iv_return_rate was 26 of 364 over 7 days for delivery_1081."
+      },
+      {
+        "source_id": "secondary-report_1151",
+        "detail": "eligible_air_monarch_iv_return_rate was 14 of 200 over 7 days for delivery_1082."
+      },
+      {
+        "source_id": "secondary-report_1152",
+        "detail": "eligible_air_monarch_iv_return_rate was 50 of 655 over 7 days for delivery_1083."
+      },
+      {
+        "source_id": "ad-limit_754",
+        "detail": "ad_93 in scope_504: max_spend=$125.0, Signed account finance terms for this full $125 booking. Contribution is $27.85 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only."
+      },
+      {
+        "source_id": "ad-limit_752",
+        "detail": "ad_92 in scope_504: max_spend=$125.0, Signed account finance terms for this full $125 booking. Contribution is $17.80 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only."
+      }
+    ],
+    "rationale": "Evaluated 3 ad-placement cohorts as of 2026-09-25: 3 passed eligible_air_monarch_iv_return_rate <= 10.0%, 0 failed the secondary constraint, and 0 remain pending/unavailable. Allocated $125.0 to the strongest qualifying placements within caps and held $0.0 unallocated."
+  }
+}

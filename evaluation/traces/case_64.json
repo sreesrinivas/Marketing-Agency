@@ -1,0 +1,268 @@
+{
+  "case_id": "case_64",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-27",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_28"
+      },
+      "summary": "Loaded brief for campaign_28",
+      "source_ids": [
+        "campaign_28"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_64"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_1089",
+        "scope_1090"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-08-27"
+      },
+      "summary": "Retrieved 0 active ad limits at cutoff",
+      "source_ids": []
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-08-27"
+      },
+      "summary": "Retrieved 3 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_1973",
+        "delivery_1971",
+        "delivery_1972"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_131",
+          "ad_132",
+          "ad_134"
+        ]
+      },
+      "summary": "Inspected 3 local image/video creatives",
+      "source_ids": [
+        "ad_131",
+        "ad_132",
+        "ad_134"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 0
+      },
+      "summary": "Validated 0 allocations, unallocated=$120.0",
+      "source_ids": []
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 3336,
+      "output_tokens": 747,
+      "estimated_cost_usd": 0.000474,
+      "latency_ms": 2282.8
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_64",
+    "allocations": [],
+    "unallocated_budget_usd": 120.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_134",
+        "scope": {
+          "scope_id": "scope_1090"
+        },
+        "spend_usd": 358.24,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.97,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 7.75,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 44,
+          "denominator": 568
+        }
+      },
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1089"
+        },
+        "spend_usd": 294.12,
+        "qualifying_outcomes": 36,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 7.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 16,
+          "denominator": 204
+        }
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_1089"
+        },
+        "spend_usd": 294.12,
+        "qualifying_outcomes": 36,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 6.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 16,
+          "denominator": 252
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_134",
+        "element": "ad_copy",
+        "proposed_change": "Incorporate the draft-to-publish step before the high-level benefit as requested: 'Create a draft in the sandbox, then publish your first test campaign. 3M+ views and no conversions? Smells a lot like bullspend.'",
+        "reference": "media/linkedin/views-without-conversions-1132163459198338.jpg",
+        "reason": "The prompt explicitly requires the draft-to-publish step to appear before the high-level benefit and use views-without-conversions creative and copy.",
+        "source_id": "ad_134"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_134_scope_1089",
+          "ad_131_scope_1089"
+        ],
+        "varied": [
+          "creative_asset_and_copy"
+        ],
+        "held_fixed": [
+          "scope_id",
+          "platform",
+          "channel",
+          "device"
+        ],
+        "finding": null,
+        "decision_rule": "Select the ad variant that achieves a lower cost_per_outcome while maintaining a first_sandbox_publish_failure_rate <= 10.0%.",
+        "estimated_cost_usd": 120.0,
+        "available_for_test_usd": 120.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_64",
+        "detail": "Objective cost_per_outcome (verified_first_sandbox_campaign_published); budget $120; cutoff 2026-08-27; secondary first_sandbox_publish_failure_rate <= 10.0%."
+      },
+      {
+        "source_id": "scope_1089",
+        "detail": "Eligible placement in Texas (LinkedIn/linkedin_feed, macOS). cap $120."
+      },
+      {
+        "source_id": "scope_1090",
+        "detail": "Ineligible placement in New York (LinkedIn/linkedin_feed, macOS). no cap."
+      },
+      {
+        "source_id": "delivery_1973",
+        "detail": "ad_134 ran in scope_1090 on 2025-11-03; spend $358.24, 26469 impressions, 1512 clicks."
+      },
+      {
+        "source_id": "delivery_1971",
+        "detail": "ad_131 ran in scope_1089 on 2025-11-17; spend $294.12, 23605 impressions, 776 clicks."
+      },
+      {
+        "source_id": "delivery_1972",
+        "detail": "ad_132 ran in scope_1089 on 2025-11-17; spend $294.12, 21640 impressions, 784 clicks."
+      },
+      {
+        "source_id": "outcome-report_4146",
+        "detail": "Qualifying outcome verified_first_sandbox_campaign_published=60 for delivery_1973 (reported 2025-11-07)."
+      },
+      {
+        "source_id": "outcome-report_4142",
+        "detail": "Qualifying outcome verified_first_sandbox_campaign_published=36 for delivery_1971 (reported 2025-11-21)."
+      },
+      {
+        "source_id": "outcome-report_4144",
+        "detail": "Qualifying outcome verified_first_sandbox_campaign_published=36 for delivery_1972 (reported 2025-11-21)."
+      },
+      {
+        "source_id": "secondary-report_2040",
+        "detail": "first_sandbox_publish_failure_rate was 44 of 568 over 3 days for delivery_1973."
+      },
+      {
+        "source_id": "secondary-report_2038",
+        "detail": "first_sandbox_publish_failure_rate was 16 of 204 over 3 days for delivery_1971."
+      },
+      {
+        "source_id": "secondary-report_2039",
+        "detail": "first_sandbox_publish_failure_rate was 16 of 252 over 3 days for delivery_1972."
+      }
+    ],
+    "rationale": "Ad_131 is blocked because placement approval requires views-without-conversions creative and copy, whereas ad_134 and ad_132 use views-without-conversions but were run in scope_1090 which has zero eligible audience. Therefore, no existing ad in scope_1089 can be fully funded without creative alignment updates. Unallocated budget remains at zero under the baseline until a compliant creative variant is deployed to scope_1089. Additional evidence from a live test in scope_1089 using the required views-without-conversions asset with draft-to-publish copy ordering would update this plan."
+  }
+}

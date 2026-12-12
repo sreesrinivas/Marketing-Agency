@@ -1,0 +1,239 @@
+{
+  "case_id": "case_75",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-15",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_12"
+      },
+      "summary": "Loaded brief for campaign_12",
+      "source_ids": [
+        "campaign_12"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_75"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_1102",
+        "scope_1103"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-01-15"
+      },
+      "summary": "Retrieved 2 active ad limits at cutoff",
+      "source_ids": [
+        "ad-limit_641",
+        "ad-limit_638"
+      ]
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-01-15"
+      },
+      "summary": "Retrieved 3 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_1991",
+        "delivery_1989",
+        "delivery_1990"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_1102"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 2810,
+      "output_tokens": 245,
+      "estimated_cost_usd": 0.000284,
+      "latency_ms": 1325.6
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_75",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_1102"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_161",
+        "scope": {
+          "scope_id": "scope_1103"
+        },
+        "spend_usd": 543.25,
+        "qualifying_outcomes": 70,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.76,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 17.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true,
+          "numerator": 34,
+          "denominator": 196
+        }
+      },
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_1102"
+        },
+        "spend_usd": 503.2,
+        "qualifying_outcomes": 40,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 12.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 17.74,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true,
+          "numerator": 22,
+          "denominator": 124
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_1102"
+        },
+        "spend_usd": 503.2,
+        "qualifying_outcomes": 40,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 12.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 16.98,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true,
+          "numerator": 27,
+          "denominator": 159
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_75",
+        "detail": "Objective cost_per_outcome (attended_qualified_token_spend_demo); budget $130; cutoff 2026-01-15; secondary qualified_demo_no_show_rate <= 20.0%."
+      },
+      {
+        "source_id": "scope_1102",
+        "detail": "Eligible placement in Northeast (LinkedIn/linkedin_feed, ChromeOS). cap $130."
+      },
+      {
+        "source_id": "scope_1103",
+        "detail": "Ineligible placement in West Coast (LinkedIn/linkedin_feed, ChromeOS). no cap."
+      },
+      {
+        "source_id": "delivery_1991",
+        "detail": "ad_161 ran in scope_1103 on 2025-07-03; spend $543.25, 29172 impressions, 1255 clicks."
+      },
+      {
+        "source_id": "delivery_1989",
+        "detail": "ad_54 ran in scope_1102 on 2025-07-17; spend $503.2, 32179 impressions, 625 clicks."
+      },
+      {
+        "source_id": "delivery_1990",
+        "detail": "ad_55 ran in scope_1102 on 2025-07-17; spend $503.2, 34720 impressions, 924 clicks."
+      },
+      {
+        "source_id": "outcome-report_4184",
+        "detail": "Qualifying outcome attended_qualified_token_spend_demo=70 for delivery_1991 (reported 2025-07-08)."
+      },
+      {
+        "source_id": "outcome-report_4180",
+        "detail": "Qualifying outcome attended_qualified_token_spend_demo=40 for delivery_1989 (reported 2025-07-22)."
+      },
+      {
+        "source_id": "outcome-report_4182",
+        "detail": "Qualifying outcome attended_qualified_token_spend_demo=40 for delivery_1990 (reported 2025-07-22)."
+      },
+      {
+        "source_id": "secondary-report_2055",
+        "detail": "qualified_demo_no_show_rate was 34 of 196 over 3 days for delivery_1991."
+      },
+      {
+        "source_id": "secondary-report_2053",
+        "detail": "qualified_demo_no_show_rate was 22 of 124 over 3 days for delivery_1989."
+      },
+      {
+        "source_id": "secondary-report_2054",
+        "detail": "qualified_demo_no_show_rate was 27 of 159 over 3 days for delivery_1990."
+      },
+      {
+        "source_id": "ad-limit_641",
+        "detail": "ad_55 in scope_1102: max_spend=$130.0, Cross-check this unit against the same placement sign-off. This awareness placement is for cost ownership. Artwork must show a team, project or key-level ownership breakdown. Keep the low-commitment Learn More action."
+      },
+      {
+        "source_id": "ad-limit_638",
+        "detail": "ad_54 in scope_1102: max_spend=$130.0, This awareness placement is for cost ownership. Artwork must show a team, project or key-level ownership breakdown. Keep the low-commitment Learn More action."
+      }
+    ],
+    "rationale": "Ad_54 is funded for the Northeast Ramp account because it satisfies the placement limits requiring an ownership breakdown artwork and the low-commitment 'Learn More' call-to-action, whereas ad_55 uses 'Request a demo' and is thus blocked. The visual cue that must survive a refresh is the team, project, or key-level cost ownership breakdown. All $130.00 of the budget is fully allocated to ad_54 in scope_1102."
+  }
+}

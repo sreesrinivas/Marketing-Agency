@@ -1,0 +1,339 @@
+{
+  "case_id": "case_624",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-17",
+  "mode": "deterministic-offline",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_25"
+      },
+      "summary": "Loaded brief for campaign_25",
+      "source_ids": [
+        "campaign_25"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_624"
+      },
+      "summary": "Retrieved 3 scopes",
+      "source_ids": [
+        "scope_1074",
+        "scope_1075",
+        "scope_1076"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-07-17"
+      },
+      "summary": "Retrieved 0 active ad limits at cutoff",
+      "source_ids": []
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-07-17"
+      },
+      "summary": "Retrieved 6 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_1949",
+        "delivery_1950",
+        "delivery_1951",
+        "delivery_1952",
+        "delivery_1953",
+        "delivery_1954"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 6 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_1074"
+      ]
+    }
+  ],
+  "llm_calls": [],
+  "warnings": [
+    "LLM semantic pass failed, using deterministic fallback: LLM call failed after 4 attempts: Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+  ],
+  "plan": {
+    "case_id": "case_624",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_1074"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_1074"
+        },
+        "spend_usd": 1059.12,
+        "qualifying_outcomes": 180,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.88,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 7.62,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 72,
+          "denominator": 945
+        }
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_1074"
+        },
+        "spend_usd": 1059.12,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 12.61,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 8.24,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 84,
+          "denominator": 1020
+        }
+      },
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_1075"
+        },
+        "spend_usd": 1059.12,
+        "qualifying_outcomes": 72,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 14.71,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 8.11,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 444
+        }
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_1075"
+        },
+        "spend_usd": 1059.12,
+        "qualifying_outcomes": 228,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.65,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 6.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 600
+        }
+      },
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_1076"
+        },
+        "spend_usd": 2824.44,
+        "qualifying_outcomes": 216,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 13.08,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 5.13,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 468
+        }
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_1076"
+        },
+        "spend_usd": 2000.64,
+        "qualifying_outcomes": 324,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 7.43,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 110,
+          "denominator": 1480
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_624",
+        "detail": "Objective cost_per_outcome (retained_eligible_soundgear_clips_order); budget $150; cutoff 2026-07-17; secondary eligible_soundgear_clips_return_rate <= 10.0%."
+      },
+      {
+        "source_id": "scope_1074",
+        "detail": "Eligible placement in California (Facebook/facebook_feed, iOS). cap $150."
+      },
+      {
+        "source_id": "scope_1075",
+        "detail": "Ineligible placement in California (Facebook/facebook_feed, web). no cap."
+      },
+      {
+        "source_id": "scope_1076",
+        "detail": "Ineligible placement in Florida (Facebook/facebook_feed, Android). no cap."
+      },
+      {
+        "source_id": "delivery_1949",
+        "detail": "ad_117 ran in scope_1074 on 2026-02-01; spend $1059.12, 76533 impressions, 2569 clicks."
+      },
+      {
+        "source_id": "delivery_1950",
+        "detail": "ad_118 ran in scope_1074 on 2026-02-01; spend $1059.12, 94254 impressions, 2871 clicks."
+      },
+      {
+        "source_id": "delivery_1951",
+        "detail": "ad_117 ran in scope_1075 on 2026-02-01; spend $1059.12, 59268 impressions, 1931 clicks."
+      },
+      {
+        "source_id": "delivery_1952",
+        "detail": "ad_118 ran in scope_1075 on 2026-02-01; spend $1059.12, 87881 impressions, 2489 clicks."
+      },
+      {
+        "source_id": "delivery_1953",
+        "detail": "ad_117 ran in scope_1076 on 2026-02-01; spend $2824.44, 158069 impressions, 3281 clicks."
+      },
+      {
+        "source_id": "delivery_1954",
+        "detail": "ad_118 ran in scope_1076 on 2026-02-01; spend $2000.64, 147525 impressions, 3791 clicks."
+      },
+      {
+        "source_id": "outcome-report_4097",
+        "detail": "Qualifying outcome retained_eligible_soundgear_clips_order=180 for delivery_1949 (reported 2026-02-08)."
+      },
+      {
+        "source_id": "outcome-report_4099",
+        "detail": "Qualifying outcome retained_eligible_soundgear_clips_order=84 for delivery_1950 (reported 2026-02-08)."
+      },
+      {
+        "source_id": "outcome-report_4101",
+        "detail": "Qualifying outcome retained_eligible_soundgear_clips_order=72 for delivery_1951 (reported 2026-02-08)."
+      },
+      {
+        "source_id": "outcome-report_4103",
+        "detail": "Qualifying outcome retained_eligible_soundgear_clips_order=228 for delivery_1952 (reported 2026-02-08)."
+      },
+      {
+        "source_id": "outcome-report_4105",
+        "detail": "Qualifying outcome retained_eligible_soundgear_clips_order=216 for delivery_1953 (reported 2026-02-08)."
+      },
+      {
+        "source_id": "outcome-report_4107",
+        "detail": "Qualifying outcome retained_eligible_soundgear_clips_order=324 for delivery_1954 (reported 2026-02-08)."
+      },
+      {
+        "source_id": "secondary-report_2019",
+        "detail": "eligible_soundgear_clips_return_rate was 84 of 1020 over 7 days for delivery_1950."
+      },
+      {
+        "source_id": "secondary-report_2022",
+        "detail": "eligible_soundgear_clips_return_rate was 24 of 468 over 7 days for delivery_1953."
+      },
+      {
+        "source_id": "secondary-report_2023",
+        "detail": "eligible_soundgear_clips_return_rate was 110 of 1480 over 7 days for delivery_1954."
+      },
+      {
+        "source_id": "secondary-report_2018",
+        "detail": "eligible_soundgear_clips_return_rate was 72 of 945 over 7 days for delivery_1949."
+      },
+      {
+        "source_id": "secondary-report_2020",
+        "detail": "eligible_soundgear_clips_return_rate was 36 of 444 over 7 days for delivery_1951."
+      },
+      {
+        "source_id": "secondary-report_2021",
+        "detail": "eligible_soundgear_clips_return_rate was 36 of 600 over 7 days for delivery_1952."
+      }
+    ],
+    "rationale": "Evaluated 6 ad-placement cohorts as of 2026-07-17: 6 passed eligible_soundgear_clips_return_rate <= 10.0%, 0 failed the secondary constraint, and 0 remain pending/unavailable. Allocated $150.0 to the strongest qualifying placements within caps and held $0.0 unallocated."
+  }
+}

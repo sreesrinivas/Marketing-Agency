@@ -1,0 +1,235 @@
+{
+  "case_id": "case_466",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-20",
+  "mode": "deterministic-offline",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_02"
+      },
+      "summary": "Loaded brief for campaign_02",
+      "source_ids": [
+        "campaign_02"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_466"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_562",
+        "scope_563"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-12-20"
+      },
+      "summary": "Retrieved 0 active ad limits at cutoff",
+      "source_ids": []
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-12-20"
+      },
+      "summary": "Retrieved 3 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_1171",
+        "delivery_1169",
+        "delivery_1170"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "max_confirmed_outcomes"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_09",
+          "ad_11"
+        ]
+      },
+      "summary": "Inspected 2 local image/video creatives",
+      "source_ids": [
+        "ad_09",
+        "ad_11"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_562"
+      ]
+    }
+  ],
+  "llm_calls": [],
+  "warnings": [
+    "LLM semantic pass failed, using deterministic fallback: LLM call failed after 4 attempts: Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+  ],
+  "plan": {
+    "case_id": "case_466",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_562"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_563"
+        },
+        "spend_usd": 1011.69,
+        "qualifying_outcomes": 252,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 252.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 5.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true,
+          "numerator": 45,
+          "denominator": 900
+        }
+      },
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_562"
+        },
+        "spend_usd": 809.28,
+        "qualifying_outcomes": 198,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 198.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 7.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": false,
+          "numerator": 49,
+          "denominator": 700
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_562"
+        },
+        "spend_usd": 809.28,
+        "qualifying_outcomes": 153,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 153.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 4.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 750
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_466",
+        "detail": "Objective max_confirmed_outcomes (net_fulfilled_featured_apple_unit); budget $125; cutoff 2026-12-20; secondary late_gift_fulfillment_rate <= 6.0%."
+      },
+      {
+        "source_id": "scope_562",
+        "detail": "Eligible placement in Twin Cities (Google Ads/google_display, iOS). no cap."
+      },
+      {
+        "source_id": "scope_563",
+        "detail": "Ineligible placement in Chicago (Google Ads/google_display, Android). no cap."
+      },
+      {
+        "source_id": "delivery_1171",
+        "detail": "ad_09 ran in scope_563 on 2026-11-27; spend $1011.69, 107043 impressions, 3906 clicks."
+      },
+      {
+        "source_id": "delivery_1169",
+        "detail": "ad_09 ran in scope_562 on 2026-12-09; spend $809.28, 77164 impressions, 1755 clicks."
+      },
+      {
+        "source_id": "delivery_1170",
+        "detail": "ad_11 ran in scope_562 on 2026-12-09; spend $809.28, 83873 impressions, 3915 clicks."
+      },
+      {
+        "source_id": "outcome-report_2447",
+        "detail": "Qualifying outcome net_fulfilled_featured_apple_unit=252 for delivery_1171 (reported 2026-12-02)."
+      },
+      {
+        "source_id": "outcome-report_2443",
+        "detail": "Qualifying outcome net_fulfilled_featured_apple_unit=198 for delivery_1169 (reported 2026-12-14)."
+      },
+      {
+        "source_id": "outcome-report_2445",
+        "detail": "Qualifying outcome net_fulfilled_featured_apple_unit=153 for delivery_1170 (reported 2026-12-14)."
+      },
+      {
+        "source_id": "secondary-report_1240",
+        "detail": "late_gift_fulfillment_rate was 45 of 900 over 3 days for delivery_1171."
+      },
+      {
+        "source_id": "secondary-report_1239",
+        "detail": "late_gift_fulfillment_rate was 30 of 750 over 3 days for delivery_1170."
+      },
+      {
+        "source_id": "secondary-report_1238",
+        "detail": "late_gift_fulfillment_rate was 49 of 700 over 3 days for delivery_1169."
+      }
+    ],
+    "rationale": "Evaluated 3 ad-placement cohorts as of 2026-12-20: 2 passed late_gift_fulfillment_rate <= 6.0%, 1 failed the secondary constraint, and 0 remain pending/unavailable. Allocated $125.0 to the strongest qualifying placements within caps and held $0.0 unallocated."
+  }
+}

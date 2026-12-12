@@ -1,0 +1,264 @@
+{
+  "case_id": "case_224",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-14",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_21"
+      },
+      "summary": "Loaded brief for campaign_21",
+      "source_ids": [
+        "campaign_21"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_224"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_1398",
+        "scope_1399"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-10-14"
+      },
+      "summary": "Retrieved 2 active ad limits at cutoff",
+      "source_ids": [
+        "ad-limit_523",
+        "ad-limit_522"
+      ]
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-10-14"
+      },
+      "summary": "Retrieved 3 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_2397",
+        "delivery_2398",
+        "delivery_2399"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_97",
+          "ad_98",
+          "ad_99"
+        ]
+      },
+      "summary": "Inspected 3 local image/video creatives",
+      "source_ids": [
+        "ad_97",
+        "ad_98",
+        "ad_99"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 2
+      },
+      "summary": "Validated 2 allocations, unallocated=$10.0",
+      "source_ids": [
+        "scope_1398",
+        "scope_1399"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 3497,
+      "output_tokens": 297,
+      "estimated_cost_usd": 0.000351,
+      "latency_ms": 12425.9
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_224",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_1398"
+        },
+        "allocation_usd": 45.0
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_1399"
+        },
+        "allocation_usd": 75.0
+      }
+    ],
+    "unallocated_budget_usd": 10.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_1398"
+        },
+        "spend_usd": 880.64,
+        "qualifying_outcomes": 160,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 312
+        }
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_1399"
+        },
+        "spend_usd": 880.64,
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.47,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.76,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 518
+        }
+      },
+      {
+        "ad_variant_id": "ad_99",
+        "scope": {
+          "scope_id": "scope_1398"
+        },
+        "spend_usd": 880.64,
+        "qualifying_outcomes": 224,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.93,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 15.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": false,
+          "numerator": 48,
+          "denominator": 320
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_224",
+        "detail": "Objective cost_per_outcome (fulfilled_first_app_order_from_new_install); budget $130; cutoff 2026-10-14; secondary seven_day_uninstall_rate <= 10.0%."
+      },
+      {
+        "source_id": "scope_1398",
+        "detail": "Eligible placement in Colorado (Instagram/instagram_feed, iOS). no cap."
+      },
+      {
+        "source_id": "scope_1399",
+        "detail": "Eligible placement in Texas (Instagram/instagram_feed, Android). cap $110."
+      },
+      {
+        "source_id": "delivery_2397",
+        "detail": "ad_97 ran in scope_1398 on 2026-10-03; spend $880.64, 56290 impressions, 1154 clicks."
+      },
+      {
+        "source_id": "delivery_2398",
+        "detail": "ad_98 ran in scope_1399 on 2026-10-03; spend $880.64, 59473 impressions, 1737 clicks."
+      },
+      {
+        "source_id": "delivery_2399",
+        "detail": "ad_99 ran in scope_1398 on 2026-10-03; spend $880.64, 54870 impressions, 1170 clicks."
+      },
+      {
+        "source_id": "outcome-report_5030",
+        "detail": "Qualifying outcome fulfilled_first_app_order_from_new_install=160 for delivery_2397 (reported 2026-10-07)."
+      },
+      {
+        "source_id": "outcome-report_5032",
+        "detail": "Qualifying outcome fulfilled_first_app_order_from_new_install=104 for delivery_2398 (reported 2026-10-07)."
+      },
+      {
+        "source_id": "outcome-report_5034",
+        "detail": "Qualifying outcome fulfilled_first_app_order_from_new_install=224 for delivery_2399 (reported 2026-10-07)."
+      },
+      {
+        "source_id": "secondary-report_2409",
+        "detail": "seven_day_uninstall_rate was 35 of 518 over 7 days for delivery_2398."
+      },
+      {
+        "source_id": "secondary-report_2410",
+        "detail": "seven_day_uninstall_rate was 48 of 320 over 7 days for delivery_2399."
+      },
+      {
+        "source_id": "secondary-report_2408",
+        "detail": "seven_day_uninstall_rate was 24 of 312 over 7 days for delivery_2397."
+      },
+      {
+        "source_id": "ad-limit_523",
+        "detail": "ad_98 in scope_1399: max_spend=$75.0, Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "ad-limit_522",
+        "detail": "ad_97 in scope_1398: max_spend=$45.0, Current signed spend clearance for this placement."
+      }
+    ],
+    "rationale": "We allocate the $130 budget across the deterministic baseline allocations for approved and compliant placements: $45.00 to ad_97 in scope_1398 and $75.00 to ad_98 in scope_1399, leaving $10.00 unallocated. Ad_99 is blocked because its 15.0% seven_day_uninstall_rate exceeds the 10.0% limit. The proposed creative test ('does moving the first-order cue earlier reduce low-intent installs?') is awaiting approval and should not affect today's spend. Additional evidence on early-cue variants would be required to alter the allocation plan."
+  }
+}

@@ -1,0 +1,276 @@
+{
+  "case_id": "case_94",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-22",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_16"
+      },
+      "summary": "Loaded brief for campaign_16",
+      "source_ids": [
+        "campaign_16"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_94"
+      },
+      "summary": "Retrieved 4 scopes",
+      "source_ids": [
+        "scope_689",
+        "scope_690",
+        "scope_691",
+        "scope_692"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-05-22"
+      },
+      "summary": "Retrieved 0 active ad limits at cutoff",
+      "source_ids": []
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-05-22"
+      },
+      "summary": "Retrieved 4 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_1370",
+        "delivery_1371",
+        "delivery_1372",
+        "delivery_1373"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 4 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_692"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 2913,
+      "output_tokens": 189,
+      "estimated_cost_usd": 0.000275,
+      "latency_ms": 1647.8
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_94",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_692"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_689"
+        },
+        "spend_usd": 492.75,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.16,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 7.59,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 395
+        }
+      },
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_690"
+        },
+        "spend_usd": 492.75,
+        "qualifying_outcomes": 40,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 12.32,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 8.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 430
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_691"
+        },
+        "spend_usd": 492.75,
+        "qualifying_outcomes": 55,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.96,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 6.76,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 25,
+          "denominator": 370
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_692"
+        },
+        "spend_usd": 492.75,
+        "qualifying_outcomes": 70,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.04,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 7.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 60,
+          "denominator": 765
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_94",
+        "detail": "Objective cost_per_outcome (verified_eligible_in_store_purchase); budget $150; cutoff 2026-05-22; secondary invalid_campaign_code_rate <= 10.0%."
+      },
+      {
+        "source_id": "scope_689",
+        "detail": "Ineligible placement in Parbhani (Facebook/facebook_feed, iOS). no cap."
+      },
+      {
+        "source_id": "scope_690",
+        "detail": "Eligible placement in Parbhani (Facebook/facebook_feed, web). cap $150."
+      },
+      {
+        "source_id": "scope_691",
+        "detail": "Ineligible placement in Nashik (Facebook/facebook_feed, Android). no cap."
+      },
+      {
+        "source_id": "scope_692",
+        "detail": "Eligible placement in Nashik (Facebook/facebook_feed, web). cap $150."
+      },
+      {
+        "source_id": "delivery_1370",
+        "detail": "ad_72 ran in scope_689 on 2026-03-08; spend $492.75, 87545 impressions, 2751 clicks."
+      },
+      {
+        "source_id": "delivery_1371",
+        "detail": "ad_72 ran in scope_690 on 2026-03-08; spend $492.75, 88484 impressions, 2171 clicks."
+      },
+      {
+        "source_id": "delivery_1372",
+        "detail": "ad_71 ran in scope_691 on 2026-03-08; spend $492.75, 99389 impressions, 1745 clicks."
+      },
+      {
+        "source_id": "delivery_1373",
+        "detail": "ad_71 ran in scope_692 on 2026-03-08; spend $492.75, 123024 impressions, 3556 clicks."
+      },
+      {
+        "source_id": "outcome-report_2885",
+        "detail": "Qualifying outcome verified_eligible_in_store_purchase=80 for delivery_1370 (reported 2026-03-11)."
+      },
+      {
+        "source_id": "outcome-report_2887",
+        "detail": "Qualifying outcome verified_eligible_in_store_purchase=40 for delivery_1371 (reported 2026-03-11)."
+      },
+      {
+        "source_id": "outcome-report_2889",
+        "detail": "Qualifying outcome verified_eligible_in_store_purchase=55 for delivery_1372 (reported 2026-03-11)."
+      },
+      {
+        "source_id": "outcome-report_2891",
+        "detail": "Qualifying outcome verified_eligible_in_store_purchase=70 for delivery_1373 (reported 2026-03-11)."
+      },
+      {
+        "source_id": "secondary-report_1439",
+        "detail": "invalid_campaign_code_rate was 30 of 395 over 3 days for delivery_1370."
+      },
+      {
+        "source_id": "secondary-report_1442",
+        "detail": "invalid_campaign_code_rate was 60 of 765 over 3 days for delivery_1373."
+      },
+      {
+        "source_id": "secondary-report_1440",
+        "detail": "invalid_campaign_code_rate was 35 of 430 over 3 days for delivery_1371."
+      },
+      {
+        "source_id": "secondary-report_1441",
+        "detail": "invalid_campaign_code_rate was 25 of 370 over 3 days for delivery_1372."
+      }
+    ],
+    "rationale": "The deterministic baseline allocation directs the available budget of $150.00 to ad_71 under scope_692 in Nashik, which achieves a confirmed cost per outcome of $7.04 and satisfies the invalid campaign code rate limit of 7.84% (< 10.0%). Scopes scope_689 and scope_691 are ineligible as indicated by zero eligible values, leaving scope_692 as the most efficient qualified delivery option. No alternative creative recommendations or comparisons are proposed due to complete alignment with the baseline allocation."
+  }
+}

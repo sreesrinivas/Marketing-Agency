@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+}
+
+@layer base {
+  html,
+  body {
+    overscroll-behavior: none;
+    scrollbar-gutter: stable;
+  }
+
+  button,
+  [role="tab"],
+  a {
+    touch-action: manipulation;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #059669;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

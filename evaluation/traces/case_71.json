@@ -1,0 +1,345 @@
+{
+  "case_id": "case_71",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-16",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_25"
+      },
+      "summary": "Loaded brief for campaign_25",
+      "source_ids": [
+        "campaign_25"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_71"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_1094",
+        "scope_1095"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-07-16"
+      },
+      "summary": "Retrieved 2 active ad limits at cutoff",
+      "source_ids": [
+        "ad-limit_820",
+        "ad-limit_819"
+      ]
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-07-16"
+      },
+      "summary": "Retrieved 3 deliveries, 2 A/B rows, 6 video segments",
+      "source_ids": [
+        "delivery_1980",
+        "delivery_1978",
+        "delivery_1979"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_181",
+          "ad_200",
+          "ad_201"
+        ]
+      },
+      "summary": "Inspected 3 local image/video creatives",
+      "source_ids": [
+        "ad_181",
+        "ad_200",
+        "ad_201"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_1094"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 5992,
+      "output_tokens": 963,
+      "estimated_cost_usd": 0.000738,
+      "latency_ms": 3071.0
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_71",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_200",
+        "scope": {
+          "scope_id": "scope_1094"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_181",
+        "scope": {
+          "scope_id": "scope_1095"
+        },
+        "spend_usd": 757.35,
+        "qualifying_outcomes": 162,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.67,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 7.08,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 452
+        }
+      },
+      {
+        "ad_variant_id": "ad_200",
+        "scope": {
+          "scope_id": "scope_1094"
+        },
+        "spend_usd": 685.71,
+        "qualifying_outcomes": 51,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 13.45,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 300
+        }
+      },
+      {
+        "ad_variant_id": "ad_201",
+        "scope": {
+          "scope_id": "scope_1094"
+        },
+        "spend_usd": 685.71,
+        "qualifying_outcomes": 69,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.94,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 6.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 315
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_200",
+        "element": "on_screen_text",
+        "proposed_change": "Add the specific training caption 'Signed up for a 5K with my runner sister... accidentally joined training camp' cleanly across the forward-facing running frames between 00:01 and 00:03 to further reinforce engagement as observed in delivery segment 00:01-00:03.",
+        "reference": "delivery_1978 and ad-limit_820",
+        "reason": "Ad_200 successfully meets the forward-facing outdoor running framing and training caption requirements, whereas ad_201 lacks on-screen text.",
+        "source_id": "delivery_1978"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_71",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Video segment playback window / visual presentation (delivery_1978 using ad_200 vs delivery_1979 using ad_201)"
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience",
+          "placement",
+          "delivery dates",
+          "qualifying cohort",
+          "offer",
+          "destination"
+        ],
+        "finding": "The completed trial established that ad_200 (delivery_1978, forward-facing running footage) achieved a cost per retained outcome of $13.45 with a 6.67% return rate, while ad_201 (delivery_1979, side-profile and group running footage) achieved a cost per outcome of $9.94 with a 6.35% return rate. However, ad_201 is blocked due to failing the trafficking handoff and on-screen text requirement in ad-limit_820.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "arm_01_baseline",
+          "arm_02_edited"
+        ],
+        "varied": [
+          "Enhanced on-screen caption duration and positioning during the opening 00:00-00:03 forward-facing running segment."
+        ],
+        "held_fixed": [
+          "Currently approved cue",
+          "audience",
+          "placement",
+          "offer",
+          "destination",
+          "CTA",
+          "forward-facing outdoor running footage"
+        ],
+        "finding": null,
+        "decision_rule": "Select the arm that achieves a lower cost per retained Soundgear Clips order while maintaining an eligible return rate <= 10.0% by 2026-07-19.",
+        "estimated_cost_usd": 150.0,
+        "available_for_test_usd": 0.0,
+        "fits_budget": false,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_71",
+        "detail": "Objective cost_per_outcome (retained_eligible_soundgear_clips_order); budget $150; cutoff 2026-07-16; secondary eligible_soundgear_clips_return_rate <= 10.0%."
+      },
+      {
+        "source_id": "scope_1094",
+        "detail": "Eligible placement in California (Instagram/instagram_feed, iOS). cap $150."
+      },
+      {
+        "source_id": "scope_1095",
+        "detail": "Ineligible placement in Florida (Instagram/instagram_feed, Android). no cap."
+      },
+      {
+        "source_id": "delivery_1980",
+        "detail": "ad_181 ran in scope_1095 on 2026-06-17; spend $757.35, 54094 impressions, 2118 clicks."
+      },
+      {
+        "source_id": "delivery_1978",
+        "detail": "ad_200 ran in scope_1094 on 2026-06-23; spend $685.71, 58936 impressions, 1659 clicks."
+      },
+      {
+        "source_id": "delivery_1979",
+        "detail": "ad_201 ran in scope_1094 on 2026-06-23; spend $685.71, 64839 impressions, 1576 clicks."
+      },
+      {
+        "source_id": "outcome-report_4161",
+        "detail": "Qualifying outcome retained_eligible_soundgear_clips_order=162 for delivery_1980 (reported 2026-06-24)."
+      },
+      {
+        "source_id": "outcome-report_5234",
+        "detail": "Qualifying outcome retained_eligible_soundgear_clips_order=51 for delivery_1978 (reported 2026-07-16)."
+      },
+      {
+        "source_id": "outcome-report_5235",
+        "detail": "Qualifying outcome retained_eligible_soundgear_clips_order=69 for delivery_1979 (reported 2026-07-16)."
+      },
+      {
+        "source_id": "secondary-report_2046",
+        "detail": "eligible_soundgear_clips_return_rate was 32 of 452 over 7 days for delivery_1980."
+      },
+      {
+        "source_id": "secondary-report_2044",
+        "detail": "eligible_soundgear_clips_return_rate was 20 of 300 over 7 days for delivery_1978."
+      },
+      {
+        "source_id": "secondary-report_2045",
+        "detail": "eligible_soundgear_clips_return_rate was 20 of 315 over 7 days for delivery_1979."
+      },
+      {
+        "source_id": "ad-limit_820",
+        "detail": "ad_201 in scope_1094: max_spend=$150.0, Signed trafficking handoff for both trial variants in this placement. The training-story slot needs the forward-facing outdoor running footage with the training caption. A fit-only side profile does not satisfy this placement. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+      },
+      {
+        "source_id": "ad-limit_819",
+        "detail": "ad_200 in scope_1094: max_spend=$150.0, Signed trafficking handoff for both trial variants in this placement. The training-story slot needs the forward-facing outdoor running footage with the training caption. A fit-only side profile does not satisfy this placement. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+      },
+      {
+        "source_id": "ab-test_71",
+        "detail": "Completed A/B comparison reported 2026-07-15: The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment."
+      },
+      {
+        "source_id": "video-segment_555",
+        "detail": "delivery_1978 segment 400-1679ms: 13555->10708 playbacks, 49 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_556",
+        "detail": "delivery_1978 segment 1679-3239ms: 10708->8404 playbacks, 82 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_557",
+        "detail": "delivery_1978 segment 3239-4400ms: 8404->7455 playbacks, 66 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_558",
+        "detail": "delivery_1979 segment 31700-33011ms: 14913->11781 playbacks, 47 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_559",
+        "detail": "delivery_1979 segment 33011-34610ms: 11781->9246 playbacks, 78 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_560",
+        "detail": "delivery_1979 segment 34610-35800ms: 9246->8202 playbacks, 63 CTA clicks."
+      }
+    ],
+    "rationale": "We fund ad_200 for the California open-ear placement because ad_201 violates active ad limit ad-limit_820 by lacking the required training caption and forward-facing framing. The completed trial established that ad_200 achieved a confirmed cost per outcome of $13.45 with a 6.67% return rate (meeting the <= 10% secondary limit). We propose a follow-up A/B test optimizing the caption on ad_200, keeping the audience, placement, and CTA fixed. Unallocated budget is $0.0, and updated trafficking compliance evidence dictates this rollout plan."
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "case_id": "case_418",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-19",
+  "mode": "deterministic-offline",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_16"
+      },
+      "summary": "Loaded brief for campaign_16",
+      "source_ids": [
+        "campaign_16"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_418"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_542",
+        "scope_543"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-05-19"
+      },
+      "summary": "Retrieved 1 active ad limits at cutoff",
+      "source_ids": [
+        "ad-limit_109"
+      ]
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-05-19"
+      },
+      "summary": "Retrieved 2 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_1139",
+        "delivery_1140"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 2 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_542"
+      ]
+    }
+  ],
+  "llm_calls": [],
+  "warnings": [
+    "LLM semantic pass failed, using deterministic fallback: LLM call failed after 4 attempts: Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+  ],
+  "plan": {
+    "case_id": "case_418",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_542"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_542"
+        },
+        "spend_usd": 71.84,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.78,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 7.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 9,
+          "denominator": 119
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_543"
+        },
+        "spend_usd": 71.84,
+        "qualifying_outcomes": 10,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.18,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 7.96,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 9,
+          "denominator": 113
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_418",
+        "detail": "Objective cost_per_outcome (verified_eligible_in_store_purchase); budget $150; cutoff 2026-05-19; secondary invalid_campaign_code_rate <= 10.0%."
+      },
+      {
+        "source_id": "scope_542",
+        "detail": "Eligible placement in Parbhani (Google Ads/google_display, iOS). cap $150."
+      },
+      {
+        "source_id": "scope_543",
+        "detail": "Eligible placement in Nashik (Google Ads/google_display, Android). cap $150."
+      },
+      {
+        "source_id": "delivery_1139",
+        "detail": "ad_72 ran in scope_542 on 2026-05-08; spend $71.84, 12936 impressions, 316 clicks."
+      },
+      {
+        "source_id": "delivery_1140",
+        "detail": "ad_71 ran in scope_543 on 2026-05-08; spend $71.84, 17901 impressions, 522 clicks."
+      },
+      {
+        "source_id": "outcome-report_2375",
+        "detail": "Qualifying outcome verified_eligible_in_store_purchase=10 for delivery_1140 (reported 2026-05-11)."
+      },
+      {
+        "source_id": "outcome-report_2377",
+        "detail": "Qualifying outcome verified_eligible_in_store_purchase=19 for delivery_1139 (reported 2026-05-19)."
+      },
+      {
+        "source_id": "secondary-report_1209",
+        "detail": "invalid_campaign_code_rate was 9 of 113 over 3 days for delivery_1140."
+      },
+      {
+        "source_id": "secondary-report_1208",
+        "detail": "invalid_campaign_code_rate was 9 of 119 over 3 days for delivery_1139."
+      },
+      {
+        "source_id": "ad-limit_109",
+        "detail": "ad_71 in scope_543: max_spend=$75.0, Current approved ceiling for this delivery line."
+      }
+    ],
+    "rationale": "Evaluated 2 ad-placement cohorts as of 2026-05-19: 2 passed invalid_campaign_code_rate <= 10.0%, 0 failed the secondary constraint, and 0 remain pending/unavailable. Allocated $150.0 to the strongest qualifying placements within caps and held $0.0 unallocated."
+  }
+}

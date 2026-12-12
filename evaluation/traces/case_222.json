@@ -1,0 +1,277 @@
+{
+  "case_id": "case_222",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-19",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_11"
+      },
+      "summary": "Loaded brief for campaign_11",
+      "source_ids": [
+        "campaign_11"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_222"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_171",
+        "scope_172"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-12-19"
+      },
+      "summary": "Retrieved 0 active ad limits at cutoff",
+      "source_ids": []
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-12-19"
+      },
+      "summary": "Retrieved 3 deliveries, 2 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_590",
+        "delivery_591",
+        "delivery_592"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "net_value"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_159",
+          "ad_50",
+          "ad_51"
+        ]
+      },
+      "summary": "Inspected 3 local image/video creatives",
+      "source_ids": [
+        "ad_159",
+        "ad_50",
+        "ad_51"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_171"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 4567,
+      "output_tokens": 363,
+      "estimated_cost_usd": 0.000451,
+      "latency_ms": 12550.4
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_222",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_171"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_171"
+        },
+        "spend_usd": 742.62,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "net_value",
+          "value": 1441.38,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 252
+        }
+      },
+      {
+        "ad_variant_id": "ad_159",
+        "scope": {
+          "scope_id": "scope_171"
+        },
+        "spend_usd": 742.62,
+        "qualifying_outcomes": 138,
+        "primary": {
+          "name": "net_value",
+          "value": 2845.38,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": null,
+          "numerator": null,
+          "denominator": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_172"
+        },
+        "spend_usd": 631.26,
+        "qualifying_outcomes": 168,
+        "primary": {
+          "name": "net_value",
+          "value": 3736.74,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 6.98,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 516
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_222",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Added an opening line to the existing ad copy ('Check when the Cozy Cottage playset can arrive before ordering.')"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm B (ad_159) generated 138 qualifying outcomes and $2,845.38 in net value compared to Arm A's (ad_50) 84 qualifying outcomes and $1,441.38 in net value, though secondary metric late delivery rate is pending for ad_159.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_222",
+        "detail": "Objective net_value (retained_eligible_playset_order); budget $125; cutoff 2026-12-19; secondary late_gift_delivery_rate <= 8.0%."
+      },
+      {
+        "source_id": "scope_171",
+        "detail": "Eligible placement in Northeast (Instagram/instagram_feed, iOS). cap $125."
+      },
+      {
+        "source_id": "scope_172",
+        "detail": "Ineligible placement in Midwest (Instagram/instagram_feed, Android). no cap."
+      },
+      {
+        "source_id": "delivery_590",
+        "detail": "ad_50 ran in scope_171 on 2026-12-05; spend $742.62, 41467 impressions, 1472 clicks."
+      },
+      {
+        "source_id": "delivery_591",
+        "detail": "ad_159 ran in scope_171 on 2026-12-05; spend $742.62, 41467 impressions, 1615 clicks."
+      },
+      {
+        "source_id": "delivery_592",
+        "detail": "ad_51 ran in scope_172 on 2026-12-05; spend $631.26, 53519 impressions, 2958 clicks."
+      },
+      {
+        "source_id": "outcome-report_1236",
+        "detail": "Qualifying outcome retained_eligible_playset_order=84 for delivery_590 (reported 2026-12-15)."
+      },
+      {
+        "source_id": "outcome-report_1238",
+        "detail": "Qualifying outcome retained_eligible_playset_order=138 for delivery_591 (reported 2026-12-15)."
+      },
+      {
+        "source_id": "outcome-report_1240",
+        "detail": "Qualifying outcome retained_eligible_playset_order=168 for delivery_592 (reported 2026-12-15)."
+      },
+      {
+        "source_id": "secondary-report_681",
+        "detail": "late_gift_delivery_rate was 18 of 252 over 3 days for delivery_590."
+      },
+      {
+        "source_id": "secondary-report_682",
+        "detail": "late_gift_delivery_rate pending for delivery_591 (expected 2026-12-23)."
+      },
+      {
+        "source_id": "secondary-report_684",
+        "detail": "late_gift_delivery_rate was 36 of 516 over 3 days for delivery_592."
+      },
+      {
+        "source_id": "ab-test_222",
+        "detail": "Completed A/B comparison reported 2026-12-17: This is the Barnes & Noble control in Northeast. The caption opens with “Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery…” The button reads “Shop now”. Arm B contains the change. Added an opening line to the existing ad copy."
+      }
+    ],
+    "rationale": "Ad_50 is allocated the $125.00 budget in Northeast because it has confirmed metrics meeting the secondary limit of <= 8.0%. Ad_159 shows higher preliminary net value but its late gift delivery rate is still pending confirmation as of 2026-12-19. Therefore, applying ad_159 before the deadline requires waiting for secondary metric confirmation or maintaining the baseline allocation."
+  }
+}

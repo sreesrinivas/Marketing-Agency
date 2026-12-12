@@ -1,0 +1,255 @@
+{
+  "case_id": "case_285",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-21",
+  "mode": "deterministic-offline",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_26"
+      },
+      "summary": "Loaded brief for campaign_26",
+      "source_ids": [
+        "campaign_26"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_285"
+      },
+      "summary": "Retrieved 3 scopes",
+      "source_ids": [
+        "scope_1212",
+        "scope_1213",
+        "scope_1214"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-06-21"
+      },
+      "summary": "Retrieved 0 active ad limits at cutoff",
+      "source_ids": []
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-06-21"
+      },
+      "summary": "Retrieved 4 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_2146",
+        "delivery_2147",
+        "delivery_2144",
+        "delivery_2145"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "net_value"
+      },
+      "summary": "Computed 4 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_1213"
+      ]
+    }
+  ],
+  "llm_calls": [],
+  "warnings": [
+    "LLM semantic pass failed, using deterministic fallback: LLM call failed after 4 attempts: Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+  ],
+  "plan": {
+    "case_id": "case_285",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_1213"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_1214"
+        },
+        "spend_usd": 963.0,
+        "qualifying_outcomes": 290,
+        "primary": {
+          "name": "net_value",
+          "value": 11217.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 5.61,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 48,
+          "denominator": 856
+        }
+      },
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_1212"
+        },
+        "spend_usd": 772.2,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "net_value",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "unavailable",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": null,
+          "numerator": null,
+          "denominator": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_1213"
+        },
+        "spend_usd": 817.8,
+        "qualifying_outcomes": 190,
+        "primary": {
+          "name": "net_value",
+          "value": 7162.2,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 4.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 17,
+          "denominator": 374
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_1213"
+        },
+        "spend_usd": 817.8,
+        "qualifying_outcomes": 150,
+        "primary": {
+          "name": "net_value",
+          "value": 5482.2,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 6.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 441
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_285",
+        "detail": "Objective net_value (retained_eligible_coastal_collection_order); budget $155; cutoff 2026-06-21; secondary coastal_collection_return_rate <= 8.0%."
+      },
+      {
+        "source_id": "scope_1212",
+        "detail": "Ineligible placement in New York (Facebook/facebook_feed, iOS). no cap."
+      },
+      {
+        "source_id": "scope_1213",
+        "detail": "Eligible placement in New York (Facebook/facebook_feed, iOS). cap $155."
+      },
+      {
+        "source_id": "scope_1214",
+        "detail": "Ineligible placement in Massachusetts (Facebook/facebook_feed, Android). no cap."
+      },
+      {
+        "source_id": "delivery_2146",
+        "detail": "ad_124 ran in scope_1214 on 2026-05-13; spend $963.0, 81479 impressions, 2935 clicks."
+      },
+      {
+        "source_id": "delivery_2147",
+        "detail": "ad_123 ran in scope_1212 on 2026-05-20; spend $772.2, 77210 impressions, 3360 clicks."
+      },
+      {
+        "source_id": "delivery_2144",
+        "detail": "ad_123 ran in scope_1213 on 2026-06-10; spend $817.8, 65940 impressions, 1590 clicks."
+      },
+      {
+        "source_id": "delivery_2145",
+        "detail": "ad_124 ran in scope_1213 on 2026-06-10; spend $817.8, 69226 impressions, 1665 clicks."
+      },
+      {
+        "source_id": "outcome-report_4507",
+        "detail": "Qualifying outcome retained_eligible_coastal_collection_order=290 for delivery_2146 (reported 2026-05-21)."
+      },
+      {
+        "source_id": "outcome-report_4503",
+        "detail": "Qualifying outcome retained_eligible_coastal_collection_order=190 for delivery_2144 (reported 2026-06-18)."
+      },
+      {
+        "source_id": "outcome-report_4505",
+        "detail": "Qualifying outcome retained_eligible_coastal_collection_order=150 for delivery_2145 (reported 2026-06-18)."
+      },
+      {
+        "source_id": "secondary-report_2190",
+        "detail": "coastal_collection_return_rate was 48 of 856 over 7 days for delivery_2146."
+      },
+      {
+        "source_id": "secondary-report_2189",
+        "detail": "coastal_collection_return_rate was 28 of 441 over 7 days for delivery_2145."
+      },
+      {
+        "source_id": "secondary-report_2188",
+        "detail": "coastal_collection_return_rate was 17 of 374 over 7 days for delivery_2144."
+      }
+    ],
+    "rationale": "Evaluated 4 ad-placement cohorts as of 2026-06-21: 3 passed coastal_collection_return_rate <= 8.0%, 0 failed the secondary constraint, and 1 remain pending/unavailable. Allocated $155.0 to the strongest qualifying placements within caps and held $0.0 unallocated."
+  }
+}

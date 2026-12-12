@@ -1,0 +1,277 @@
+{
+  "case_id": "case_251",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-08",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_27"
+      },
+      "summary": "Loaded brief for campaign_27",
+      "source_ids": [
+        "campaign_27"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_251"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_235",
+        "scope_236"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-05-08"
+      },
+      "summary": "Retrieved 0 active ad limits at cutoff",
+      "source_ids": []
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-05-08"
+      },
+      "summary": "Retrieved 3 deliveries, 2 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_687",
+        "delivery_688",
+        "delivery_689"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_127",
+          "ad_128",
+          "ad_183"
+        ]
+      },
+      "summary": "Inspected 3 local image/video creatives",
+      "source_ids": [
+        "ad_127",
+        "ad_128",
+        "ad_183"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_235"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 4660,
+      "output_tokens": 366,
+      "estimated_cost_usd": 0.000459,
+      "latency_ms": 1700.5
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_251",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_183",
+        "scope": {
+          "scope_id": "scope_235"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_235"
+        },
+        "spend_usd": 596.4,
+        "qualifying_outcomes": 98,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.09,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 8.79,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 40,
+          "denominator": 455
+        }
+      },
+      {
+        "ad_variant_id": "ad_183",
+        "scope": {
+          "scope_id": "scope_235"
+        },
+        "spend_usd": 596.4,
+        "qualifying_outcomes": 161,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.7,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 8.77,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 399
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_236"
+        },
+        "spend_usd": 506.94,
+        "qualifying_outcomes": 196,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.59,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 9.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 56,
+          "denominator": 595
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_251",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Added an opening line to the existing ad copy (\"Look for the Affogato Creme Bar in your retailer’s current stock.\") in Arm B compared to Arm A."
+        ],
+        "held_fixed": [
+          "Audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm B (ad_183) achieved 161 qualifying outcomes at a cost per outcome of $3.70, outperforming Arm A (ad_127) which achieved 98 qualifying outcomes at $6.09 per outcome. Both arms met the secondary substitution rate limit of <= 10.0%.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_251",
+        "detail": "Objective cost_per_outcome (retained_order_with_featured_creme_bar); budget $160; cutoff 2026-05-08; secondary featured_bar_substitution_rate <= 10.0%."
+      },
+      {
+        "source_id": "scope_235",
+        "detail": "Eligible placement in Northeast (Facebook/facebook_feed, iOS). cap $160."
+      },
+      {
+        "source_id": "scope_236",
+        "detail": "Ineligible placement in Midwest (Facebook/facebook_feed, Android). no cap."
+      },
+      {
+        "source_id": "delivery_687",
+        "detail": "ad_127 ran in scope_235 on 2026-04-22; spend $596.4, 35724 impressions, 1533 clicks."
+      },
+      {
+        "source_id": "delivery_688",
+        "detail": "ad_183 ran in scope_235 on 2026-04-22; spend $596.4, 35724 impressions, 1746 clicks."
+      },
+      {
+        "source_id": "delivery_689",
+        "detail": "ad_128 ran in scope_236 on 2026-04-22; spend $506.94, 31163 impressions, 1820 clicks."
+      },
+      {
+        "source_id": "outcome-report_1430",
+        "detail": "Qualifying outcome retained_order_with_featured_creme_bar=98 for delivery_687 (reported 2026-04-27)."
+      },
+      {
+        "source_id": "outcome-report_1432",
+        "detail": "Qualifying outcome retained_order_with_featured_creme_bar=161 for delivery_688 (reported 2026-04-27)."
+      },
+      {
+        "source_id": "outcome-report_1434",
+        "detail": "Qualifying outcome retained_order_with_featured_creme_bar=196 for delivery_689 (reported 2026-04-27)."
+      },
+      {
+        "source_id": "secondary-report_784",
+        "detail": "featured_bar_substitution_rate was 40 of 455 over 3 days for delivery_687."
+      },
+      {
+        "source_id": "secondary-report_785",
+        "detail": "featured_bar_substitution_rate was 35 of 399 over 3 days for delivery_688."
+      },
+      {
+        "source_id": "secondary-report_786",
+        "detail": "featured_bar_substitution_rate was 56 of 595 over 3 days for delivery_689."
+      },
+      {
+        "source_id": "ab-test_251",
+        "detail": "Completed A/B comparison reported 2026-05-01: This is the Hershey’s control in Northeast. The caption opens with “Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a…” The button reads “Shop Now”. Arm B contains the change. Added an opening line to the existing ad copy."
+      }
+    ],
+    "rationale": "The deterministic baseline allocation funds ad_183 in scope_235 (Northeast) with the full $160.00 budget, yielding 0.0 unallocated budget as it successfully passed all active ad limits and met performance criteria. No options are blocked as all active variants satisfy the required criteria. The completed A/B test confirms that adding the stock availability opening line improves performance."
+  }
+}

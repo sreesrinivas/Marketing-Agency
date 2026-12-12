@@ -1,0 +1,220 @@
+{
+  "case_id": "case_199",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-18",
+  "mode": "deterministic-offline",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_11"
+      },
+      "summary": "Loaded brief for campaign_11",
+      "source_ids": [
+        "campaign_11"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_199"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_419",
+        "scope_420"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-12-18"
+      },
+      "summary": "Retrieved 0 active ad limits at cutoff",
+      "source_ids": []
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-12-18"
+      },
+      "summary": "Retrieved 3 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_952",
+        "delivery_953",
+        "delivery_954"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "net_value"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_419"
+      ]
+    }
+  ],
+  "llm_calls": [],
+  "warnings": [
+    "LLM semantic pass failed, using deterministic fallback: LLM call failed after 4 attempts: Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+  ],
+  "plan": {
+    "case_id": "case_199",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_419"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_419"
+        },
+        "spend_usd": 909.5,
+        "qualifying_outcomes": 160,
+        "primary": {
+          "name": "net_value",
+          "value": 3250.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 5.34,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 42,
+          "denominator": 786
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_419"
+        },
+        "spend_usd": 909.5,
+        "qualifying_outcomes": 200,
+        "primary": {
+          "name": "net_value",
+          "value": 4290.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 5.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 675
+        }
+      },
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_420"
+        },
+        "spend_usd": 909.5,
+        "qualifying_outcomes": 310,
+        "primary": {
+          "name": "net_value",
+          "value": 7150.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 5.49,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 546
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_199",
+        "detail": "Objective net_value (retained_eligible_playset_order); budget $125; cutoff 2026-12-18; secondary late_gift_delivery_rate <= 8.0%."
+      },
+      {
+        "source_id": "scope_419",
+        "detail": "Eligible placement in Northeast (Instagram/instagram_feed, iOS). cap $125."
+      },
+      {
+        "source_id": "scope_420",
+        "detail": "Ineligible placement in Toronto (Instagram/instagram_feed, Android). no cap."
+      },
+      {
+        "source_id": "delivery_952",
+        "detail": "ad_50 ran in scope_419 on 2026-12-05; spend $909.5, 76888 impressions, 2322 clicks."
+      },
+      {
+        "source_id": "delivery_953",
+        "detail": "ad_51 ran in scope_419 on 2026-12-05; spend $909.5, 75221 impressions, 2032 clicks."
+      },
+      {
+        "source_id": "delivery_954",
+        "detail": "ad_50 ran in scope_420 on 2026-12-05; spend $909.5, 65239 impressions, 1765 clicks."
+      },
+      {
+        "source_id": "outcome-report_1948",
+        "detail": "Qualifying outcome retained_eligible_playset_order=160 for delivery_952 (reported 2026-12-15)."
+      },
+      {
+        "source_id": "outcome-report_1947",
+        "detail": "Qualifying outcome retained_eligible_playset_order=200 for delivery_953 (reported 2026-12-12)."
+      },
+      {
+        "source_id": "outcome-report_1950",
+        "detail": "Qualifying outcome retained_eligible_playset_order=310 for delivery_954 (reported 2026-12-12)."
+      },
+      {
+        "source_id": "secondary-report_1021",
+        "detail": "late_gift_delivery_rate was 42 of 786 over 3 days for delivery_952."
+      },
+      {
+        "source_id": "secondary-report_1022",
+        "detail": "late_gift_delivery_rate was 36 of 675 over 3 days for delivery_953."
+      },
+      {
+        "source_id": "secondary-report_1023",
+        "detail": "late_gift_delivery_rate was 30 of 546 over 3 days for delivery_954."
+      }
+    ],
+    "rationale": "Evaluated 3 ad-placement cohorts as of 2026-12-18: 3 passed late_gift_delivery_rate <= 8.0%, 0 failed the secondary constraint, and 0 remain pending/unavailable. Allocated $125.0 to the strongest qualifying placements within caps and held $0.0 unallocated."
+  }
+}

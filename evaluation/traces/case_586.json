@@ -1,0 +1,265 @@
+{
+  "case_id": "case_586",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-24",
+  "mode": "deterministic-offline",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_17"
+      },
+      "summary": "Loaded brief for campaign_17",
+      "source_ids": [
+        "campaign_17"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_586"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_638",
+        "scope_639"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-04-24"
+      },
+      "summary": "Retrieved 2 active ad limits at cutoff",
+      "source_ids": [
+        "ad-limit_730",
+        "ad-limit_728"
+      ]
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-04-24"
+      },
+      "summary": "Retrieved 3 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_1287",
+        "delivery_1288",
+        "delivery_1289"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "max_confirmed_outcomes"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$16.0",
+      "source_ids": [
+        "scope_638"
+      ]
+    }
+  ],
+  "llm_calls": [],
+  "warnings": [
+    "LLM semantic pass failed, using deterministic fallback: LLM call failed after 4 attempts: Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+  ],
+  "plan": {
+    "case_id": "case_586",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_638"
+        },
+        "allocation_usd": 139.0
+      }
+    ],
+    "unallocated_budget_usd": 16.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_638"
+        },
+        "spend_usd": 454.8,
+        "qualifying_outcomes": 96,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 96.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 15.66,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true,
+          "numerator": 65,
+          "denominator": 415
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_638"
+        },
+        "spend_usd": 454.8,
+        "qualifying_outcomes": 120,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 120.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 15.31,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true,
+          "numerator": 60,
+          "denominator": 392
+        }
+      },
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_639"
+        },
+        "spend_usd": 454.8,
+        "qualifying_outcomes": 186,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 186.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 15.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true,
+          "numerator": 84,
+          "denominator": 546
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_75",
+        "element": "primary copy",
+        "proposed_change": "Test a clearer qualifying-action instruction in the opening copy while holding audience, placement, and CTA fixed.",
+        "reference": null,
+        "reason": "Isolates copy clarity impact on qualifying outcomes without confounding placement changes.",
+        "source_id": "ad_75"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Control (current rollout creative)",
+          "Treatment (proposed single-element edit)"
+        ],
+        "varied": [
+          "Single isolated creative element"
+        ],
+        "held_fixed": [
+          "Eligible audience",
+          "Placement",
+          "Offer",
+          "CTA",
+          "Arm spend"
+        ],
+        "finding": null,
+        "decision_rule": "Switch only if max_confirmed_outcomes improves and dealer_no_show_rate stays <= 18.0% after both arms settle.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_586",
+        "detail": "Objective max_confirmed_outcomes (attended_eligible_kangoo_e_tech_test_drive); budget $155; cutoff 2026-04-24; secondary dealer_no_show_rate <= 18.0%."
+      },
+      {
+        "source_id": "scope_638",
+        "detail": "Eligible placement in Greater London (Instagram/instagram_stories, iOS). no cap."
+      },
+      {
+        "source_id": "scope_639",
+        "detail": "Ineligible placement in Lyon (Instagram/instagram_stories, Android). no cap."
+      },
+      {
+        "source_id": "delivery_1287",
+        "detail": "ad_75 ran in scope_638 on 2025-10-01; spend $454.8, 41694 impressions, 1922 clicks."
+      },
+      {
+        "source_id": "delivery_1288",
+        "detail": "ad_76 ran in scope_638 on 2025-10-01; spend $454.8, 55548 impressions, 1541 clicks."
+      },
+      {
+        "source_id": "delivery_1289",
+        "detail": "ad_75 ran in scope_639 on 2025-10-01; spend $454.8, 51195 impressions, 2471 clicks."
+      },
+      {
+        "source_id": "outcome-report_2708",
+        "detail": "Qualifying outcome attended_eligible_kangoo_e_tech_test_drive=96 for delivery_1287 (reported 2025-10-11)."
+      },
+      {
+        "source_id": "outcome-report_2707",
+        "detail": "Qualifying outcome attended_eligible_kangoo_e_tech_test_drive=120 for delivery_1288 (reported 2025-10-07)."
+      },
+      {
+        "source_id": "outcome-report_2710",
+        "detail": "Qualifying outcome attended_eligible_kangoo_e_tech_test_drive=186 for delivery_1289 (reported 2025-10-07)."
+      },
+      {
+        "source_id": "secondary-report_1358",
+        "detail": "dealer_no_show_rate was 84 of 546 over 3 days for delivery_1289."
+      },
+      {
+        "source_id": "secondary-report_1357",
+        "detail": "dealer_no_show_rate was 60 of 392 over 3 days for delivery_1288."
+      },
+      {
+        "source_id": "secondary-report_1356",
+        "detail": "dealer_no_show_rate was 65 of 415 over 3 days for delivery_1287."
+      },
+      {
+        "source_id": "ad-limit_730",
+        "detail": "ad_76 in scope_638: max_spend=$73.0, Signed indivisible booking for the next flight: $73 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement."
+      },
+      {
+        "source_id": "ad-limit_728",
+        "detail": "ad_75 in scope_638: max_spend=$139.0, Signed indivisible booking for the next flight: $139 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement."
+      }
+    ],
+    "rationale": "Evaluated 3 ad-placement cohorts as of 2026-04-24: 3 passed dealer_no_show_rate <= 18.0%, 0 failed the secondary constraint, and 0 remain pending/unavailable. Allocated $139.0 to the strongest qualifying placements within caps and held $16.0 unallocated."
+  }
+}

@@ -1,0 +1,360 @@
+{
+  "case_id": "case_246",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-08",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_29"
+      },
+      "summary": "Loaded brief for campaign_29",
+      "source_ids": [
+        "campaign_29"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_246"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_1190",
+        "scope_1191"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-10-08"
+      },
+      "summary": "Retrieved 2 active ad limits at cutoff",
+      "source_ids": [
+        "ad-limit_856",
+        "ad-limit_855"
+      ]
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-10-08"
+      },
+      "summary": "Retrieved 3 deliveries, 2 A/B rows, 6 video segments",
+      "source_ids": [
+        "delivery_2115",
+        "delivery_2113",
+        "delivery_2114"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_137",
+          "ad_206",
+          "ad_207"
+        ]
+      },
+      "summary": "Inspected 3 local image/video creatives",
+      "source_ids": [
+        "ad_137",
+        "ad_206",
+        "ad_207"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_1190"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "vlm_media_inspection",
+      "input_tokens": 3554,
+      "output_tokens": 325,
+      "estimated_cost_usd": 0.000364,
+      "latency_ms": 13850.2
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "vlm_media_inspection",
+      "input_tokens": 3519,
+      "output_tokens": 320,
+      "estimated_cost_usd": 0.00036,
+      "latency_ms": 1551.0
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 5747,
+      "output_tokens": 865,
+      "estimated_cost_usd": 0.000691,
+      "latency_ms": 2975.2
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_246",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_206",
+        "scope": {
+          "scope_id": "scope_1190"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_137",
+        "scope": {
+          "scope_id": "scope_1191"
+        },
+        "spend_usd": 561.84,
+        "qualifying_outcomes": 102,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.51,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 10.31,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 60,
+          "denominator": 582
+        }
+      },
+      {
+        "ad_variant_id": "ad_206",
+        "scope": {
+          "scope_id": "scope_1190"
+        },
+        "spend_usd": 473.16,
+        "qualifying_outcomes": 31,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 15.26,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 8.96,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 402
+        }
+      },
+      {
+        "ad_variant_id": "ad_207",
+        "scope": {
+          "scope_id": "scope_1190"
+        },
+        "spend_usd": 473.16,
+        "qualifying_outcomes": 42,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.27,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 8.7,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 414
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_206",
+        "element": "CTA",
+        "proposed_change": "Change CTA from 'Open the starter exercise' to 'Sign Up' to match the higher-performing variant ad_207 while keeping the approved green-sweater visual asset.",
+        "reference": "ad_207 CTA 'Sign Up'",
+        "reason": "ad_207 achieved a better cost_per_outcome (11.27 USD vs 15.26 USD) while ad_206 complies with the required green-sweater visual asset limit.",
+        "source_id": "ad_207"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_246",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Visual presentation (green-sweater vs blue-sweater)",
+          "CTA ('Open the starter exercise' vs 'Sign Up')"
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience",
+          "Placement",
+          "Delivery dates",
+          "Qualifying cohort",
+          "Offer and destination"
+        ],
+        "finding": "Arm 01 (ad_207) achieved 42 qualifying outcomes at $11.27 cost per outcome and 8.7% failure rate, whereas Arm 02 (ad_206) achieved 31 qualifying outcomes at $15.26 cost per outcome and 8.96% failure rate.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "arm_green_sweater_signup",
+          "arm_green_sweater_starter"
+        ],
+        "varied": [
+          "CTA text ('Sign Up' vs 'Open the starter exercise')"
+        ],
+        "held_fixed": [
+          "ad_206 green-sweater visual asset",
+          "scope_1190 audience",
+          "LinkedIn feed desktop placement",
+          "Destination URL"
+        ],
+        "finding": null,
+        "decision_rule": "Select the arm with the lower cost_per_outcome provided the first_exercise_test_failure_rate remains <= 12.0%.",
+        "estimated_cost_usd": 125.0,
+        "available_for_test_usd": 0.0,
+        "fits_budget": false,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_246",
+        "detail": "Objective cost_per_outcome (first_submitted_review_of_passing_agent_change); budget $125; cutoff 2026-10-08; secondary first_exercise_test_failure_rate <= 12.0%."
+      },
+      {
+        "source_id": "scope_1190",
+        "detail": "Eligible placement in Northeast (LinkedIn/linkedin_feed, macOS). cap $125."
+      },
+      {
+        "source_id": "scope_1191",
+        "detail": "Ineligible placement in West Coast (LinkedIn/linkedin_feed, macOS). no cap."
+      },
+      {
+        "source_id": "delivery_2115",
+        "detail": "ad_137 ran in scope_1191 on 2026-09-13; spend $561.84, 32212 impressions, 1360 clicks."
+      },
+      {
+        "source_id": "delivery_2113",
+        "detail": "ad_206 ran in scope_1190 on 2026-09-18; spend $473.16, 32013 impressions, 710 clicks."
+      },
+      {
+        "source_id": "delivery_2114",
+        "detail": "ad_207 ran in scope_1190 on 2026-09-18; spend $473.16, 36415 impressions, 960 clicks."
+      },
+      {
+        "source_id": "outcome-report_4443",
+        "detail": "Qualifying outcome first_submitted_review_of_passing_agent_change=102 for delivery_2115 (reported 2026-09-17)."
+      },
+      {
+        "source_id": "outcome-report_5246",
+        "detail": "Qualifying outcome first_submitted_review_of_passing_agent_change=31 for delivery_2113 (reported 2026-10-08)."
+      },
+      {
+        "source_id": "outcome-report_5247",
+        "detail": "Qualifying outcome first_submitted_review_of_passing_agent_change=42 for delivery_2114 (reported 2026-10-08)."
+      },
+      {
+        "source_id": "secondary-report_2163",
+        "detail": "first_exercise_test_failure_rate was 60 of 582 over 3 days for delivery_2115."
+      },
+      {
+        "source_id": "secondary-report_2162",
+        "detail": "first_exercise_test_failure_rate was 36 of 414 over 3 days for delivery_2114."
+      },
+      {
+        "source_id": "secondary-report_2161",
+        "detail": "first_exercise_test_failure_rate was 36 of 402 over 3 days for delivery_2113."
+      },
+      {
+        "source_id": "ad-limit_856",
+        "detail": "ad_207 in scope_1190: max_spend=$125.0, Signed trafficking handoff for both trial variants in this placement. The dialogue teaser slot requires the green-sweater discussion shot with the laptop out of frame. The account cleared the interview excerpt for this slot. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+      },
+      {
+        "source_id": "ad-limit_855",
+        "detail": "ad_206 in scope_1190: max_spend=$125.0, Signed trafficking handoff for both trial variants in this placement. The dialogue teaser slot requires the green-sweater discussion shot with the laptop out of frame. The account cleared the interview excerpt for this slot. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+      },
+      {
+        "source_id": "ab-test_246",
+        "detail": "Completed A/B comparison reported 2026-10-07: The planned comparison changed the presentation. The traffic handoff also reports a CTA difference. Use the ad catalog and the delivery playback window to verify the treatment."
+      },
+      {
+        "source_id": "video-segment_594",
+        "detail": "delivery_2113 segment 0-933ms: 7363->5816 playbacks, 21 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_595",
+        "detail": "delivery_2113 segment 933-2071ms: 5816->4565 playbacks, 35 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_596",
+        "detail": "delivery_2113 segment 2071-2900ms: 4565->4049 playbacks, 28 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_591",
+        "detail": "delivery_2114 segment 0-960ms: 8375->6616 playbacks, 28 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_592",
+        "detail": "delivery_2114 segment 960-2131ms: 6616->5192 playbacks, 48 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_593",
+        "detail": "delivery_2114 segment 2131-3000ms: 5192->4606 playbacks, 38 CTA clicks."
+      }
+    ],
+    "rationale": "Ad ad_206 is funded and compliant for scope_1190 because it satisfies the active ad limit requiring the green-sweater discussion shot, whereas ad_207 is blocked for using the incorrect sweater and attire. Completed A/B test ab-test_246 demonstrates that ad_207 achieved a lower cost per outcome ($11.27 vs $15.26) using the 'Sign Up' CTA, while ad_206 met the secondary failure rate limit of 8.96% (<= 12.0%). A follow-up A/B test is proposed on ad_206 varying only the CTA to test if the 'Sign Up' call-to-action improves efficiency on the compliant green-sweater creative."
+  }
+}

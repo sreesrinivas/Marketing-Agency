@@ -1,0 +1,263 @@
+{
+  "case_id": "case_133",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-17",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_12"
+      },
+      "summary": "Loaded brief for campaign_12",
+      "source_ids": [
+        "campaign_12"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_133"
+      },
+      "summary": "Retrieved 3 scopes",
+      "source_ids": [
+        "scope_1129",
+        "scope_1130",
+        "scope_1131"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-01-17"
+      },
+      "summary": "Retrieved 0 active ad limits at cutoff",
+      "source_ids": []
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-01-17"
+      },
+      "summary": "Retrieved 4 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_2030",
+        "delivery_2031",
+        "delivery_2028",
+        "delivery_2029"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 4 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_1130"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 2782,
+      "output_tokens": 204,
+      "estimated_cost_usd": 0.00027,
+      "latency_ms": 1259.0
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_133",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_1130"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_1131"
+        },
+        "spend_usd": 325.35,
+        "qualifying_outcomes": 90,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.62,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 17.89,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true,
+          "numerator": 34,
+          "denominator": 190
+        }
+      },
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_1129"
+        },
+        "spend_usd": 260.88,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "unavailable",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": null,
+          "numerator": null,
+          "denominator": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_1130"
+        },
+        "spend_usd": 276.24,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.6,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 18.42,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true,
+          "numerator": 21,
+          "denominator": 114
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_1130"
+        },
+        "spend_usd": 276.24,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.75,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 15.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true,
+          "numerator": 16,
+          "denominator": 102
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_133",
+        "detail": "Objective cost_per_outcome (attended_qualified_token_spend_demo); budget $130; cutoff 2026-01-17; secondary qualified_demo_no_show_rate <= 20.0%."
+      },
+      {
+        "source_id": "scope_1129",
+        "detail": "Ineligible placement in Northeast (Facebook/facebook_feed, web). no cap."
+      },
+      {
+        "source_id": "scope_1130",
+        "detail": "Eligible placement in Northeast (Facebook/facebook_feed, web). cap $130."
+      },
+      {
+        "source_id": "scope_1131",
+        "detail": "Ineligible placement in West Coast (Facebook/facebook_feed, web). no cap."
+      },
+      {
+        "source_id": "delivery_2030",
+        "detail": "ad_55 ran in scope_1131 on 2025-12-09; spend $325.35, 19166 impressions, 562 clicks."
+      },
+      {
+        "source_id": "delivery_2031",
+        "detail": "ad_54 ran in scope_1129 on 2025-12-16; spend $260.88, 20856 impressions, 375 clicks."
+      },
+      {
+        "source_id": "delivery_2028",
+        "detail": "ad_54 ran in scope_1130 on 2026-01-06; spend $276.24, 20466 impressions, 246 clicks."
+      },
+      {
+        "source_id": "delivery_2029",
+        "detail": "ad_55 ran in scope_1130 on 2026-01-06; spend $276.24, 22527 impressions, 578 clicks."
+      },
+      {
+        "source_id": "outcome-report_4265",
+        "detail": "Qualifying outcome attended_qualified_token_spend_demo=90 for delivery_2030 (reported 2025-12-14)."
+      },
+      {
+        "source_id": "outcome-report_4261",
+        "detail": "Qualifying outcome attended_qualified_token_spend_demo=60 for delivery_2028 (reported 2026-01-11)."
+      },
+      {
+        "source_id": "outcome-report_4263",
+        "detail": "Qualifying outcome attended_qualified_token_spend_demo=48 for delivery_2029 (reported 2026-01-11)."
+      },
+      {
+        "source_id": "secondary-report_2091",
+        "detail": "qualified_demo_no_show_rate was 34 of 190 over 3 days for delivery_2030."
+      },
+      {
+        "source_id": "secondary-report_2090",
+        "detail": "qualified_demo_no_show_rate was 16 of 102 over 3 days for delivery_2029."
+      },
+      {
+        "source_id": "secondary-report_2089",
+        "detail": "qualified_demo_no_show_rate was 21 of 114 over 3 days for delivery_2028."
+      }
+    ],
+    "rationale": "The past campaign delivery data provides historical benchmarks showing ad_54 achieves an eligible outcome cost of $4.60 in scope_1130 while meeting the no-show rate limit of 18.42% <= 20.0%. All $130.00 of the available budget is allocated to scope_1130 using ad_54 in accordance with the deterministic baseline allocation. Scope_1129 is ineligible and scope_1131 is outside the active region, leaving zero unallocated budget. No further creative edits or tests are proposed since the deterministic allocation fully covers the active eligible scope."
+  }
+}

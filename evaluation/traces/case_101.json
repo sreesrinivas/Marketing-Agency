@@ -1,0 +1,292 @@
+{
+  "case_id": "case_101",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-24",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_22"
+      },
+      "summary": "Loaded brief for campaign_22",
+      "source_ids": [
+        "campaign_22"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_101"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_1113",
+        "scope_1114"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-07-24"
+      },
+      "summary": "Retrieved 2 active ad limits at cutoff",
+      "source_ids": [
+        "ad-limit_653",
+        "ad-limit_650"
+      ]
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-07-24"
+      },
+      "summary": "Retrieved 3 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_2007",
+        "delivery_2005",
+        "delivery_2006"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_101",
+          "ad_102",
+          "ad_106"
+        ]
+      },
+      "summary": "Inspected 3 local image/video creatives",
+      "source_ids": [
+        "ad_101",
+        "ad_102",
+        "ad_106"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_1113"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "vlm_media_inspection",
+      "input_tokens": 1321,
+      "output_tokens": 368,
+      "estimated_cost_usd": 0.000209,
+      "latency_ms": 1316.6
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "vlm_media_inspection",
+      "input_tokens": 1321,
+      "output_tokens": 330,
+      "estimated_cost_usd": 0.000198,
+      "latency_ms": 1639.0
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "vlm_media_inspection",
+      "input_tokens": 3479,
+      "output_tokens": 598,
+      "estimated_cost_usd": 0.00044,
+      "latency_ms": 2254.3
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 4759,
+      "output_tokens": 397,
+      "estimated_cost_usd": 0.000476,
+      "latency_ms": 1455.7
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_101",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_1113"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_106",
+        "scope": {
+          "scope_id": "scope_1114"
+        },
+        "spend_usd": 842.17,
+        "qualifying_outcomes": 203,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.15,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.47,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 49,
+          "denominator": 896
+        }
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_1113"
+        },
+        "spend_usd": 709.17,
+        "qualifying_outcomes": 161,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 21,
+          "denominator": 357
+        }
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_1113"
+        },
+        "spend_usd": 709.17,
+        "qualifying_outcomes": 161,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 21,
+          "denominator": 406
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_102",
+        "element": "visual_observation",
+        "proposed_change": "Carry over the single served cocoa-topped cup and the Da Hong Pao with Cap presentation for future campaign refreshes.",
+        "reference": "ad-limit_650",
+        "reason": "Ad 102 successfully adheres to the requirement of showcasing the Da Hong Pao with Cap using a single served cocoa-topped cup without violating the matcha restriction.",
+        "source_id": "ad_102"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_101",
+        "detail": "Objective cost_per_outcome (fulfilled_paid_featured_tiramisu_drink_order); budget $135; cutoff 2026-07-24; secondary paid_pickup_cancellation_rate <= 8.0%."
+      },
+      {
+        "source_id": "scope_1113",
+        "detail": "Eligible placement in Los Angeles (Facebook/facebook_feed, iOS). cap $135."
+      },
+      {
+        "source_id": "scope_1114",
+        "detail": "Ineligible placement in Orange County (Facebook/facebook_feed, Android). no cap."
+      },
+      {
+        "source_id": "delivery_2007",
+        "detail": "ad_106 ran in scope_1114 on 2026-06-25; spend $842.17, 55721 impressions, 5106 clicks."
+      },
+      {
+        "source_id": "delivery_2005",
+        "detail": "ad_102 ran in scope_1113 on 2026-07-09; spend $709.17, 62210 impressions, 1928 clicks."
+      },
+      {
+        "source_id": "delivery_2006",
+        "detail": "ad_101 ran in scope_1113 on 2026-07-09; spend $709.17, 59630 impressions, 1969 clicks."
+      },
+      {
+        "source_id": "outcome-report_4217",
+        "detail": "Qualifying outcome fulfilled_paid_featured_tiramisu_drink_order=203 for delivery_2007 (reported 2026-06-28)."
+      },
+      {
+        "source_id": "outcome-report_4213",
+        "detail": "Qualifying outcome fulfilled_paid_featured_tiramisu_drink_order=161 for delivery_2005 (reported 2026-07-12)."
+      },
+      {
+        "source_id": "outcome-report_4215",
+        "detail": "Qualifying outcome fulfilled_paid_featured_tiramisu_drink_order=161 for delivery_2006 (reported 2026-07-12)."
+      },
+      {
+        "source_id": "secondary-report_2070",
+        "detail": "paid_pickup_cancellation_rate was 49 of 896 over 3 days for delivery_2007."
+      },
+      {
+        "source_id": "secondary-report_2068",
+        "detail": "paid_pickup_cancellation_rate was 21 of 357 over 3 days for delivery_2005."
+      },
+      {
+        "source_id": "secondary-report_2069",
+        "detail": "paid_pickup_cancellation_rate was 21 of 406 over 3 days for delivery_2006."
+      },
+      {
+        "source_id": "ad-limit_653",
+        "detail": "ad_101 in scope_1113: max_spend=$135.0, Cross-check this unit against the same placement sign-off. The participating shops can safely show the Da Hong Pao with Cap only. Use a single served cocoa-topped cup. An ingredient inset is fine. Two served drinks or any matcha hero are outside the placement."
+      },
+      {
+        "source_id": "ad-limit_650",
+        "detail": "ad_102 in scope_1113: max_spend=$135.0, The participating shops can safely show the Da Hong Pao with Cap only. Use a single served cocoa-topped cup. An ingredient inset is fine. Two served drinks or any matcha hero are outside the placement."
+      }
+    ],
+    "rationale": "Ad 102 is selected for the placement today because it complies with the store operational limits allowing only the Da Hong Pao with Cap. Ad 101 is blocked due to featuring a matcha hero, which is excluded from the placement rules. The single served cocoa-topped cup element from Ad 102 should carry over to future creative refreshes. The entire $135.00 budget is allocated to Ad 102 under scope_1113."
+  }
+}

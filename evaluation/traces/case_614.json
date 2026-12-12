@@ -1,0 +1,292 @@
+{
+  "case_id": "case_614",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-11",
+  "mode": "deterministic-offline",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_04"
+      },
+      "summary": "Loaded brief for campaign_04",
+      "source_ids": [
+        "campaign_04"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_614"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_1373",
+        "scope_1374"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-12-11"
+      },
+      "summary": "Retrieved 2 active ad limits at cutoff",
+      "source_ids": [
+        "ad-limit_683",
+        "ad-limit_680"
+      ]
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-12-11"
+      },
+      "summary": "Retrieved 3 deliveries, 0 A/B rows, 7 video segments",
+      "source_ids": [
+        "delivery_2365",
+        "delivery_2363",
+        "delivery_2364"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_18",
+          "ad_21"
+        ]
+      },
+      "summary": "Inspected 2 local image/video creatives",
+      "source_ids": [
+        "ad_18",
+        "ad_21"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 2
+      },
+      "summary": "Validated 2 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_1373",
+        "scope_1373"
+      ]
+    }
+  ],
+  "llm_calls": [],
+  "warnings": [
+    "Media inspection fallback for ad_23: LLM call failed after 4 attempts: Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede",
+    "LLM semantic pass failed, using deterministic fallback: LLM call failed after 4 attempts: Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+  ],
+  "plan": {
+    "case_id": "case_614",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_1373"
+        },
+        "allocation_usd": 116.0
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_1373"
+        },
+        "allocation_usd": 19.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_18",
+        "scope": {
+          "scope_id": "scope_1374"
+        },
+        "spend_usd": 850.88,
+        "qualifying_outcomes": 192,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.43,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 64,
+          "denominator": 1088
+        }
+      },
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_1373"
+        },
+        "spend_usd": 770.24,
+        "qualifying_outcomes": 144,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.35,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 5.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 480
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_1373"
+        },
+        "spend_usd": 770.24,
+        "qualifying_outcomes": 144,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.35,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 4.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 16,
+          "denominator": 352
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_23",
+        "element": "video opening",
+        "proposed_change": "Test leading with the high-engagement segment at 00:04–00:10.01 while keeping the offer and audience fixed.",
+        "reference": "00:04–00:10.01",
+        "reason": "Segment drew 288 CTA clicks from 8477 playbacks at start.",
+        "source_id": "video-segment_501"
+      }
+    ],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_614",
+        "detail": "Objective cost_per_outcome (confirmed_eligible_gift_claim); budget $135; cutoff 2026-12-11; secondary rejected_eligible_area_claim_rate <= 8.0%."
+      },
+      {
+        "source_id": "scope_1373",
+        "detail": "Eligible placement in Greater London (Instagram/instagram_reels, iOS). cap $135."
+      },
+      {
+        "source_id": "scope_1374",
+        "detail": "Ineligible placement in West Midlands (Instagram/instagram_reels, Android). no cap."
+      },
+      {
+        "source_id": "delivery_2365",
+        "detail": "ad_18 ran in scope_1374 on 2026-11-09; spend $850.88, 70995 impressions, 4193 clicks."
+      },
+      {
+        "source_id": "delivery_2363",
+        "detail": "ad_21 ran in scope_1373 on 2026-11-23; spend $770.24, 63289 impressions, 1673 clicks."
+      },
+      {
+        "source_id": "delivery_2364",
+        "detail": "ad_23 ran in scope_1373 on 2026-11-23; spend $770.24, 67849 impressions, 1883 clicks."
+      },
+      {
+        "source_id": "outcome-report_4966",
+        "detail": "Qualifying outcome confirmed_eligible_gift_claim=192 for delivery_2365 (reported 2026-11-12)."
+      },
+      {
+        "source_id": "outcome-report_4962",
+        "detail": "Qualifying outcome confirmed_eligible_gift_claim=144 for delivery_2363 (reported 2026-11-26)."
+      },
+      {
+        "source_id": "outcome-report_4964",
+        "detail": "Qualifying outcome confirmed_eligible_gift_claim=144 for delivery_2364 (reported 2026-11-26)."
+      },
+      {
+        "source_id": "secondary-report_2376",
+        "detail": "rejected_eligible_area_claim_rate was 64 of 1088 over 3 days for delivery_2365."
+      },
+      {
+        "source_id": "secondary-report_2374",
+        "detail": "rejected_eligible_area_claim_rate was 24 of 480 over 3 days for delivery_2363."
+      },
+      {
+        "source_id": "secondary-report_2375",
+        "detail": "rejected_eligible_area_claim_rate was 16 of 352 over 3 days for delivery_2364."
+      },
+      {
+        "source_id": "ad-limit_683",
+        "detail": "ad_23 in scope_1373: max_spend=$135.0, Cross-check this unit against the same placement sign-off. Talent window for the live postal booth is cleared. Keep both the physical Postal Service sign and the presenter’s purple gift message board visible in the cut. The animated-only card is not in this booking."
+      },
+      {
+        "source_id": "ad-limit_680",
+        "detail": "ad_21 in scope_1373: max_spend=$116.0, Talent window for the live postal booth is cleared. Keep both the physical Postal Service sign and the presenter’s purple gift message board visible in the cut. The animated-only card is not in this booking."
+      },
+      {
+        "source_id": "video-segment_463",
+        "detail": "delivery_2363 segment 0-1500ms: 18648->16305 playbacks, 91 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_464",
+        "detail": "delivery_2363 segment 1500-3300ms: 16305->14948 playbacks, 69 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_465",
+        "detail": "delivery_2363 segment 3300-4800ms: 14948->13698 playbacks, 220 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_500",
+        "detail": "delivery_2363 segment 4800-6059ms: 13698->12508 playbacks, 121 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_466",
+        "detail": "delivery_2364 segment 0-1200ms: 12248->10404 playbacks, 128 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_467",
+        "detail": "delivery_2364 segment 1200-4000ms: 10404->8477 playbacks, 152 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_501",
+        "detail": "delivery_2364 segment 4000-10005ms: 8477->5341 playbacks, 288 CTA clicks."
+      }
+    ],
+    "rationale": "Evaluated 3 ad-placement cohorts as of 2026-12-11: 3 passed rejected_eligible_area_claim_rate <= 8.0%, 0 failed the secondary constraint, and 0 remain pending/unavailable. Allocated $135.0 to the strongest qualifying placements within caps and held $0.0 unallocated."
+  }
+}

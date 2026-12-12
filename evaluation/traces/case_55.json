@@ -1,0 +1,302 @@
+{
+  "case_id": "case_55",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-19",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_10"
+      },
+      "summary": "Loaded brief for campaign_10",
+      "source_ids": [
+        "campaign_10"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_55"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_338",
+        "scope_339"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-08-19"
+      },
+      "summary": "Retrieved 1 active ad limits at cutoff",
+      "source_ids": [
+        "ad-limit_72"
+      ]
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-08-19"
+      },
+      "summary": "Retrieved 3 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_830",
+        "delivery_828",
+        "delivery_829"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_46",
+          "ad_47"
+        ]
+      },
+      "summary": "Inspected 2 local image/video creatives",
+      "source_ids": [
+        "ad_46",
+        "ad_47"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$60.0",
+      "source_ids": [
+        "scope_338"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "vlm_media_inspection",
+      "input_tokens": 1319,
+      "output_tokens": 311,
+      "estimated_cost_usd": 0.000192,
+      "latency_ms": 1682.2
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "vlm_media_inspection",
+      "input_tokens": 1331,
+      "output_tokens": 261,
+      "estimated_cost_usd": 0.000178,
+      "latency_ms": 1411.6
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 3233,
+      "output_tokens": 491,
+      "estimated_cost_usd": 0.00039,
+      "latency_ms": 1948.7
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_55",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_338"
+        },
+        "allocation_usd": 60.0
+      }
+    ],
+    "unallocated_budget_usd": 60.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_339"
+        },
+        "spend_usd": 133.45,
+        "qualifying_outcomes": 10,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 13.34,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 15,
+          "denominator": 290
+        }
+      },
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_338"
+        },
+        "spend_usd": 266.9,
+        "qualifying_outcomes": 0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.52,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 40,
+          "denominator": 725
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_338"
+        },
+        "spend_usd": 316.95,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.28,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.31,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 565
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_46",
+        "element": "ad_copy",
+        "proposed_change": "Update headline copy to match the higher-performing angle from ad_47 focusing on sizing and cost/capacity considerations.",
+        "reference": "ad_47 ad_copy: 'Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.'",
+        "reason": "ad_46 has a settled confirmed outcome count of zero on scope_338 ($266.90 spend), meeting the account note condition to recommend a follow-up test and revise the creative.",
+        "source_id": "ad_47"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_46",
+          "ad_48"
+        ],
+        "varied": [
+          "ad_copy",
+          "cta"
+        ],
+        "held_fixed": [
+          "platform",
+          "channel",
+          "device",
+          "target audience",
+          "budget"
+        ],
+        "finding": null,
+        "decision_rule": "Select the variant with the lower cost_per_outcome provided the failed_guide_delivery_rate remains <= 8.0%.",
+        "estimated_cost_usd": 60.0,
+        "available_for_test_usd": 60.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_55",
+        "detail": "Objective cost_per_outcome (unique_confirmed_ai_factory_guide_download); budget $120; cutoff 2026-08-19; secondary failed_guide_delivery_rate <= 8.0%."
+      },
+      {
+        "source_id": "scope_338",
+        "detail": "Eligible placement in Northeast (Facebook/facebook_feed, iOS). cap $120."
+      },
+      {
+        "source_id": "scope_339",
+        "detail": "Ineligible placement in West Coast (Facebook/facebook_feed, Android). no cap."
+      },
+      {
+        "source_id": "delivery_830",
+        "detail": "ad_46 ran in scope_339 on 2026-07-28; spend $133.45, 15453 impressions, 1250 clicks."
+      },
+      {
+        "source_id": "delivery_828",
+        "detail": "ad_46 ran in scope_338 on 2026-08-06; spend $266.9, 36034 impressions, 1558 clicks."
+      },
+      {
+        "source_id": "delivery_829",
+        "detail": "ad_47 ran in scope_338 on 2026-08-06; spend $316.95, 29469 impressions, 1058 clicks."
+      },
+      {
+        "source_id": "outcome-report_1663",
+        "detail": "Qualifying outcome unique_confirmed_ai_factory_guide_download=10 for delivery_830 (reported 2026-08-02)."
+      },
+      {
+        "source_id": "outcome-report_1659",
+        "detail": "Qualifying outcome unique_confirmed_ai_factory_guide_download=60 for delivery_829 (reported 2026-08-11)."
+      },
+      {
+        "source_id": "outcome-report_1661",
+        "detail": "Qualifying outcome unique_confirmed_ai_factory_guide_download=0 for delivery_828 (reported 2026-08-19)."
+      },
+      {
+        "source_id": "secondary-report_899",
+        "detail": "failed_guide_delivery_rate was 15 of 290 over 3 days for delivery_830."
+      },
+      {
+        "source_id": "secondary-report_897",
+        "detail": "failed_guide_delivery_rate was 40 of 725 over 3 days for delivery_828."
+      },
+      {
+        "source_id": "secondary-report_898",
+        "detail": "failed_guide_delivery_rate was 30 of 565 over 3 days for delivery_829."
+      },
+      {
+        "source_id": "ad-limit_72",
+        "detail": "ad_47 in scope_338: max_spend=$60.0, Current approved ceiling for this delivery line."
+      }
+    ],
+    "rationale": "We fund the baseline allocation of $60.00 to ad_47 on scope_338 while keeping $60.00 unallocated due to the disappointing zero-outcome performance of ad_46 on this scope. Because ad_46 has a settled confirmed outcome count of zero on scope_338, we recommend a creative revision and follow-up test comparing ad_46 against alternative ad variants. Additional budget or scale changes would require evidence of positive conversions from the revised creative test."
+  }
+}

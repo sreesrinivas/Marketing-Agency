@@ -1,0 +1,191 @@
+{
+  "case_id": "case_74",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-05",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_27"
+      },
+      "summary": "Loaded brief for campaign_27",
+      "source_ids": [
+        "campaign_27"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_74"
+      },
+      "summary": "Retrieved 1 scopes",
+      "source_ids": [
+        "scope_352"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-05-05"
+      },
+      "summary": "Retrieved 1 active ad limits at cutoff",
+      "source_ids": [
+        "ad-limit_74"
+      ]
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-05-05"
+      },
+      "summary": "Retrieved 2 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_848",
+        "delivery_849"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 2 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_352"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 2498,
+      "output_tokens": 183,
+      "estimated_cost_usd": 0.000242,
+      "latency_ms": 1430.8
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_74",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_352"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_352"
+        },
+        "spend_usd": 77.56,
+        "qualifying_outcomes": 22,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.53,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.27,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 4,
+          "denominator": 55
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_352"
+        },
+        "spend_usd": 77.56,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.97,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 8.11,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 6,
+          "denominator": 74
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_74",
+        "detail": "Objective cost_per_outcome (retained_order_with_featured_creme_bar); budget $160; cutoff 2026-05-05; secondary featured_bar_substitution_rate <= 10.0%."
+      },
+      {
+        "source_id": "scope_352",
+        "detail": "Eligible placement in Northeast (Instagram/instagram_feed, iOS). no cap."
+      },
+      {
+        "source_id": "delivery_848",
+        "detail": "ad_127 ran in scope_352 on 2026-04-24; spend $77.56, 4281 impressions, 144 clicks."
+      },
+      {
+        "source_id": "delivery_849",
+        "detail": "ad_128 ran in scope_352 on 2026-04-24; spend $77.56, 6441 impressions, 194 clicks."
+      },
+      {
+        "source_id": "outcome-report_1706",
+        "detail": "Qualifying outcome retained_order_with_featured_creme_bar=13 for delivery_849 (reported 2026-04-29)."
+      },
+      {
+        "source_id": "outcome-report_1708",
+        "detail": "Qualifying outcome retained_order_with_featured_creme_bar=22 for delivery_848 (reported 2026-05-05)."
+      },
+      {
+        "source_id": "secondary-report_918",
+        "detail": "featured_bar_substitution_rate was 6 of 74 over 3 days for delivery_849."
+      },
+      {
+        "source_id": "secondary-report_917",
+        "detail": "featured_bar_substitution_rate was 4 of 55 over 3 days for delivery_848."
+      },
+      {
+        "source_id": "ad-limit_74",
+        "detail": "ad_128 in scope_352: max_spend=$80.0, Current approved ceiling for this delivery line."
+      }
+    ],
+    "rationale": "The deterministic baseline fully allocates the $160 budget to ad_127, which achieved 22 confirmed outcomes (exceeding the minimum 11 required outcomes) and a superior cost per outcome of $3.53 with a 7.27% substitution rate. Ad_128 met the minimum 13 outcomes but had a higher cost of $5.97. Unallocated budget is $0.0 as the entire $160 is committed to the proven performer ad_127."
+  }
+}

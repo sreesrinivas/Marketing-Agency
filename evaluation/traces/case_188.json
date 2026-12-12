@@ -1,0 +1,287 @@
+{
+  "case_id": "case_188",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-15",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_07"
+      },
+      "summary": "Loaded brief for campaign_07",
+      "source_ids": [
+        "campaign_07"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_188"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_1156",
+        "scope_1157"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-05-15"
+      },
+      "summary": "Retrieved 2 active ad limits at cutoff",
+      "source_ids": [
+        "ad-limit_665",
+        "ad-limit_662"
+      ]
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-05-15"
+      },
+      "summary": "Retrieved 3 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_2067",
+        "delivery_2065",
+        "delivery_2066"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_153",
+          "ad_33",
+          "ad_34"
+        ]
+      },
+      "summary": "Inspected 3 local image/video creatives",
+      "source_ids": [
+        "ad_153",
+        "ad_33",
+        "ad_34"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$32.0",
+      "source_ids": [
+        "scope_1156"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 5601,
+      "output_tokens": 515,
+      "estimated_cost_usd": 0.000575,
+      "latency_ms": 1903.7
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_188",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_1156"
+        },
+        "allocation_usd": 118.0
+      }
+    ],
+    "unallocated_budget_usd": 32.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_153",
+        "scope": {
+          "scope_id": "scope_1157"
+        },
+        "spend_usd": 657.2,
+        "qualifying_outcomes": 176,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.73,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 7.19,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 80,
+          "denominator": 1112
+        }
+      },
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_1156"
+        },
+        "spend_usd": 539.52,
+        "qualifying_outcomes": 128,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.21,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 400
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_1156"
+        },
+        "spend_usd": 539.52,
+        "qualifying_outcomes": 128,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.21,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 7.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 424
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_34",
+        "element": "media_path",
+        "proposed_change": "Use a single image showing a real hand holding the dark-red case with a visible camera cutout as mandated by ad limits.",
+        "reference": "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-03.jpg",
+        "reason": "Ad limits require exactly one image showing a real hand holding the dark-red case with a visible camera cutout.",
+        "source_id": "ad-limit_662"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_34"
+        ],
+        "varied": [
+          "creative asset format"
+        ],
+        "held_fixed": [
+          "placement",
+          "audience",
+          "budget"
+        ],
+        "finding": null,
+        "decision_rule": "Select ad_34 if cost per retained eligible case order remains within the primary objective and the return rate stays <= 10.0%.",
+        "estimated_cost_usd": 150.0,
+        "available_for_test_usd": 32.0,
+        "fits_budget": false,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_188",
+        "detail": "Objective cost_per_outcome (retained_eligible_stack_case_order); budget $150; cutoff 2026-05-15; secondary eligible_case_return_rate <= 10.0%."
+      },
+      {
+        "source_id": "scope_1156",
+        "detail": "Eligible placement in Mumbai (Instagram/instagram_feed, iOS). cap $150."
+      },
+      {
+        "source_id": "scope_1157",
+        "detail": "Ineligible placement in Delhi NCR (Instagram/instagram_feed, iOS). no cap."
+      },
+      {
+        "source_id": "delivery_2067",
+        "detail": "ad_153 ran in scope_1157 on 2025-12-16; spend $657.2, 111373 impressions, 5021 clicks."
+      },
+      {
+        "source_id": "delivery_2065",
+        "detail": "ad_33 ran in scope_1156 on 2025-12-30; spend $539.52, 86058 impressions, 2416 clicks."
+      },
+      {
+        "source_id": "delivery_2066",
+        "detail": "ad_34 ran in scope_1156 on 2025-12-30; spend $539.52, 98048 impressions, 2729 clicks."
+      },
+      {
+        "source_id": "outcome-report_4344",
+        "detail": "Qualifying outcome retained_eligible_stack_case_order=176 for delivery_2067 (reported 2025-12-23)."
+      },
+      {
+        "source_id": "outcome-report_4340",
+        "detail": "Qualifying outcome retained_eligible_stack_case_order=128 for delivery_2065 (reported 2026-01-06)."
+      },
+      {
+        "source_id": "outcome-report_4342",
+        "detail": "Qualifying outcome retained_eligible_stack_case_order=128 for delivery_2066 (reported 2026-01-06)."
+      },
+      {
+        "source_id": "secondary-report_2121",
+        "detail": "eligible_case_return_rate was 80 of 1112 over 7 days for delivery_2067."
+      },
+      {
+        "source_id": "secondary-report_2119",
+        "detail": "eligible_case_return_rate was 32 of 400 over 7 days for delivery_2065."
+      },
+      {
+        "source_id": "secondary-report_2120",
+        "detail": "eligible_case_return_rate was 32 of 424 over 7 days for delivery_2066."
+      },
+      {
+        "source_id": "ad-limit_665",
+        "detail": "ad_33 in scope_1156: max_spend=$150.0, Cross-check this unit against the same placement sign-off. The paid unit accepts exactly one image. Show a real hand holding the dark-red case and keep the visible camera cutout. The cover showing multiple colorways is not the accepted render."
+      },
+      {
+        "source_id": "ad-limit_662",
+        "detail": "ad_34 in scope_1156: max_spend=$118.0, The paid unit accepts exactly one image. Show a real hand holding the dark-red case and keep the visible camera cutout. The cover showing multiple colorways is not the accepted render."
+      }
+    ],
+    "rationale": "Ad ad_33 is blocked because it violates the single-image and single-colorway constraints outlined in the active ad limits. Ad ad_34 complies with the single asset format and is funded within the Mumbai mobile placement budget. Budget is fully allocated to compliant units, and further optimizations depend on continuous tracking of return rates against the 10.0% threshold."
+  }
+}

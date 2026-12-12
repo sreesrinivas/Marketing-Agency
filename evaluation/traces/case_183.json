@@ -1,0 +1,347 @@
+{
+  "case_id": "case_183",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-19",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_11"
+      },
+      "summary": "Loaded brief for campaign_11",
+      "source_ids": [
+        "campaign_11"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_183"
+      },
+      "summary": "Retrieved 3 scopes",
+      "source_ids": [
+        "scope_749",
+        "scope_750",
+        "scope_751"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-12-19"
+      },
+      "summary": "Retrieved 0 active ad limits at cutoff",
+      "source_ids": []
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-12-19"
+      },
+      "summary": "Retrieved 6 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_1461",
+        "delivery_1462",
+        "delivery_1463",
+        "delivery_1464",
+        "delivery_1465",
+        "delivery_1466"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "net_value"
+      },
+      "summary": "Computed 6 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_749"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 3042,
+      "output_tokens": 175,
+      "estimated_cost_usd": 0.000281,
+      "latency_ms": 1092.3
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_183",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_749"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_749"
+        },
+        "spend_usd": 606.42,
+        "qualifying_outcomes": 132,
+        "primary": {
+          "name": "net_value",
+          "value": 2825.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 3.57,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 336
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_749"
+        },
+        "spend_usd": 606.42,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "net_value",
+          "value": 1577.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 306
+        }
+      },
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_750"
+        },
+        "spend_usd": 606.42,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "net_value",
+          "value": 1421.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 6.02,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 60,
+          "denominator": 996
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_750"
+        },
+        "spend_usd": 606.42,
+        "qualifying_outcomes": 156,
+        "primary": {
+          "name": "net_value",
+          "value": 3449.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 4.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 396
+        }
+      },
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_751"
+        },
+        "spend_usd": 1617.0,
+        "qualifying_outcomes": 150,
+        "primary": {
+          "name": "net_value",
+          "value": 2283.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 4.62,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 390
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_751"
+        },
+        "spend_usd": 1145.4,
+        "qualifying_outcomes": 204,
+        "primary": {
+          "name": "net_value",
+          "value": 4158.6,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 4.65,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 258
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_183",
+        "detail": "Objective net_value (retained_eligible_playset_order); budget $125; cutoff 2026-12-19; secondary late_gift_delivery_rate <= 8.0%."
+      },
+      {
+        "source_id": "scope_749",
+        "detail": "Eligible placement in Northeast (Facebook/facebook_feed, iOS). cap $125."
+      },
+      {
+        "source_id": "scope_750",
+        "detail": "Eligible placement in Northeast (Facebook/facebook_feed, web). cap $0."
+      },
+      {
+        "source_id": "scope_751",
+        "detail": "Ineligible placement in Midwest (Facebook/facebook_feed, Android). no cap."
+      },
+      {
+        "source_id": "delivery_1461",
+        "detail": "ad_50 ran in scope_749 on 2026-11-30; spend $606.42, 32420 impressions, 1064 clicks."
+      },
+      {
+        "source_id": "delivery_1462",
+        "detail": "ad_51 ran in scope_749 on 2026-11-30; spend $606.42, 27127 impressions, 1132 clicks."
+      },
+      {
+        "source_id": "delivery_1463",
+        "detail": "ad_50 ran in scope_750 on 2026-11-30; spend $606.42, 44769 impressions, 3016 clicks."
+      },
+      {
+        "source_id": "delivery_1464",
+        "detail": "ad_51 ran in scope_750 on 2026-11-30; spend $606.42, 35169 impressions, 1915 clicks."
+      },
+      {
+        "source_id": "delivery_1465",
+        "detail": "ad_50 ran in scope_751 on 2026-11-30; spend $1617.0, 87234 impressions, 1904 clicks."
+      },
+      {
+        "source_id": "delivery_1466",
+        "detail": "ad_51 ran in scope_751 on 2026-11-30; spend $1145.4, 69648 impressions, 1487 clicks."
+      },
+      {
+        "source_id": "outcome-report_3074",
+        "detail": "Qualifying outcome retained_eligible_playset_order=132 for delivery_1461 (reported 2026-12-07)."
+      },
+      {
+        "source_id": "outcome-report_3076",
+        "detail": "Qualifying outcome retained_eligible_playset_order=84 for delivery_1462 (reported 2026-12-07)."
+      },
+      {
+        "source_id": "outcome-report_3078",
+        "detail": "Qualifying outcome retained_eligible_playset_order=78 for delivery_1463 (reported 2026-12-07)."
+      },
+      {
+        "source_id": "outcome-report_3080",
+        "detail": "Qualifying outcome retained_eligible_playset_order=156 for delivery_1464 (reported 2026-12-07)."
+      },
+      {
+        "source_id": "outcome-report_3082",
+        "detail": "Qualifying outcome retained_eligible_playset_order=150 for delivery_1465 (reported 2026-12-07)."
+      },
+      {
+        "source_id": "outcome-report_3084",
+        "detail": "Qualifying outcome retained_eligible_playset_order=204 for delivery_1466 (reported 2026-12-07)."
+      },
+      {
+        "source_id": "secondary-report_1533",
+        "detail": "late_gift_delivery_rate was 18 of 396 over 3 days for delivery_1464."
+      },
+      {
+        "source_id": "secondary-report_1530",
+        "detail": "late_gift_delivery_rate was 12 of 336 over 3 days for delivery_1461."
+      },
+      {
+        "source_id": "secondary-report_1532",
+        "detail": "late_gift_delivery_rate was 60 of 996 over 3 days for delivery_1463."
+      },
+      {
+        "source_id": "secondary-report_1534",
+        "detail": "late_gift_delivery_rate was 18 of 390 over 3 days for delivery_1465."
+      },
+      {
+        "source_id": "secondary-report_1535",
+        "detail": "late_gift_delivery_rate was 12 of 258 over 3 days for delivery_1466."
+      },
+      {
+        "source_id": "secondary-report_1531",
+        "detail": "late_gift_delivery_rate was 18 of 306 over 3 days for delivery_1462."
+      }
+    ],
+    "rationale": "The $125.00 budget is backed by scope_749 (Facebook mobile feed in the Northeast US) using ad_50, which achieves positive net contribution while maintaining a late gift delivery rate of 3.57% (well below the 8.0% limit). Scope_750 has a max spend of $0.0f and scope_751 is marked ineligible. Therefore, all funding is allocated to ad_50 within scope_749."
+  }
+}

@@ -1,0 +1,275 @@
+{
+  "case_id": "case_406",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-04",
+  "mode": "deterministic-offline",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_24"
+      },
+      "summary": "Loaded brief for campaign_24",
+      "source_ids": [
+        "campaign_24"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_406"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_534",
+        "scope_535"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-02-04"
+      },
+      "summary": "Retrieved 1 active ad limits at cutoff",
+      "source_ids": [
+        "ad-limit_108"
+      ]
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-02-04"
+      },
+      "summary": "Retrieved 3 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_1129",
+        "delivery_1127",
+        "delivery_1128"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_113",
+          "ad_114"
+        ]
+      },
+      "summary": "Inspected 2 local image/video creatives",
+      "source_ids": [
+        "ad_113",
+        "ad_114"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$73.0",
+      "source_ids": [
+        "scope_534"
+      ]
+    }
+  ],
+  "llm_calls": [],
+  "warnings": [
+    "LLM semantic pass failed, using deterministic fallback: LLM call failed after 4 attempts: Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+  ],
+  "plan": {
+    "case_id": "case_406",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_534"
+        },
+        "allocation_usd": 72.0
+      }
+    ],
+    "unallocated_budget_usd": 73.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_535"
+        },
+        "spend_usd": 176.25,
+        "qualifying_outcomes": 10,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 17.62,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.27,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 16,
+          "denominator": 220
+        }
+      },
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_534"
+        },
+        "spend_usd": 352.45,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 34,
+          "denominator": 459
+        }
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_534"
+        },
+        "spend_usd": 418.5,
+        "qualifying_outcomes": 50,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.37,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.48,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 321
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_114",
+        "element": "primary copy",
+        "proposed_change": "Test a clearer qualifying-action instruction in the opening copy while holding audience, placement, and CTA fixed.",
+        "reference": null,
+        "reason": "Isolates copy clarity impact on qualifying outcomes without confounding placement changes.",
+        "source_id": "ad_114"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Control (current rollout creative)",
+          "Treatment (proposed single-element edit)"
+        ],
+        "varied": [
+          "Single isolated creative element"
+        ],
+        "held_fixed": [
+          "Eligible audience",
+          "Placement",
+          "Offer",
+          "CTA",
+          "Arm spend"
+        ],
+        "finding": null,
+        "decision_rule": "Switch only if cost_per_outcome improves and post_publish_verification_failure_rate stays <= 10.0% after both arms settle.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_406",
+        "detail": "Objective cost_per_outcome (verified_first_published_working_project); budget $145; cutoff 2026-02-04; secondary post_publish_verification_failure_rate <= 10.0%."
+      },
+      {
+        "source_id": "scope_534",
+        "detail": "Eligible placement in Northeast (LinkedIn/linkedin_feed, iOS). cap $145."
+      },
+      {
+        "source_id": "scope_535",
+        "detail": "Ineligible placement in West Coast (LinkedIn/linkedin_feed, Android). no cap."
+      },
+      {
+        "source_id": "delivery_1129",
+        "detail": "ad_113 ran in scope_535 on 2026-01-11; spend $176.25, 11520 impressions, 354 clicks."
+      },
+      {
+        "source_id": "delivery_1127",
+        "detail": "ad_113 ran in scope_534 on 2026-01-20; spend $352.45, 20809 impressions, 719 clicks."
+      },
+      {
+        "source_id": "delivery_1128",
+        "detail": "ad_114 ran in scope_534 on 2026-01-20; spend $418.5, 24891 impressions, 571 clicks."
+      },
+      {
+        "source_id": "outcome-report_2353",
+        "detail": "Qualifying outcome verified_first_published_working_project=10 for delivery_1129 (reported 2026-01-19)."
+      },
+      {
+        "source_id": "outcome-report_2349",
+        "detail": "Qualifying outcome verified_first_published_working_project=50 for delivery_1128 (reported 2026-01-28)."
+      },
+      {
+        "source_id": "outcome-report_2350",
+        "detail": "Qualifying outcome verified_first_published_working_project=None for delivery_1127 (reported 2026-02-01)."
+      },
+      {
+        "source_id": "secondary-report_1198",
+        "detail": "post_publish_verification_failure_rate was 16 of 220 over 3 days for delivery_1129."
+      },
+      {
+        "source_id": "secondary-report_1196",
+        "detail": "post_publish_verification_failure_rate was 34 of 459 over 3 days for delivery_1127."
+      },
+      {
+        "source_id": "secondary-report_1197",
+        "detail": "post_publish_verification_failure_rate was 24 of 321 over 3 days for delivery_1128."
+      },
+      {
+        "source_id": "ad-limit_108",
+        "detail": "ad_114 in scope_534: max_spend=$72.0, Current approved ceiling for this delivery line."
+      }
+    ],
+    "rationale": "Evaluated 3 ad-placement cohorts as of 2026-02-04: 3 passed post_publish_verification_failure_rate <= 10.0%, 0 failed the secondary constraint, and 0 remain pending/unavailable. Allocated $72.0 to the strongest qualifying placements within caps and held $73.0 unallocated."
+  }
+}

@@ -1,0 +1,298 @@
+{
+  "case_id": "case_88",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-27",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_01"
+      },
+      "summary": "Loaded brief for campaign_01",
+      "source_ids": [
+        "campaign_01"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_88"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_289",
+        "scope_290"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-01-27"
+      },
+      "summary": "Retrieved 1 active ad limits at cutoff",
+      "source_ids": [
+        "ad-limit_13"
+      ]
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-01-27"
+      },
+      "summary": "Retrieved 3 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_753",
+        "delivery_754",
+        "delivery_755"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_01",
+          "ad_05"
+        ]
+      },
+      "summary": "Inspected 2 local image/video creatives",
+      "source_ids": [
+        "ad_01",
+        "ad_05"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 2
+      },
+      "summary": "Validated 2 allocations, unallocated=$17.0",
+      "source_ids": [
+        "scope_289",
+        "scope_290"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "vlm_media_inspection",
+      "input_tokens": 1341,
+      "output_tokens": 301,
+      "estimated_cost_usd": 0.000191,
+      "latency_ms": 1379.5
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "vlm_media_inspection",
+      "input_tokens": 1333,
+      "output_tokens": 299,
+      "estimated_cost_usd": 0.00019,
+      "latency_ms": 1513.4
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 3711,
+      "output_tokens": 417,
+      "estimated_cost_usd": 0.000403,
+      "latency_ms": 1940.7
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_88",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_289"
+        },
+        "allocation_usd": 81.0
+      },
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_290"
+        },
+        "allocation_usd": 68.0
+      }
+    ],
+    "unallocated_budget_usd": 17.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_289"
+        },
+        "spend_usd": 91.0,
+        "qualifying_outcomes": 21,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.33,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 8.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 4,
+          "denominator": 48
+        }
+      },
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_290"
+        },
+        "spend_usd": 91.0,
+        "qualifying_outcomes": 15,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.07,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 8.89,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 4,
+          "denominator": 45
+        }
+      },
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_289"
+        },
+        "spend_usd": 91.0,
+        "qualifying_outcomes": 28,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.25,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 14.29,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": false,
+          "numerator": 8,
+          "denominator": 56
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "New York City Arm 1",
+          "New York City Arm 2"
+        ],
+        "varied": [
+          "Test slot creative variant"
+        ],
+        "held_fixed": [
+          "Targeting location: New York City",
+          "Platform: Facebook",
+          "Device: mobile"
+        ],
+        "finding": null,
+        "decision_rule": "Select the arm with lower cost_per_outcome provided kit_eligibility_rejection_rate is <= 12.0%.",
+        "estimated_cost_usd": 50.0,
+        "available_for_test_usd": 17.0,
+        "fits_budget": false,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_88",
+        "detail": "Objective cost_per_outcome (confirmed_eligible_kit_request); budget $166; cutoff 2026-01-27; secondary kit_eligibility_rejection_rate <= 12.0%."
+      },
+      {
+        "source_id": "scope_289",
+        "detail": "Eligible placement in New York City (Facebook/facebook_feed, iOS). cap $99."
+      },
+      {
+        "source_id": "scope_290",
+        "detail": "Eligible placement in Chicago (Facebook/facebook_feed, Android). cap $68."
+      },
+      {
+        "source_id": "delivery_753",
+        "detail": "ad_01 ran in scope_289 on 2026-01-16; spend $91.0, 5365 impressions, 174 clicks."
+      },
+      {
+        "source_id": "delivery_754",
+        "detail": "ad_05 ran in scope_290 on 2026-01-16; spend $91.0, 5775 impressions, 213 clicks."
+      },
+      {
+        "source_id": "delivery_755",
+        "detail": "ad_05 ran in scope_289 on 2026-01-16; spend $91.0, 6185 impressions, 252 clicks."
+      },
+      {
+        "source_id": "outcome-report_1505",
+        "detail": "Qualifying outcome confirmed_eligible_kit_request=21 for delivery_753 (reported 2026-01-19)."
+      },
+      {
+        "source_id": "outcome-report_1507",
+        "detail": "Qualifying outcome confirmed_eligible_kit_request=15 for delivery_754 (reported 2026-01-19)."
+      },
+      {
+        "source_id": "outcome-report_1509",
+        "detail": "Qualifying outcome confirmed_eligible_kit_request=28 for delivery_755 (reported 2026-01-19)."
+      },
+      {
+        "source_id": "secondary-report_822",
+        "detail": "kit_eligibility_rejection_rate was 4 of 48 over 3 days for delivery_753."
+      },
+      {
+        "source_id": "secondary-report_823",
+        "detail": "kit_eligibility_rejection_rate was 4 of 45 over 3 days for delivery_754."
+      },
+      {
+        "source_id": "secondary-report_824",
+        "detail": "kit_eligibility_rejection_rate was 8 of 56 over 3 days for delivery_755."
+      },
+      {
+        "source_id": "ad-limit_13",
+        "detail": "ad_01 in scope_289: max_spend=$81.0, Signed placement clearance for the current rollout. The separate New York test slot is January 28. The agreed media floor is $22 for each arm and the experiment readout setup is $6 once. Each arm must book 15 distinct eligible recipients, with 34 available per arm in total and 18 assigned per arm per day. Allow two days after delivery for fulfillment and eligibility reports. Compute the result date by adding full delivery days and then full review days to the start date. The start date is day zero."
+      }
+    ],
+    "rationale": "The deterministic baseline allocation successfully funds ad_01 in New York City ($81.0) and ad_05 in Chicago ($68.0), leaving an unallocated budget of $17.0. Ad_05 in New York City is blocked because its rejection rate of 14.29% violates the 12.0% limit. The remaining $17.0 balance is insufficient to fully cover the New York test slot opening requirements, which demand a media floor of $22 per arm plus setup costs. Additional budget would be required to execute the test before the deadline."
+  }
+}

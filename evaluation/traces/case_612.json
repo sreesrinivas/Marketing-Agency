@@ -1,0 +1,330 @@
+{
+  "case_id": "case_612",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-13",
+  "mode": "deterministic-offline",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_06"
+      },
+      "summary": "Loaded brief for campaign_06",
+      "source_ids": [
+        "campaign_06"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_612"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_1371",
+        "scope_1372"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-03-13"
+      },
+      "summary": "Retrieved 2 active ad limits at cutoff",
+      "source_ids": [
+        "ad-limit_802",
+        "ad-limit_801"
+      ]
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-03-13"
+      },
+      "summary": "Retrieved 3 deliveries, 2 A/B rows, 6 video segments",
+      "source_ids": [
+        "delivery_2362",
+        "delivery_2360",
+        "delivery_2361"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_151",
+          "ad_196",
+          "ad_197"
+        ]
+      },
+      "summary": "Inspected 3 local image/video creatives",
+      "source_ids": [
+        "ad_151",
+        "ad_196",
+        "ad_197"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_1371"
+      ]
+    }
+  ],
+  "llm_calls": [],
+  "warnings": [
+    "LLM semantic pass failed, using deterministic fallback: LLM call failed after 4 attempts: Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+  ],
+  "plan": {
+    "case_id": "case_612",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_197",
+        "scope": {
+          "scope_id": "scope_1371"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_151",
+        "scope": {
+          "scope_id": "scope_1372"
+        },
+        "spend_usd": 327.6,
+        "qualifying_outcomes": 45,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.28,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.32,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 27,
+          "denominator": 369
+        }
+      },
+      {
+        "ad_variant_id": "ad_196",
+        "scope": {
+          "scope_id": "scope_1371"
+        },
+        "spend_usd": 599.76,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 31.57,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 25,
+          "denominator": 340
+        }
+      },
+      {
+        "ad_variant_id": "ad_197",
+        "scope": {
+          "scope_id": "scope_1371"
+        },
+        "spend_usd": 599.76,
+        "qualifying_outcomes": 26,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 23.07,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 6.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 372
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_197",
+        "element": "video opening",
+        "proposed_change": "Test leading with the high-engagement segment at 00:10.32–00:11.60 while keeping the offer and audience fixed.",
+        "reference": "00:10.32–00:11.60",
+        "reason": "Segment drew 53 CTA clicks from 7766 playbacks at start.",
+        "source_id": "video-segment_539"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_612",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The planned comparison changed the presentation. The traffic handoff also reports a CTA difference. Use the ad catalog and the delivery playback window to verify the treatment."
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+        ],
+        "finding": "arm_01 (ad_197, delivery_2361): spend=$599.76, outcomes=26, $23.07/outcome, number_transfer_failure_rate=6.45% (24/372, passes <=10.0%); arm_02 (ad_196, delivery_2360): spend=$599.76, outcomes=19, $31.57/outcome, number_transfer_failure_rate=7.35% (25/340, passes <=10.0%)",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Control (current rollout creative)",
+          "Treatment (proposed single-element edit)"
+        ],
+        "varied": [
+          "Single isolated creative element"
+        ],
+        "held_fixed": [
+          "Eligible audience",
+          "Placement",
+          "Offer",
+          "CTA",
+          "Arm spend"
+        ],
+        "finding": null,
+        "decision_rule": "Switch only if cost_per_outcome improves and number_transfer_failure_rate stays <= 10.0% after both arms settle.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_612",
+        "detail": "Objective cost_per_outcome (four_distinct_lines_active_and_ports_complete); budget $145; cutoff 2026-03-13; secondary number_transfer_failure_rate <= 10.0%."
+      },
+      {
+        "source_id": "scope_1371",
+        "detail": "Eligible placement in Dallas–Fort Worth (Instagram/instagram_feed, iOS). cap $145."
+      },
+      {
+        "source_id": "scope_1372",
+        "detail": "Ineligible placement in Houston (Instagram/instagram_feed, Android). no cap."
+      },
+      {
+        "source_id": "delivery_2362",
+        "detail": "ad_151 ran in scope_1372 on 2025-07-12; spend $327.6, 24858 impressions, 1456 clicks."
+      },
+      {
+        "source_id": "delivery_2360",
+        "detail": "ad_196 ran in scope_1371 on 2025-07-13; spend $599.76, 50368 impressions, 1194 clicks."
+      },
+      {
+        "source_id": "delivery_2361",
+        "detail": "ad_197 ran in scope_1371 on 2025-07-13; spend $599.76, 54460 impressions, 1336 clicks."
+      },
+      {
+        "source_id": "outcome-report_4960",
+        "detail": "Qualifying outcome four_distinct_lines_active_and_ports_complete=45 for delivery_2362 (reported 2025-07-20)."
+      },
+      {
+        "source_id": "outcome-report_5228",
+        "detail": "Qualifying outcome four_distinct_lines_active_and_ports_complete=19 for delivery_2360 (reported 2026-03-13)."
+      },
+      {
+        "source_id": "outcome-report_5229",
+        "detail": "Qualifying outcome four_distinct_lines_active_and_ports_complete=26 for delivery_2361 (reported 2026-03-13)."
+      },
+      {
+        "source_id": "secondary-report_2373",
+        "detail": "number_transfer_failure_rate was 27 of 369 over 3 days for delivery_2362."
+      },
+      {
+        "source_id": "secondary-report_2371",
+        "detail": "number_transfer_failure_rate was 25 of 340 over 3 days for delivery_2360."
+      },
+      {
+        "source_id": "secondary-report_2372",
+        "detail": "number_transfer_failure_rate was 24 of 372 over 3 days for delivery_2361."
+      },
+      {
+        "source_id": "ad-limit_802",
+        "detail": "ad_197 in scope_1371: max_spend=$145.0, Signed trafficking handoff for both trial variants in this placement. The current price-led slot is cleared only if the starting monthly price and four-line qualifier are both legible on screen. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+      },
+      {
+        "source_id": "ad-limit_801",
+        "detail": "ad_196 in scope_1371: max_spend=$145.0, Signed trafficking handoff for both trial variants in this placement. The current price-led slot is cleared only if the starting monthly price and four-line qualifier are both legible on screen. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+      },
+      {
+        "source_id": "ab-test_612",
+        "detail": "Completed A/B comparison reported 2026-03-12: The planned comparison changed the presentation. The traffic handoff also reports a CTA difference. Use the ad catalog and the delivery playback window to verify the treatment."
+      },
+      {
+        "source_id": "video-segment_540",
+        "detail": "delivery_2360 segment 1700-2883ms: 11585->9152 playbacks, 35 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_541",
+        "detail": "delivery_2360 segment 2883-4326ms: 9152->7182 playbacks, 59 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_542",
+        "detail": "delivery_2360 segment 4326-5400ms: 7182->6371 playbacks, 47 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_537",
+        "detail": "delivery_2361 segment 7200-8607ms: 12526->9895 playbacks, 40 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_538",
+        "detail": "delivery_2361 segment 8607-10323ms: 9895->7766 playbacks, 66 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_539",
+        "detail": "delivery_2361 segment 10323-11600ms: 7766->6889 playbacks, 53 CTA clicks."
+      }
+    ],
+    "rationale": "Evaluated 3 ad-placement cohorts as of 2026-03-13: 3 passed number_transfer_failure_rate <= 10.0%, 0 failed the secondary constraint, and 0 remain pending/unavailable. Allocated $145.0 to the strongest qualifying placements within caps and held $0.0 unallocated."
+  }
+}

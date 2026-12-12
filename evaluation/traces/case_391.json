@@ -1,0 +1,342 @@
+{
+  "case_id": "case_391",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-03",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_18"
+      },
+      "summary": "Loaded brief for campaign_18",
+      "source_ids": [
+        "campaign_18"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_391"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_1275",
+        "scope_1276"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-07-03"
+      },
+      "summary": "Retrieved 2 active ad limits at cutoff",
+      "source_ids": [
+        "ad-limit_940",
+        "ad-limit_939"
+      ]
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-07-03"
+      },
+      "summary": "Retrieved 3 deliveries, 2 A/B rows, 6 video segments",
+      "source_ids": [
+        "delivery_2231",
+        "delivery_2229",
+        "delivery_2230"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_83"
+        ]
+      },
+      "summary": "Inspected 1 local image/video creatives",
+      "source_ids": [
+        "ad_83"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_1275"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 4876,
+      "output_tokens": 726,
+      "estimated_cost_usd": 0.000584,
+      "latency_ms": 2673.4
+    }
+  ],
+  "warnings": [
+    "Media inspection fallback for ad_220: LLM call failed after 4 attempts: Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede",
+    "Media inspection fallback for ad_221: LLM call failed after 4 attempts: Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+  ],
+  "plan": {
+    "case_id": "case_391",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_220",
+        "scope": {
+          "scope_id": "scope_1275"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_83",
+        "scope": {
+          "scope_id": "scope_1276"
+        },
+        "spend_usd": 733.6,
+        "qualifying_outcomes": 200,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.67,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.75,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 80,
+          "denominator": 1032
+        }
+      },
+      {
+        "ad_variant_id": "ad_221",
+        "scope": {
+          "scope_id": "scope_1275"
+        },
+        "spend_usd": 664.08,
+        "qualifying_outcomes": 82,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 6.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 376
+        }
+      },
+      {
+        "ad_variant_id": "ad_220",
+        "scope": {
+          "scope_id": "scope_1275"
+        },
+        "spend_usd": 664.08,
+        "qualifying_outcomes": 110,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.04,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 432
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_220",
+        "element": "Video segment playback window",
+        "proposed_change": "Shift primary focus to timestamp 06700-08895ms where highest CTA clicks (83) and engagement occurred.",
+        "reference": "video-segment_619",
+        "reason": "Segment 06700-08895ms generated the highest CTA clicks during the trial comparison.",
+        "source_id": "delivery_2230"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_391",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Ad asset variant (ad_221 using media/amazon/grocery-feeding-a-household-1075967455322605.mp4 vs ad_220 using media/amazon/grocery-fiber-staples-1651592216504856.mp4)"
+        ],
+        "held_fixed": [
+          "Audience",
+          "Placement",
+          "Delivery dates",
+          "Offer",
+          "Destination",
+          "CTA"
+        ],
+        "finding": "Ad variant ad_220 achieved a lower cost per outcome ($6.04) with 110 qualifying outcomes compared to ad_221 which achieved $8.10 with 82 qualifying outcomes, while both met the substitution rate threshold of <=10.0%.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "arm_01_original",
+          "arm_02_optimized_window"
+        ],
+        "varied": [
+          "Playback window emphasis targeting timestamp 06700-08895ms"
+        ],
+        "held_fixed": [
+          "ad_220",
+          "scope_1275",
+          "Instagram feed placement",
+          "Shop Now CTA",
+          "Target audience"
+        ],
+        "finding": null,
+        "decision_rule": "Select the arm that achieves the lowest cost per fulfilled first grocery order while maintaining a substitution rate <= 10.0%.",
+        "estimated_cost_usd": 160.0,
+        "available_for_test_usd": 0.0,
+        "fits_budget": false,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_391",
+        "detail": "Objective cost_per_outcome (fulfilled_eligible_first_grocery_order); budget $160; cutoff 2026-07-03; secondary substitution_rate <= 10.0%."
+      },
+      {
+        "source_id": "scope_1275",
+        "detail": "Eligible placement in Atlanta (Instagram/instagram_feed, iPadOS). cap $160."
+      },
+      {
+        "source_id": "scope_1276",
+        "detail": "Ineligible placement in Chicago (Instagram/instagram_feed, Android). no cap."
+      },
+      {
+        "source_id": "delivery_2231",
+        "detail": "ad_83 ran in scope_1276 on 2026-03-25; spend $733.6, 53966 impressions, 3500 clicks."
+      },
+      {
+        "source_id": "delivery_2229",
+        "detail": "ad_221 ran in scope_1275 on 2026-04-08; spend $664.08, 48383 impressions, 1415 clicks."
+      },
+      {
+        "source_id": "delivery_2230",
+        "detail": "ad_220 ran in scope_1275 on 2026-04-08; spend $664.08, 47400 impressions, 1671 clicks."
+      },
+      {
+        "source_id": "outcome-report_4689",
+        "detail": "Qualifying outcome fulfilled_eligible_first_grocery_order=200 for delivery_2231 (reported 2026-03-29)."
+      },
+      {
+        "source_id": "outcome-report_5274",
+        "detail": "Qualifying outcome fulfilled_eligible_first_grocery_order=82 for delivery_2229 (reported 2026-07-03)."
+      },
+      {
+        "source_id": "outcome-report_5275",
+        "detail": "Qualifying outcome fulfilled_eligible_first_grocery_order=110 for delivery_2230 (reported 2026-07-03)."
+      },
+      {
+        "source_id": "secondary-report_2259",
+        "detail": "substitution_rate was 80 of 1032 over 3 days for delivery_2231."
+      },
+      {
+        "source_id": "secondary-report_2257",
+        "detail": "substitution_rate was 24 of 376 over 3 days for delivery_2229."
+      },
+      {
+        "source_id": "secondary-report_2258",
+        "detail": "substitution_rate was 32 of 432 over 3 days for delivery_2230."
+      },
+      {
+        "source_id": "ad-limit_940",
+        "detail": "ad_220 in scope_1275: max_spend=$160.0, Signed trafficking handoff for both trial variants in this placement. The meal-planning placement is cleared only for a playback window with the shared meal table visibly on screen. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+      },
+      {
+        "source_id": "ad-limit_939",
+        "detail": "ad_221 in scope_1275: max_spend=$160.0, Signed trafficking handoff for both trial variants in this placement. The meal-planning placement is cleared only for a playback window with the shared meal table visibly on screen. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+      },
+      {
+        "source_id": "ab-test_391",
+        "detail": "Completed A/B comparison reported 2026-07-02: The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment."
+      },
+      {
+        "source_id": "video-segment_615",
+        "detail": "delivery_2229 segment 4900-6700ms: 11128->8791 playbacks, 42 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_616",
+        "detail": "delivery_2229 segment 6700-8895ms: 8791->6899 playbacks, 70 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_617",
+        "detail": "delivery_2229 segment 8895-10500ms: 6899->6120 playbacks, 56 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_618",
+        "detail": "delivery_2230 segment 4900-6700ms: 10902->8612 playbacks, 50 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_619",
+        "detail": "delivery_2230 segment 6700-8895ms: 8612->6759 playbacks, 83 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_620",
+        "detail": "delivery_2230 segment 8895-10500ms: 6759->5996 playbacks, 66 CTA clicks."
+      }
+    ],
+    "rationale": "The deterministic baseline allocation funds ad_220 with $160.00 in scope_1275 because it outperformed ad_221 with a lower cost per outcome ($6.04 vs $8.10) while satisfying the secondary substitution rate limit. The trial successfully measured two variants across specific playback segments, identifying ad_220 as the winner for today's live deployment. A follow-up A/B test is proposed focusing on the peak engagement timestamp window (06700-08895ms) to further optimize performance."
+  }
+}

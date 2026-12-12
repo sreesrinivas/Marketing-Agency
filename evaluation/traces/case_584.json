@@ -1,0 +1,288 @@
+{
+  "case_id": "case_584",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-25",
+  "mode": "deterministic-offline",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_09"
+      },
+      "summary": "Loaded brief for campaign_09",
+      "source_ids": [
+        "campaign_09"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_584"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_1033",
+        "scope_1034"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-03-25"
+      },
+      "summary": "Retrieved 2 active ad limits at cutoff",
+      "source_ids": [
+        "ad-limit_457",
+        "ad-limit_456"
+      ]
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-03-25"
+      },
+      "summary": "Retrieved 3 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_1882",
+        "delivery_1883",
+        "delivery_1884"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_41",
+          "ad_42"
+        ]
+      },
+      "summary": "Inspected 2 local image/video creatives",
+      "source_ids": [
+        "ad_41",
+        "ad_42"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 2
+      },
+      "summary": "Validated 2 allocations, unallocated=$45.0",
+      "source_ids": [
+        "scope_1033",
+        "scope_1034"
+      ]
+    }
+  ],
+  "llm_calls": [],
+  "warnings": [
+    "LLM semantic pass failed, using deterministic fallback: LLM call failed after 4 attempts: Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+  ],
+  "plan": {
+    "case_id": "case_584",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_1033"
+        },
+        "allocation_usd": 80.0
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_1034"
+        },
+        "allocation_usd": 35.0
+      }
+    ],
+    "unallocated_budget_usd": 45.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_1033"
+        },
+        "spend_usd": 948.09,
+        "qualifying_outcomes": 88,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.77,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.06,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 42,
+          "denominator": 595
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_1033"
+        },
+        "spend_usd": 948.09,
+        "qualifying_outcomes": 154,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.16,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 43,
+          "denominator": 688
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_1034"
+        },
+        "spend_usd": 1007.38,
+        "qualifying_outcomes": 55,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 18.32,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 483
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_42",
+        "element": "primary copy",
+        "proposed_change": "Test a clearer qualifying-action instruction in the opening copy while holding audience, placement, and CTA fixed.",
+        "reference": null,
+        "reason": "Isolates copy clarity impact on qualifying outcomes without confounding placement changes.",
+        "source_id": "ad_42"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Control (current rollout creative)",
+          "Treatment (proposed single-element edit)"
+        ],
+        "varied": [
+          "Single isolated creative element"
+        ],
+        "held_fixed": [
+          "Eligible audience",
+          "Placement",
+          "Offer",
+          "CTA",
+          "Arm spend"
+        ],
+        "finding": null,
+        "decision_rule": "Switch only if cost_per_outcome improves and eligible_fold8_return_rate stays <= 10.0% after both arms settle.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_584",
+        "detail": "Objective cost_per_outcome (retained_eligible_fold8_switcher_order); budget $160; cutoff 2026-03-25; secondary eligible_fold8_return_rate <= 10.0%."
+      },
+      {
+        "source_id": "scope_1033",
+        "detail": "Eligible placement in California (Instagram/instagram_feed, iOS). cap $80."
+      },
+      {
+        "source_id": "scope_1034",
+        "detail": "Eligible placement in Texas (Instagram/instagram_feed, Android). cap $35."
+      },
+      {
+        "source_id": "delivery_1882",
+        "detail": "ad_41 ran in scope_1033 on 2026-03-08; spend $948.09, 70131 impressions, 3058 clicks."
+      },
+      {
+        "source_id": "delivery_1883",
+        "detail": "ad_42 ran in scope_1033 on 2026-03-08; spend $948.09, 66311 impressions, 3091 clicks."
+      },
+      {
+        "source_id": "delivery_1884",
+        "detail": "ad_42 ran in scope_1034 on 2026-03-08; spend $1007.38, 71946 impressions, 2321 clicks."
+      },
+      {
+        "source_id": "outcome-report_3957",
+        "detail": "Qualifying outcome retained_eligible_fold8_switcher_order=88 for delivery_1882 (reported 2026-03-16)."
+      },
+      {
+        "source_id": "outcome-report_3959",
+        "detail": "Qualifying outcome retained_eligible_fold8_switcher_order=154 for delivery_1883 (reported 2026-03-16)."
+      },
+      {
+        "source_id": "outcome-report_3961",
+        "detail": "Qualifying outcome retained_eligible_fold8_switcher_order=55 for delivery_1884 (reported 2026-03-16)."
+      },
+      {
+        "source_id": "secondary-report_1952",
+        "detail": "eligible_fold8_return_rate was 43 of 688 over 7 days for delivery_1883."
+      },
+      {
+        "source_id": "secondary-report_1953",
+        "detail": "eligible_fold8_return_rate was 35 of 483 over 7 days for delivery_1884."
+      },
+      {
+        "source_id": "secondary-report_1951",
+        "detail": "eligible_fold8_return_rate was 42 of 595 over 7 days for delivery_1882."
+      },
+      {
+        "source_id": "ad-limit_457",
+        "detail": "ad_42 in scope_1033: max_spend=$80.0, Placement approval for this variant and segment."
+      },
+      {
+        "source_id": "ad-limit_456",
+        "detail": "ad_41 in scope_1033: max_spend=$80.0, Placement approval for this variant and segment."
+      }
+    ],
+    "rationale": "Evaluated 3 ad-placement cohorts as of 2026-03-25: 3 passed eligible_fold8_return_rate <= 10.0%, 0 failed the secondary constraint, and 0 remain pending/unavailable. Allocated $115.0 to the strongest qualifying placements within caps and held $45.0 unallocated."
+  }
+}

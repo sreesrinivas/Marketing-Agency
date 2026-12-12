@@ -1,0 +1,263 @@
+{
+  "case_id": "case_274",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-31",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_01"
+      },
+      "summary": "Loaded brief for campaign_01",
+      "source_ids": [
+        "campaign_01"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_274"
+      },
+      "summary": "Retrieved 3 scopes",
+      "source_ids": [
+        "scope_1201",
+        "scope_1202",
+        "scope_1203"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-01-31"
+      },
+      "summary": "Retrieved 0 active ad limits at cutoff",
+      "source_ids": []
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-01-31"
+      },
+      "summary": "Retrieved 4 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_2131",
+        "delivery_2132",
+        "delivery_2129",
+        "delivery_2130"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 4 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_1202"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 3126,
+      "output_tokens": 180,
+      "estimated_cost_usd": 0.000288,
+      "latency_ms": 1503.7
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_274",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_1202"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_1203"
+        },
+        "spend_usd": 593.75,
+        "qualifying_outcomes": 130,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.57,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 60,
+          "denominator": 635
+        }
+      },
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_1201"
+        },
+        "spend_usd": 476.15,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "unavailable",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": null,
+          "numerator": null,
+          "denominator": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_1202"
+        },
+        "spend_usd": 504.15,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.3,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.09,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 220
+        }
+      },
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_1202"
+        },
+        "spend_usd": 504.15,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.23,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 325
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_274",
+        "detail": "Objective cost_per_outcome (confirmed_eligible_kit_request); budget $120; cutoff 2026-01-31; secondary kit_eligibility_rejection_rate <= 12.0%."
+      },
+      {
+        "source_id": "scope_1201",
+        "detail": "Ineligible placement in New York City (Facebook/facebook_feed, iOS). no cap."
+      },
+      {
+        "source_id": "scope_1202",
+        "detail": "Eligible placement in New York City (Facebook/facebook_feed, iOS). cap $120."
+      },
+      {
+        "source_id": "scope_1203",
+        "detail": "Ineligible placement in Chicago (Facebook/facebook_feed, Android). no cap."
+      },
+      {
+        "source_id": "delivery_2131",
+        "detail": "ad_05 ran in scope_1203 on 2025-12-23; spend $593.75, 46358 impressions, 1060 clicks."
+      },
+      {
+        "source_id": "delivery_2132",
+        "detail": "ad_01 ran in scope_1201 on 2025-12-30; spend $476.15, 40165 impressions, 1180 clicks."
+      },
+      {
+        "source_id": "delivery_2129",
+        "detail": "ad_01 ran in scope_1202 on 2026-01-20; spend $504.15, 37035 impressions, 645 clicks."
+      },
+      {
+        "source_id": "delivery_2130",
+        "detail": "ad_05 ran in scope_1202 on 2026-01-20; spend $504.15, 29982 impressions, 753 clicks."
+      },
+      {
+        "source_id": "outcome-report_4476",
+        "detail": "Qualifying outcome confirmed_eligible_kit_request=130 for delivery_2131 (reported 2025-12-26)."
+      },
+      {
+        "source_id": "outcome-report_4472",
+        "detail": "Qualifying outcome confirmed_eligible_kit_request=80 for delivery_2129 (reported 2026-01-23)."
+      },
+      {
+        "source_id": "outcome-report_4474",
+        "detail": "Qualifying outcome confirmed_eligible_kit_request=60 for delivery_2130 (reported 2026-01-23)."
+      },
+      {
+        "source_id": "secondary-report_2178",
+        "detail": "kit_eligibility_rejection_rate was 60 of 635 over 3 days for delivery_2131."
+      },
+      {
+        "source_id": "secondary-report_2177",
+        "detail": "kit_eligibility_rejection_rate was 30 of 325 over 3 days for delivery_2130."
+      },
+      {
+        "source_id": "secondary-report_2176",
+        "detail": "kit_eligibility_rejection_rate was 20 of 220 over 3 days for delivery_2129."
+      }
+    ],
+    "rationale": "Budget is allocated to scope_1202 using ad_01 with a confirmed cost per outcome of 6.30 USD and a secondary kit eligibility rejection rate of 9.09%, which successfully meets the required limit of <=12.0%. Scope_1201 and scope_1203 are marked as ineligible or have unconfirmed outcomes and zero max spend, restricting spending entirely to scope_1202. No unallocated budget remains from the total 120.0 USD available."
+  }
+}

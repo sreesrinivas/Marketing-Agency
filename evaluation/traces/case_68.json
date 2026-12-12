@@ -1,0 +1,309 @@
+{
+  "case_id": "case_68",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-27",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_20"
+      },
+      "summary": "Loaded brief for campaign_20",
+      "source_ids": [
+        "campaign_20"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_68"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_1092",
+        "scope_1093"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-09-27"
+      },
+      "summary": "Retrieved 0 active ad limits at cutoff",
+      "source_ids": []
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-09-27"
+      },
+      "summary": "Retrieved 3 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_1976",
+        "delivery_1974",
+        "delivery_1975"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_92",
+          "ad_93",
+          "ad_95"
+        ]
+      },
+      "summary": "Inspected 3 local image/video creatives",
+      "source_ids": [
+        "ad_92",
+        "ad_93",
+        "ad_95"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_1092"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "vlm_media_inspection",
+      "input_tokens": 1328,
+      "output_tokens": 200,
+      "estimated_cost_usd": 0.00016,
+      "latency_ms": 976.0
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "vlm_media_inspection",
+      "input_tokens": 1324,
+      "output_tokens": 181,
+      "estimated_cost_usd": 0.000154,
+      "latency_ms": 882.4
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "vlm_media_inspection",
+      "input_tokens": 1337,
+      "output_tokens": 368,
+      "estimated_cost_usd": 0.000211,
+      "latency_ms": 1370.8
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 3542,
+      "output_tokens": 465,
+      "estimated_cost_usd": 0.000405,
+      "latency_ms": 1860.7
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_68",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_1092"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_1093"
+        },
+        "spend_usd": 1043.38,
+        "qualifying_outcomes": 325,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.21,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 82,
+          "denominator": 1025
+        }
+      },
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_1092"
+        },
+        "spend_usd": 885.82,
+        "qualifying_outcomes": 195,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.54,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 26,
+          "denominator": 416
+        }
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_1092"
+        },
+        "spend_usd": 885.82,
+        "qualifying_outcomes": 143,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.19,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 60,
+          "denominator": 816
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_93",
+        "element": "cta",
+        "proposed_change": "Update CTA from 'See available sizes' to 'Get Directions' or incorporate promotional shopping bag branding inspired by the New Balance peer ad.",
+        "reference": "ad_95",
+        "reason": "The peer ad from New Balance (ad_95) successfully uses structured promotional messaging ('Up to 40% off select styles') and clear directional CTAs ('Get Directions') which can inspire higher engagement targets for future creative tests.",
+        "source_id": "ad_95"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_92",
+          "ad_93"
+        ],
+        "varied": [
+          "ad_copy",
+          "cta",
+          "media_path"
+        ],
+        "held_fixed": [
+          "platform",
+          "channel",
+          "device",
+          "os",
+          "language",
+          "age_band"
+        ],
+        "finding": null,
+        "decision_rule": "Select the variant with the lower cost per retained Air Monarch IV order while maintaining an eligible return rate <= 10.0%.",
+        "estimated_cost_usd": 125.0,
+        "available_for_test_usd": 0.0,
+        "fits_budget": false,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_68",
+        "detail": "Objective cost_per_outcome (retained_eligible_air_monarch_iv_order); budget $125; cutoff 2026-09-27; secondary eligible_air_monarch_iv_return_rate <= 10.0%."
+      },
+      {
+        "source_id": "scope_1092",
+        "detail": "Eligible placement in California (Facebook/facebook_feed, iOS). cap $125."
+      },
+      {
+        "source_id": "scope_1093",
+        "detail": "Ineligible placement in New York (Facebook/facebook_feed, Android). no cap."
+      },
+      {
+        "source_id": "delivery_1976",
+        "detail": "ad_93 ran in scope_1093 on 2026-08-19; spend $1043.38, 89751 impressions, 2179 clicks."
+      },
+      {
+        "source_id": "delivery_1974",
+        "detail": "ad_92 ran in scope_1092 on 2026-09-16; spend $885.82, 63440 impressions, 1235 clicks."
+      },
+      {
+        "source_id": "delivery_1975",
+        "detail": "ad_93 ran in scope_1092 on 2026-09-16; spend $885.82, 65515 impressions, 1821 clicks."
+      },
+      {
+        "source_id": "outcome-report_4152",
+        "detail": "Qualifying outcome retained_eligible_air_monarch_iv_order=325 for delivery_1976 (reported 2026-08-27)."
+      },
+      {
+        "source_id": "outcome-report_4148",
+        "detail": "Qualifying outcome retained_eligible_air_monarch_iv_order=195 for delivery_1974 (reported 2026-09-24)."
+      },
+      {
+        "source_id": "outcome-report_4150",
+        "detail": "Qualifying outcome retained_eligible_air_monarch_iv_order=143 for delivery_1975 (reported 2026-09-24)."
+      },
+      {
+        "source_id": "secondary-report_2043",
+        "detail": "eligible_air_monarch_iv_return_rate was 82 of 1025 over 7 days for delivery_1976."
+      },
+      {
+        "source_id": "secondary-report_2041",
+        "detail": "eligible_air_monarch_iv_return_rate was 26 of 416 over 7 days for delivery_1974."
+      },
+      {
+        "source_id": "secondary-report_2042",
+        "detail": "eligible_air_monarch_iv_return_rate was 60 of 816 over 7 days for delivery_1975."
+      }
+    ],
+    "rationale": "We fund the deterministic baseline allocation of $125.0 to scope_1092 using ad_92, which successfully meets performance criteria. Other scopes like scope_1093 are ineligible or unallocated based on current constraints. New Balance cannot be used directly for Nike campaign delivery but inspires engagement framing. Additional budget allocation or broader testing would require empirical evidence from future comparative tests meeting the 10.0% return rate limit."
+  }
+}

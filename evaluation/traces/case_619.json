@@ -1,0 +1,183 @@
+{
+  "case_id": "case_619",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-01",
+  "mode": "deterministic-offline",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_18"
+      },
+      "summary": "Loaded brief for campaign_18",
+      "source_ids": [
+        "campaign_18"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_619"
+      },
+      "summary": "Retrieved 1 scopes",
+      "source_ids": [
+        "scope_647"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-07-01"
+      },
+      "summary": "Retrieved 1 active ad limits at cutoff",
+      "source_ids": [
+        "ad-limit_127"
+      ]
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-07-01"
+      },
+      "summary": "Retrieved 2 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_1300",
+        "delivery_1301"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 2 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$80.0",
+      "source_ids": [
+        "scope_647"
+      ]
+    }
+  ],
+  "llm_calls": [],
+  "warnings": [
+    "LLM semantic pass failed, using deterministic fallback: LLM call failed after 4 attempts: Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+  ],
+  "plan": {
+    "case_id": "case_619",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_647"
+        },
+        "allocation_usd": 80.0
+      }
+    ],
+    "unallocated_budget_usd": 80.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_647"
+        },
+        "spend_usd": 106.89,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.89,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 9,
+          "denominator": 114
+        }
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_647"
+        },
+        "spend_usd": 106.89,
+        "qualifying_outcomes": 12,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.91,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.53,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 7,
+          "denominator": 93
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_619",
+        "detail": "Objective cost_per_outcome (fulfilled_eligible_first_grocery_order); budget $160; cutoff 2026-07-01; secondary substitution_rate <= 10.0%."
+      },
+      {
+        "source_id": "scope_647",
+        "detail": "Eligible placement in Atlanta (Instagram/instagram_reels, iOS). cap $160."
+      },
+      {
+        "source_id": "delivery_1300",
+        "detail": "ad_81 ran in scope_647 on 2026-06-20; spend $106.89, 9064 impressions, 213 clicks."
+      },
+      {
+        "source_id": "delivery_1301",
+        "detail": "ad_82 ran in scope_647 on 2026-06-20; spend $106.89, 10056 impressions, 232 clicks."
+      },
+      {
+        "source_id": "outcome-report_2736",
+        "detail": "Qualifying outcome fulfilled_eligible_first_grocery_order=12 for delivery_1301 (reported 2026-06-24)."
+      },
+      {
+        "source_id": "outcome-report_2737",
+        "detail": "Qualifying outcome fulfilled_eligible_first_grocery_order=None for delivery_1300 (reported 2026-06-28)."
+      },
+      {
+        "source_id": "secondary-report_1370",
+        "detail": "substitution_rate was 7 of 93 over 3 days for delivery_1301."
+      },
+      {
+        "source_id": "secondary-report_1369",
+        "detail": "substitution_rate was 9 of 114 over 3 days for delivery_1300."
+      },
+      {
+        "source_id": "ad-limit_127",
+        "detail": "ad_82 in scope_647: max_spend=$80.0, Current approved ceiling for this delivery line."
+      }
+    ],
+    "rationale": "Evaluated 2 ad-placement cohorts as of 2026-07-01: 2 passed substitution_rate <= 10.0%, 0 failed the secondary constraint, and 0 remain pending/unavailable. Allocated $80.0 to the strongest qualifying placements within caps and held $80.0 unallocated."
+  }
+}

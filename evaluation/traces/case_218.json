@@ -1,0 +1,243 @@
+{
+  "case_id": "case_218",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-05",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_18"
+      },
+      "summary": "Loaded brief for campaign_18",
+      "source_ids": [
+        "campaign_18"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_218"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_429",
+        "scope_430"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-07-05"
+      },
+      "summary": "Retrieved 0 active ad limits at cutoff",
+      "source_ids": []
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-07-05"
+      },
+      "summary": "Retrieved 3 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_969",
+        "delivery_967",
+        "delivery_968"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_81",
+          "ad_82"
+        ]
+      },
+      "summary": "Inspected 2 local image/video creatives",
+      "source_ids": [
+        "ad_81",
+        "ad_82"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_429"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 3616,
+      "output_tokens": 172,
+      "estimated_cost_usd": 0.000323,
+      "latency_ms": 1105.4
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_218",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_429"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_430"
+        },
+        "spend_usd": 863.92,
+        "qualifying_outcomes": 184,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.7,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 9.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 72,
+          "denominator": 800
+        }
+      },
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_429"
+        },
+        "spend_usd": 691.2,
+        "qualifying_outcomes": 136,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.08,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 73,
+          "denominator": 730
+        }
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_429"
+        },
+        "spend_usd": 691.2,
+        "qualifying_outcomes": 96,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.2,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 64,
+          "denominator": 800
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_218",
+        "detail": "Objective cost_per_outcome (fulfilled_eligible_first_grocery_order); budget $160; cutoff 2026-07-05; secondary substitution_rate <= 10.0%."
+      },
+      {
+        "source_id": "scope_429",
+        "detail": "Eligible placement in Atlanta (Instagram/instagram_reels, iOS). cap $160."
+      },
+      {
+        "source_id": "scope_430",
+        "detail": "Ineligible placement in Chicago (Instagram/instagram_reels, Android). no cap."
+      },
+      {
+        "source_id": "delivery_969",
+        "detail": "ad_81 ran in scope_430 on 2026-06-04; spend $863.92, 70475 impressions, 2872 clicks."
+      },
+      {
+        "source_id": "delivery_967",
+        "detail": "ad_81 ran in scope_429 on 2026-06-16; spend $691.2, 62768 impressions, 2149 clicks."
+      },
+      {
+        "source_id": "delivery_968",
+        "detail": "ad_82 ran in scope_429 on 2026-06-16; spend $691.2, 73534 impressions, 2440 clicks."
+      },
+      {
+        "source_id": "outcome-report_1985",
+        "detail": "Qualifying outcome fulfilled_eligible_first_grocery_order=184 for delivery_969 (reported 2026-06-08)."
+      },
+      {
+        "source_id": "outcome-report_1981",
+        "detail": "Qualifying outcome fulfilled_eligible_first_grocery_order=136 for delivery_967 (reported 2026-06-20)."
+      },
+      {
+        "source_id": "outcome-report_1983",
+        "detail": "Qualifying outcome fulfilled_eligible_first_grocery_order=96 for delivery_968 (reported 2026-06-20)."
+      },
+      {
+        "source_id": "secondary-report_1038",
+        "detail": "substitution_rate was 72 of 800 over 3 days for delivery_969."
+      },
+      {
+        "source_id": "secondary-report_1036",
+        "detail": "substitution_rate was 73 of 730 over 3 days for delivery_967."
+      },
+      {
+        "source_id": "secondary-report_1037",
+        "detail": "substitution_rate was 64 of 800 over 3 days for delivery_968."
+      }
+    ],
+    "rationale": "Ad 81 in scope_429 is funded for the $160 budget because it meets the substitution rate limit of 10.0% (at exactly 10.0%) and achieved a lower cost per outcome ($5.08) than Ad 82 ($7.20). No ad limits or compliance rules were violated by any candidate. Unallocated budget is $0.00 as the full $160 is allocated to Ad 81."
+  }
+}

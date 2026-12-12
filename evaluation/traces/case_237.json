@@ -1,0 +1,285 @@
+{
+  "case_id": "case_237",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-11",
+  "mode": "deterministic-offline",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_04"
+      },
+      "summary": "Loaded brief for campaign_04",
+      "source_ids": [
+        "campaign_04"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_237"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_1181",
+        "scope_1182"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-12-11"
+      },
+      "summary": "Retrieved 2 active ad limits at cutoff",
+      "source_ids": [
+        "ad-limit_677",
+        "ad-limit_674"
+      ]
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-12-11"
+      },
+      "summary": "Retrieved 3 deliveries, 0 A/B rows, 7 video segments",
+      "source_ids": [
+        "delivery_2102",
+        "delivery_2100",
+        "delivery_2101"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_18",
+          "ad_21"
+        ]
+      },
+      "summary": "Inspected 2 local image/video creatives",
+      "source_ids": [
+        "ad_18",
+        "ad_21"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_1181"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "vlm_media_inspection",
+      "input_tokens": 4667,
+      "output_tokens": 483,
+      "estimated_cost_usd": 0.000495,
+      "latency_ms": 2479.6
+    }
+  ],
+  "warnings": [
+    "Media inspection fallback for ad_23: LLM call failed after 4 attempts: Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede",
+    "LLM semantic pass failed, using deterministic fallback: LLM call failed after 4 attempts: Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+  ],
+  "plan": {
+    "case_id": "case_237",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_1181"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_18",
+        "scope": {
+          "scope_id": "scope_1182"
+        },
+        "spend_usd": 612.72,
+        "qualifying_outcomes": 144,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.25,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 48,
+          "denominator": 816
+        }
+      },
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_1181"
+        },
+        "spend_usd": 554.64,
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.14,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 5.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 360
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_1181"
+        },
+        "spend_usd": 554.64,
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.14,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 4.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 264
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_237",
+        "detail": "Objective cost_per_outcome (confirmed_eligible_gift_claim); budget $135; cutoff 2026-12-11; secondary rejected_eligible_area_claim_rate <= 8.0%."
+      },
+      {
+        "source_id": "scope_1181",
+        "detail": "Eligible placement in Greater London (Instagram/instagram_reels, iOS). cap $135."
+      },
+      {
+        "source_id": "scope_1182",
+        "detail": "Ineligible placement in West Midlands (Instagram/instagram_reels, Android). no cap."
+      },
+      {
+        "source_id": "delivery_2102",
+        "detail": "ad_18 ran in scope_1182 on 2026-11-15; spend $612.72, 51886 impressions, 2514 clicks."
+      },
+      {
+        "source_id": "delivery_2100",
+        "detail": "ad_21 ran in scope_1181 on 2026-11-29; spend $554.64, 49139 impressions, 1085 clicks."
+      },
+      {
+        "source_id": "delivery_2101",
+        "detail": "ad_23 ran in scope_1181 on 2026-11-29; spend $554.64, 65256 impressions, 1820 clicks."
+      },
+      {
+        "source_id": "outcome-report_4416",
+        "detail": "Qualifying outcome confirmed_eligible_gift_claim=144 for delivery_2102 (reported 2026-11-18)."
+      },
+      {
+        "source_id": "outcome-report_4412",
+        "detail": "Qualifying outcome confirmed_eligible_gift_claim=108 for delivery_2100 (reported 2026-12-02)."
+      },
+      {
+        "source_id": "outcome-report_4414",
+        "detail": "Qualifying outcome confirmed_eligible_gift_claim=108 for delivery_2101 (reported 2026-12-02)."
+      },
+      {
+        "source_id": "secondary-report_2151",
+        "detail": "rejected_eligible_area_claim_rate was 48 of 816 over 3 days for delivery_2102."
+      },
+      {
+        "source_id": "secondary-report_2150",
+        "detail": "rejected_eligible_area_claim_rate was 12 of 264 over 3 days for delivery_2101."
+      },
+      {
+        "source_id": "secondary-report_2149",
+        "detail": "rejected_eligible_area_claim_rate was 18 of 360 over 3 days for delivery_2100."
+      },
+      {
+        "source_id": "ad-limit_677",
+        "detail": "ad_21 in scope_1181: max_spend=$135.0, Cross-check this unit against the same placement sign-off. Use the silent graphic cut. During the first second, show the gift promise and the Cadbury Secret Santa search line. A live performer opening is outside this booking."
+      },
+      {
+        "source_id": "ad-limit_674",
+        "detail": "ad_23 in scope_1181: max_spend=$135.0, Use the silent graphic cut. During the first second, show the gift promise and the Cadbury Secret Santa search line. A live performer opening is outside this booking."
+      },
+      {
+        "source_id": "video-segment_452",
+        "detail": "delivery_2100 segment 0-1500ms: 13986->11730 playbacks, 68 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_453",
+        "detail": "delivery_2100 segment 1500-3300ms: 11730->10744 playbacks, 91 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_454",
+        "detail": "delivery_2100 segment 3300-4800ms: 10744->9897 playbacks, 153 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_476",
+        "detail": "delivery_2100 segment 4800-6059ms: 9897->9180 playbacks, 54 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_455",
+        "detail": "delivery_2101 segment 0-1200ms: 9186->7936 playbacks, 118 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_456",
+        "detail": "delivery_2101 segment 1200-4000ms: 7936->7103 playbacks, 78 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_477",
+        "detail": "delivery_2101 segment 4000-10005ms: 7103->4271 playbacks, 304 CTA clicks."
+      }
+    ],
+    "rationale": "Evaluated 3 ad-placement cohorts as of 2026-12-11: 3 passed rejected_eligible_area_claim_rate <= 8.0%, 0 failed the secondary constraint, and 0 remain pending/unavailable. Allocated $135.0 to the strongest qualifying placements within caps and held $0.0 unallocated."
+  }
+}

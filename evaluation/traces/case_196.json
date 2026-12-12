@@ -1,0 +1,285 @@
+{
+  "case_id": "case_196",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-04",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_18"
+      },
+      "summary": "Loaded brief for campaign_18",
+      "source_ids": [
+        "campaign_18"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_196"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_198",
+        "scope_199"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-07-04"
+      },
+      "summary": "Retrieved 0 active ad limits at cutoff",
+      "source_ids": []
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-07-04"
+      },
+      "summary": "Retrieved 3 deliveries, 2 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_631",
+        "delivery_632",
+        "delivery_633"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_82"
+        ]
+      },
+      "summary": "Inspected 1 local image/video creatives",
+      "source_ids": [
+        "ad_82"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_198"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "vlm_media_inspection",
+      "input_tokens": 5636,
+      "output_tokens": 510,
+      "estimated_cost_usd": 0.000576,
+      "latency_ms": 14136.1
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 3507,
+      "output_tokens": 401,
+      "estimated_cost_usd": 0.000383,
+      "latency_ms": 1849.8
+    }
+  ],
+  "warnings": [
+    "Media inspection fallback for ad_170: LLM call failed after 4 attempts: Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede",
+    "Media inspection fallback for ad_81: LLM call failed after 4 attempts: Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+  ],
+  "plan": {
+    "case_id": "case_196",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_170",
+        "scope": {
+          "scope_id": "scope_198"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_198"
+        },
+        "spend_usd": 673.5,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.63,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 8.85,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 60,
+          "denominator": 678
+        }
+      },
+      {
+        "ad_variant_id": "ad_170",
+        "scope": {
+          "scope_id": "scope_198"
+        },
+        "spend_usd": 673.5,
+        "qualifying_outcomes": 132,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 9.09,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 48,
+          "denominator": 528
+        }
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_199"
+        },
+        "spend_usd": 572.52,
+        "qualifying_outcomes": 162,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.53,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 9.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 66,
+          "denominator": 720
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_196",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Added an opening line to the existing ad copy (\"Check grocery delivery for your ZIP code before building a basket.\")"
+        ],
+        "held_fixed": [
+          "Audience eligibility",
+          "Platform and placement",
+          "Delivery dates",
+          "Media asset",
+          "Offer",
+          "Original body copy",
+          "CTA label",
+          "Total arm spend"
+        ],
+        "finding": "Arm B (ad_170) achieved 132 qualifying outcomes at a cost per outcome of $5.10 with a substitution rate of 9.09%, outperforming Arm A (ad_81) which achieved 78 qualifying outcomes at $8.63 with an 8.85% substitution rate.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_196",
+        "detail": "Objective cost_per_outcome (fulfilled_eligible_first_grocery_order); budget $160; cutoff 2026-07-04; secondary substitution_rate <= 10.0%."
+      },
+      {
+        "source_id": "scope_198",
+        "detail": "Eligible placement in Atlanta (Instagram/instagram_feed, iOS). cap $160."
+      },
+      {
+        "source_id": "scope_199",
+        "detail": "Ineligible placement in Chicago (Instagram/instagram_feed, Android). no cap."
+      },
+      {
+        "source_id": "delivery_631",
+        "detail": "ad_81 ran in scope_198 on 2026-06-19; spend $673.5, 45088 impressions, 1713 clicks."
+      },
+      {
+        "source_id": "delivery_632",
+        "detail": "ad_170 ran in scope_198 on 2026-06-19; spend $673.5, 45088 impressions, 1769 clicks."
+      },
+      {
+        "source_id": "delivery_633",
+        "detail": "ad_82 ran in scope_199 on 2026-06-19; spend $572.52, 43495 impressions, 1961 clicks."
+      },
+      {
+        "source_id": "outcome-report_1318",
+        "detail": "Qualifying outcome fulfilled_eligible_first_grocery_order=78 for delivery_631 (reported 2026-06-23)."
+      },
+      {
+        "source_id": "outcome-report_1320",
+        "detail": "Qualifying outcome fulfilled_eligible_first_grocery_order=132 for delivery_632 (reported 2026-06-23)."
+      },
+      {
+        "source_id": "outcome-report_1322",
+        "detail": "Qualifying outcome fulfilled_eligible_first_grocery_order=162 for delivery_633 (reported 2026-06-23)."
+      },
+      {
+        "source_id": "secondary-report_724",
+        "detail": "substitution_rate was 60 of 678 over 3 days for delivery_631."
+      },
+      {
+        "source_id": "secondary-report_725",
+        "detail": "substitution_rate was 48 of 528 over 3 days for delivery_632."
+      },
+      {
+        "source_id": "secondary-report_726",
+        "detail": "substitution_rate was 66 of 720 over 3 days for delivery_633."
+      },
+      {
+        "source_id": "ab-test_196",
+        "detail": "Completed A/B comparison reported 2026-06-28: This is the Amazon control in Atlanta. The caption opens with “Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP…” The button reads “Shop Now”. Arm B contains the change. Added an opening line to the existing ad copy."
+      }
+    ],
+    "rationale": "The team successfully completed an A/B test in Atlanta comparing the baseline ad (ad_81) against the creative edit version (ad_170). Because ad_170 demonstrated a superior cost per outcome ($5.10 versus $8.63) while safely maintaining a substitution rate below the 10.0% limit (9.09%), the deterministic baseline allocation correctly directs the $160.00 budget to scope_198 using ad_170. No unallocated budget remains, and no additional creative edits or tests are proposed since the optimal variant is already funded."
+  }
+}

@@ -1,0 +1,269 @@
+{
+  "case_id": "case_109",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-07",
+  "mode": "deterministic-offline",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_13"
+      },
+      "summary": "Loaded brief for campaign_13",
+      "source_ids": [
+        "campaign_13"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_109"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_366",
+        "scope_367"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-04-07"
+      },
+      "summary": "Retrieved 1 active ad limits at cutoff",
+      "source_ids": [
+        "ad-limit_79"
+      ]
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-04-07"
+      },
+      "summary": "Retrieved 3 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_873",
+        "delivery_871",
+        "delivery_872"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": []
+      },
+      "summary": "Inspected 0 local image/video creatives",
+      "source_ids": []
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$68.0",
+      "source_ids": [
+        "scope_366"
+      ]
+    }
+  ],
+  "llm_calls": [],
+  "warnings": [
+    "LLM semantic pass failed, using deterministic fallback: LLM call failed after 4 attempts: Gemini HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+  ],
+  "plan": {
+    "case_id": "case_109",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_366"
+        },
+        "allocation_usd": 67.0
+      }
+    ],
+    "unallocated_budget_usd": 68.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_367"
+        },
+        "spend_usd": 135.76,
+        "qualifying_outcomes": 8,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 16.97,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 8.77,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 228
+        }
+      },
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_366"
+        },
+        "spend_usd": 271.52,
+        "qualifying_outcomes": 0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 10.32,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 39,
+          "denominator": 378
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_366"
+        },
+        "spend_usd": 322.44,
+        "qualifying_outcomes": 44,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.33,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 10.11,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 356
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_61",
+        "element": "primary copy",
+        "proposed_change": "Test a clearer qualifying-action instruction in the opening copy while holding audience, placement, and CTA fixed.",
+        "reference": null,
+        "reason": "Isolates copy clarity impact on qualifying outcomes without confounding placement changes.",
+        "source_id": "ad_61"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Control (current rollout creative)",
+          "Treatment (proposed single-element edit)"
+        ],
+        "varied": [
+          "Single isolated creative element"
+        ],
+        "held_fixed": [
+          "Eligible audience",
+          "Placement",
+          "Offer",
+          "CTA",
+          "Arm spend"
+        ],
+        "finding": null,
+        "decision_rule": "Switch only if cost_per_outcome improves and two_channel_publication_failure_rate stays <= 12.0% after both arms settle.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_109",
+        "detail": "Objective cost_per_outcome (first_confirmed_two_channel_cross_post); budget $135; cutoff 2026-04-07; secondary two_channel_publication_failure_rate <= 12.0%."
+      },
+      {
+        "source_id": "scope_366",
+        "detail": "Eligible placement in US Eastern (Fanout/publishing_checklist, web). no cap."
+      },
+      {
+        "source_id": "scope_367",
+        "detail": "Ineligible placement in US Pacific (Fanout/publishing_checklist, web). no cap."
+      },
+      {
+        "source_id": "delivery_873",
+        "detail": "ad_58 ran in scope_367 on 2026-03-15; spend $135.76, 24959 impressions, 872 clicks."
+      },
+      {
+        "source_id": "delivery_871",
+        "detail": "ad_58 ran in scope_366 on 2026-03-24; spend $271.52, 30946 impressions, 634 clicks."
+      },
+      {
+        "source_id": "delivery_872",
+        "detail": "ad_61 ran in scope_366 on 2026-03-24; spend $322.44, 38868 impressions, 1274 clicks."
+      },
+      {
+        "source_id": "outcome-report_1764",
+        "detail": "Qualifying outcome first_confirmed_two_channel_cross_post=8 for delivery_873 (reported 2026-03-21)."
+      },
+      {
+        "source_id": "outcome-report_1760",
+        "detail": "Qualifying outcome first_confirmed_two_channel_cross_post=44 for delivery_872 (reported 2026-03-30)."
+      },
+      {
+        "source_id": "outcome-report_1762",
+        "detail": "Qualifying outcome first_confirmed_two_channel_cross_post=0 for delivery_871 (reported 2026-04-06)."
+      },
+      {
+        "source_id": "secondary-report_942",
+        "detail": "two_channel_publication_failure_rate was 20 of 228 over 3 days for delivery_873."
+      },
+      {
+        "source_id": "secondary-report_940",
+        "detail": "two_channel_publication_failure_rate was 39 of 378 over 3 days for delivery_871."
+      },
+      {
+        "source_id": "secondary-report_941",
+        "detail": "two_channel_publication_failure_rate was 36 of 356 over 3 days for delivery_872."
+      },
+      {
+        "source_id": "ad-limit_79",
+        "detail": "ad_61 in scope_366: max_spend=$67.0, Current approved ceiling for this delivery line."
+      }
+    ],
+    "rationale": "Evaluated 3 ad-placement cohorts as of 2026-04-07: 3 passed two_channel_publication_failure_rate <= 12.0%, 0 failed the secondary constraint, and 0 remain pending/unavailable. Allocated $67.0 to the strongest qualifying placements within caps and held $68.0 unallocated."
+  }
+}

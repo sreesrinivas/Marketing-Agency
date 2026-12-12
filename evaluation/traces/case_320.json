@@ -1,0 +1,289 @@
+{
+  "case_id": "case_320",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-14",
+  "mode": "deterministic-offline",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_25"
+      },
+      "summary": "Loaded brief for campaign_25",
+      "source_ids": [
+        "campaign_25"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_320"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_1407",
+        "scope_1408"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-07-14"
+      },
+      "summary": "Retrieved 2 active ad limits at cutoff",
+      "source_ids": [
+        "ad-limit_539",
+        "ad-limit_538"
+      ]
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-07-14"
+      },
+      "summary": "Retrieved 3 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_2410",
+        "delivery_2411",
+        "delivery_2412"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_117",
+          "ad_121"
+        ]
+      },
+      "summary": "Inspected 2 local image/video creatives",
+      "source_ids": [
+        "ad_117",
+        "ad_121"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 2
+      },
+      "summary": "Validated 2 allocations, unallocated=$10.0",
+      "source_ids": [
+        "scope_1407",
+        "scope_1408"
+      ]
+    }
+  ],
+  "llm_calls": [],
+  "warnings": [
+    "Media inspection fallback for ad_118: LLM call failed after 4 attempts: Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede",
+    "LLM semantic pass failed, using deterministic fallback: LLM call failed after 4 attempts: Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+  ],
+  "plan": {
+    "case_id": "case_320",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_1407"
+        },
+        "allocation_usd": 55.0
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_1408"
+        },
+        "allocation_usd": 85.0
+      }
+    ],
+    "unallocated_budget_usd": 10.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_1407"
+        },
+        "spend_usd": 349.35,
+        "qualifying_outcomes": 110,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.18,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 6.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 10,
+          "denominator": 155
+        }
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_1408"
+        },
+        "spend_usd": 349.35,
+        "qualifying_outcomes": 75,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.66,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 15,
+          "denominator": 225
+        }
+      },
+      {
+        "ad_variant_id": "ad_121",
+        "scope": {
+          "scope_id": "scope_1407"
+        },
+        "spend_usd": 349.35,
+        "qualifying_outcomes": 150,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.33,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 14.94,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": false,
+          "numerator": 65,
+          "denominator": 435
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_117",
+        "element": "primary copy",
+        "proposed_change": "Test a clearer qualifying-action instruction in the opening copy while holding audience, placement, and CTA fixed.",
+        "reference": null,
+        "reason": "Isolates copy clarity impact on qualifying outcomes without confounding placement changes.",
+        "source_id": "ad_117"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Control (current rollout creative)",
+          "Treatment (proposed single-element edit)"
+        ],
+        "varied": [
+          "Single isolated creative element"
+        ],
+        "held_fixed": [
+          "Eligible audience",
+          "Placement",
+          "Offer",
+          "CTA",
+          "Arm spend"
+        ],
+        "finding": null,
+        "decision_rule": "Switch only if cost_per_outcome improves and eligible_soundgear_clips_return_rate stays <= 10.0% after both arms settle.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_320",
+        "detail": "Objective cost_per_outcome (retained_eligible_soundgear_clips_order); budget $150; cutoff 2026-07-14; secondary eligible_soundgear_clips_return_rate <= 10.0%."
+      },
+      {
+        "source_id": "scope_1407",
+        "detail": "Eligible placement in California (Instagram/instagram_feed, iOS). no cap."
+      },
+      {
+        "source_id": "scope_1408",
+        "detail": "Eligible placement in Florida (Instagram/instagram_feed, Android). cap $130."
+      },
+      {
+        "source_id": "delivery_2410",
+        "detail": "ad_117 ran in scope_1407 on 2026-07-03; spend $349.35, 23572 impressions, 840 clicks."
+      },
+      {
+        "source_id": "delivery_2411",
+        "detail": "ad_118 ran in scope_1408 on 2026-07-03; spend $349.35, 20822 impressions, 1105 clicks."
+      },
+      {
+        "source_id": "delivery_2412",
+        "detail": "ad_121 ran in scope_1407 on 2026-07-03; spend $349.35, 22874 impressions, 1349 clicks."
+      },
+      {
+        "source_id": "outcome-report_5056",
+        "detail": "Qualifying outcome retained_eligible_soundgear_clips_order=110 for delivery_2410 (reported 2026-07-10)."
+      },
+      {
+        "source_id": "outcome-report_5058",
+        "detail": "Qualifying outcome retained_eligible_soundgear_clips_order=75 for delivery_2411 (reported 2026-07-10)."
+      },
+      {
+        "source_id": "outcome-report_5060",
+        "detail": "Qualifying outcome retained_eligible_soundgear_clips_order=150 for delivery_2412 (reported 2026-07-10)."
+      },
+      {
+        "source_id": "secondary-report_2421",
+        "detail": "eligible_soundgear_clips_return_rate was 10 of 155 over 7 days for delivery_2410."
+      },
+      {
+        "source_id": "secondary-report_2423",
+        "detail": "eligible_soundgear_clips_return_rate was 65 of 435 over 7 days for delivery_2412."
+      },
+      {
+        "source_id": "secondary-report_2422",
+        "detail": "eligible_soundgear_clips_return_rate was 15 of 225 over 7 days for delivery_2411."
+      },
+      {
+        "source_id": "ad-limit_539",
+        "detail": "ad_118 in scope_1408: max_spend=$85.0, Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "ad-limit_538",
+        "detail": "ad_117 in scope_1407: max_spend=$55.0, Current signed spend clearance for this placement."
+      }
+    ],
+    "rationale": "Evaluated 3 ad-placement cohorts as of 2026-07-14: 2 passed eligible_soundgear_clips_return_rate <= 10.0%, 1 failed the secondary constraint, and 0 remain pending/unavailable. Allocated $140.0 to the strongest qualifying placements within caps and held $10.0 unallocated."
+  }
+}

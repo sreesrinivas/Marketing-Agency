@@ -1,0 +1,269 @@
+{
+  "case_id": "case_521",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-26",
+  "mode": "deterministic-offline",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_17"
+      },
+      "summary": "Loaded brief for campaign_17",
+      "source_ids": [
+        "campaign_17"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_521"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_598",
+        "scope_599"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-04-26"
+      },
+      "summary": "Retrieved 0 active ad limits at cutoff",
+      "source_ids": []
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-04-26"
+      },
+      "summary": "Retrieved 3 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_1226",
+        "delivery_1224",
+        "delivery_1225"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_75",
+          "ad_76"
+        ]
+      },
+      "summary": "Inspected 2 local image/video creatives",
+      "source_ids": [
+        "ad_75",
+        "ad_76"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_598"
+      ]
+    }
+  ],
+  "llm_calls": [],
+  "warnings": [
+    "LLM semantic pass failed, using deterministic fallback: LLM call failed after 4 attempts: Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+  ],
+  "plan": {
+    "case_id": "case_521",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_598"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_599"
+        },
+        "spend_usd": 605.15,
+        "qualifying_outcomes": 140,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.32,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 17.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true,
+          "numerator": 85,
+          "denominator": 500
+        }
+      },
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_598"
+        },
+        "spend_usd": 484.15,
+        "qualifying_outcomes": 110,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 18.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true,
+          "numerator": 90,
+          "denominator": 500
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_598"
+        },
+        "spend_usd": 484.15,
+        "qualifying_outcomes": 85,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.7,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 16.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true,
+          "numerator": 68,
+          "denominator": 425
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_75",
+        "element": "primary copy",
+        "proposed_change": "Test a clearer qualifying-action instruction in the opening copy while holding audience, placement, and CTA fixed.",
+        "reference": null,
+        "reason": "Isolates copy clarity impact on qualifying outcomes without confounding placement changes.",
+        "source_id": "ad_75"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Control (current rollout creative)",
+          "Treatment (proposed single-element edit)"
+        ],
+        "varied": [
+          "Single isolated creative element"
+        ],
+        "held_fixed": [
+          "Eligible audience",
+          "Placement",
+          "Offer",
+          "CTA",
+          "Arm spend"
+        ],
+        "finding": null,
+        "decision_rule": "Switch only if cost_per_outcome improves and dealer_no_show_rate stays <= 18.0% after both arms settle.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_521",
+        "detail": "Objective cost_per_outcome (attended_eligible_kangoo_e_tech_test_drive); budget $155; cutoff 2026-04-26; secondary dealer_no_show_rate <= 18.0%."
+      },
+      {
+        "source_id": "scope_598",
+        "detail": "Eligible placement in Greater London (Google Ads/google_display, iOS). cap $155."
+      },
+      {
+        "source_id": "scope_599",
+        "detail": "Ineligible placement in West Midlands (Google Ads/google_display, Android). no cap."
+      },
+      {
+        "source_id": "delivery_1226",
+        "detail": "ad_75 ran in scope_599 on 2026-03-24; spend $605.15, 66419 impressions, 1836 clicks."
+      },
+      {
+        "source_id": "delivery_1224",
+        "detail": "ad_75 ran in scope_598 on 2026-04-05; spend $484.15, 47252 impressions, 1778 clicks."
+      },
+      {
+        "source_id": "delivery_1225",
+        "detail": "ad_76 ran in scope_598 on 2026-04-05; spend $484.15, 63376 impressions, 1671 clicks."
+      },
+      {
+        "source_id": "outcome-report_2566",
+        "detail": "Qualifying outcome attended_eligible_kangoo_e_tech_test_drive=140 for delivery_1226 (reported 2026-03-30)."
+      },
+      {
+        "source_id": "outcome-report_2562",
+        "detail": "Qualifying outcome attended_eligible_kangoo_e_tech_test_drive=110 for delivery_1224 (reported 2026-04-11)."
+      },
+      {
+        "source_id": "outcome-report_2564",
+        "detail": "Qualifying outcome attended_eligible_kangoo_e_tech_test_drive=85 for delivery_1225 (reported 2026-04-11)."
+      },
+      {
+        "source_id": "secondary-report_1295",
+        "detail": "dealer_no_show_rate was 85 of 500 over 3 days for delivery_1226."
+      },
+      {
+        "source_id": "secondary-report_1293",
+        "detail": "dealer_no_show_rate was 90 of 500 over 3 days for delivery_1224."
+      },
+      {
+        "source_id": "secondary-report_1294",
+        "detail": "dealer_no_show_rate was 68 of 425 over 3 days for delivery_1225."
+      }
+    ],
+    "rationale": "Evaluated 3 ad-placement cohorts as of 2026-04-26: 3 passed dealer_no_show_rate <= 18.0%, 0 failed the secondary constraint, and 0 remain pending/unavailable. Allocated $155.0 to the strongest qualifying placements within caps and held $0.0 unallocated."
+  }
+}

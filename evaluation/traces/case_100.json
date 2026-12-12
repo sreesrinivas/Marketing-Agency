@@ -1,0 +1,305 @@
+{
+  "case_id": "case_100",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-05",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_27"
+      },
+      "summary": "Loaded brief for campaign_27",
+      "source_ids": [
+        "campaign_27"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_100"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_1383",
+        "scope_1384"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-05-05"
+      },
+      "summary": "Retrieved 2 active ad limits at cutoff",
+      "source_ids": [
+        "ad-limit_495",
+        "ad-limit_494"
+      ]
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-05-05"
+      },
+      "summary": "Retrieved 3 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_2378",
+        "delivery_2379",
+        "delivery_2380"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_127",
+          "ad_128",
+          "ad_129"
+        ]
+      },
+      "summary": "Inspected 3 local image/video creatives",
+      "source_ids": [
+        "ad_127",
+        "ad_128",
+        "ad_129"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 2
+      },
+      "summary": "Validated 2 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_1383",
+        "scope_1384"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "vlm_media_inspection",
+      "input_tokens": 5642,
+      "output_tokens": 570,
+      "estimated_cost_usd": 0.000594,
+      "latency_ms": 2623.5
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 4615,
+      "output_tokens": 524,
+      "estimated_cost_usd": 0.000503,
+      "latency_ms": 1836.0
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_100",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_1383"
+        },
+        "allocation_usd": 95.0
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_1384"
+        },
+        "allocation_usd": 65.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_1383"
+        },
+        "spend_usd": 661.71,
+        "qualifying_outcomes": 140,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.73,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.98,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 65,
+          "denominator": 815
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_1384"
+        },
+        "spend_usd": 661.71,
+        "qualifying_outcomes": 91,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.27,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.62,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 64,
+          "denominator": 840
+        }
+      },
+      {
+        "ad_variant_id": "ad_129",
+        "scope": {
+          "scope_id": "scope_1383"
+        },
+        "spend_usd": 661.71,
+        "qualifying_outcomes": 196,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.38,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 15.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": false,
+          "numerator": 78,
+          "denominator": 507
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": null,
+        "element": "Product shot focus",
+        "proposed_change": "Isolate the first-flavor shot to test if it improves qualified orders.",
+        "reference": "Draft creative question: 'could an isolated first-flavor shot improve qualified orders?'",
+        "reason": "Addresses the draft creative question awaiting approval to test isolated first-flavor presentation.",
+        "source_id": "case_100"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_127",
+          "ad_128"
+        ],
+        "varied": [
+          "creative asset length and framing"
+        ],
+        "held_fixed": [
+          "brand",
+          "call to action",
+          "target audience age band"
+        ],
+        "finding": null,
+        "decision_rule": "Select the creative variant that achieves a lower cost_per_outcome while maintaining a featured_bar_substitution_rate <= 10.0% by the decision deadline.",
+        "estimated_cost_usd": 160.0,
+        "available_for_test_usd": 0.0,
+        "fits_budget": false,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_100",
+        "detail": "Objective cost_per_outcome (retained_order_with_featured_creme_bar); budget $160; cutoff 2026-05-05; secondary featured_bar_substitution_rate <= 10.0%."
+      },
+      {
+        "source_id": "scope_1383",
+        "detail": "Eligible placement in Northeast (Facebook/facebook_feed, iOS). cap $160."
+      },
+      {
+        "source_id": "scope_1384",
+        "detail": "Eligible placement in Midwest (Facebook/facebook_feed, Android). cap $160."
+      },
+      {
+        "source_id": "delivery_2378",
+        "detail": "ad_127 ran in scope_1383 on 2026-04-24; spend $661.71, 38057 impressions, 2068 clicks."
+      },
+      {
+        "source_id": "delivery_2379",
+        "detail": "ad_128 ran in scope_1384 on 2026-04-24; spend $661.71, 52254 impressions, 2422 clicks."
+      },
+      {
+        "source_id": "delivery_2380",
+        "detail": "ad_129 ran in scope_1383 on 2026-04-24; spend $661.71, 47478 impressions, 1532 clicks."
+      },
+      {
+        "source_id": "outcome-report_4992",
+        "detail": "Qualifying outcome retained_order_with_featured_creme_bar=140 for delivery_2378 (reported 2026-04-29)."
+      },
+      {
+        "source_id": "outcome-report_4994",
+        "detail": "Qualifying outcome retained_order_with_featured_creme_bar=91 for delivery_2379 (reported 2026-04-29)."
+      },
+      {
+        "source_id": "outcome-report_4996",
+        "detail": "Qualifying outcome retained_order_with_featured_creme_bar=196 for delivery_2380 (reported 2026-04-29)."
+      },
+      {
+        "source_id": "secondary-report_2390",
+        "detail": "featured_bar_substitution_rate was 64 of 840 over 3 days for delivery_2379."
+      },
+      {
+        "source_id": "secondary-report_2389",
+        "detail": "featured_bar_substitution_rate was 65 of 815 over 3 days for delivery_2378."
+      },
+      {
+        "source_id": "secondary-report_2391",
+        "detail": "featured_bar_substitution_rate was 78 of 507 over 3 days for delivery_2380."
+      },
+      {
+        "source_id": "ad-limit_495",
+        "detail": "ad_128 in scope_1384: max_spend=$90.0, Current signed spend clearance for this placement."
+      },
+      {
+        "source_id": "ad-limit_494",
+        "detail": "ad_127 in scope_1383: max_spend=$95.0, Current signed spend clearance for this placement."
+      }
+    ],
+    "rationale": "We allocate the $160 budget across approved scopes according to the deterministic baseline allocation ($95 for ad_127 in scope_1383 and $65 for ad_128 in scope_1384). Ad_129 is blocked because its featured bar substitution rate of 15.38% exceeds the 10.0% limit. The proposed creative test comparing isolated first-flavor shots is currently awaiting approval and should not alter today's spend allocation. Future allocation adjustments will depend on completed test results meeting both primary and secondary constraints."
+  }
+}

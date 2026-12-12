@@ -1,0 +1,193 @@
+{
+  "case_id": "case_544",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-15",
+  "mode": "deterministic-offline",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_25"
+      },
+      "summary": "Loaded brief for campaign_25",
+      "source_ids": [
+        "campaign_25"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_544"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_1006",
+        "scope_1007"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-07-15"
+      },
+      "summary": "Retrieved 2 active ad limits at cutoff",
+      "source_ids": [
+        "ad-limit_421",
+        "ad-limit_419"
+      ]
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-07-15"
+      },
+      "summary": "Retrieved 2 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_1847",
+        "delivery_1848"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 2 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_1006"
+      ]
+    }
+  ],
+  "llm_calls": [],
+  "warnings": [
+    "LLM semantic pass failed, using deterministic fallback: LLM call failed after 4 attempts: Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+  ],
+  "plan": {
+    "case_id": "case_544",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_1006"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_1006"
+        },
+        "spend_usd": 689.5,
+        "qualifying_outcomes": 147,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.69,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 486
+        }
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_1007"
+        },
+        "spend_usd": 689.5,
+        "qualifying_outcomes": 105,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.57,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 4.76,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 14,
+          "denominator": 294
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_544",
+        "detail": "Objective cost_per_outcome (retained_eligible_soundgear_clips_order); budget $150; cutoff 2026-07-15; secondary eligible_soundgear_clips_return_rate <= 10.0%."
+      },
+      {
+        "source_id": "scope_1006",
+        "detail": "Eligible placement in California (Instagram/instagram_reels, iOS). no cap."
+      },
+      {
+        "source_id": "scope_1007",
+        "detail": "Eligible placement in Florida (Instagram/instagram_reels, Android). no cap."
+      },
+      {
+        "source_id": "delivery_1847",
+        "detail": "ad_117 ran in scope_1006 on 2026-06-27; spend $689.5, 65457 impressions, 1223 clicks."
+      },
+      {
+        "source_id": "delivery_1848",
+        "detail": "ad_118 ran in scope_1007 on 2026-06-27; spend $689.5, 51449 impressions, 862 clicks."
+      },
+      {
+        "source_id": "outcome-report_3882",
+        "detail": "Qualifying outcome retained_eligible_soundgear_clips_order=147 for delivery_1847 (reported 2026-07-04)."
+      },
+      {
+        "source_id": "outcome-report_3884",
+        "detail": "Qualifying outcome retained_eligible_soundgear_clips_order=105 for delivery_1848 (reported 2026-07-04)."
+      },
+      {
+        "source_id": "secondary-report_1916",
+        "detail": "eligible_soundgear_clips_return_rate was 36 of 486 over 7 days for delivery_1847."
+      },
+      {
+        "source_id": "secondary-report_1917",
+        "detail": "eligible_soundgear_clips_return_rate was 14 of 294 over 7 days for delivery_1848."
+      },
+      {
+        "source_id": "ad-limit_421",
+        "detail": "ad_118 in scope_1007: max_spend=$75.0, Approved local backup capacity."
+      },
+      {
+        "source_id": "ad-limit_419",
+        "detail": "ad_117 in scope_1006: max_spend=$150.0, Updated operations approval for Soundgear Clips stock in the eligible delivery zone. Availability is local and cannot be transferred."
+      }
+    ],
+    "rationale": "Evaluated 2 ad-placement cohorts as of 2026-07-15: 2 passed eligible_soundgear_clips_return_rate <= 10.0%, 0 failed the secondary constraint, and 0 remain pending/unavailable. Allocated $150.0 to the strongest qualifying placements within caps and held $0.0 unallocated."
+  }
+}

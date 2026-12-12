@@ -1,0 +1,242 @@
+{
+  "case_id": "case_50",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-27",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_01"
+      },
+      "summary": "Loaded brief for campaign_01",
+      "source_ids": [
+        "campaign_01"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_50"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_287",
+        "scope_288"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-01-27"
+      },
+      "summary": "Retrieved 1 active ad limits at cutoff",
+      "source_ids": [
+        "ad-limit_10"
+      ]
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-01-27"
+      },
+      "summary": "Retrieved 3 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_750",
+        "delivery_751",
+        "delivery_752"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 2
+      },
+      "summary": "Validated 2 allocations, unallocated=$51.0",
+      "source_ids": [
+        "scope_287",
+        "scope_288"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 3099,
+      "output_tokens": 240,
+      "estimated_cost_usd": 0.000304,
+      "latency_ms": 1480.7
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_50",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_287"
+        },
+        "allocation_usd": 47.0
+      },
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_288"
+        },
+        "allocation_usd": 68.0
+      }
+    ],
+    "unallocated_budget_usd": 51.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_287"
+        },
+        "spend_usd": 91.0,
+        "qualifying_outcomes": 21,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.33,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 8.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 4,
+          "denominator": 48
+        }
+      },
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_288"
+        },
+        "spend_usd": 91.0,
+        "qualifying_outcomes": 15,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.07,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 8.89,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 4,
+          "denominator": 45
+        }
+      },
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_287"
+        },
+        "spend_usd": 91.0,
+        "qualifying_outcomes": 28,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.25,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 14.29,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": false,
+          "numerator": 8,
+          "denominator": 56
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_50",
+        "detail": "Objective cost_per_outcome (confirmed_eligible_kit_request); budget $166; cutoff 2026-01-27; secondary kit_eligibility_rejection_rate <= 12.0%."
+      },
+      {
+        "source_id": "scope_287",
+        "detail": "Eligible placement in New York City (Facebook/facebook_feed, iOS). cap $99."
+      },
+      {
+        "source_id": "scope_288",
+        "detail": "Eligible placement in Chicago (Facebook/facebook_feed, Android). cap $68."
+      },
+      {
+        "source_id": "delivery_750",
+        "detail": "ad_01 ran in scope_287 on 2026-01-16; spend $91.0, 5365 impressions, 174 clicks."
+      },
+      {
+        "source_id": "delivery_751",
+        "detail": "ad_05 ran in scope_288 on 2026-01-16; spend $91.0, 5775 impressions, 213 clicks."
+      },
+      {
+        "source_id": "delivery_752",
+        "detail": "ad_05 ran in scope_287 on 2026-01-16; spend $91.0, 6185 impressions, 252 clicks."
+      },
+      {
+        "source_id": "outcome-report_1499",
+        "detail": "Qualifying outcome confirmed_eligible_kit_request=21 for delivery_750 (reported 2026-01-19)."
+      },
+      {
+        "source_id": "outcome-report_1501",
+        "detail": "Qualifying outcome confirmed_eligible_kit_request=15 for delivery_751 (reported 2026-01-19)."
+      },
+      {
+        "source_id": "outcome-report_1503",
+        "detail": "Qualifying outcome confirmed_eligible_kit_request=28 for delivery_752 (reported 2026-01-19)."
+      },
+      {
+        "source_id": "secondary-report_819",
+        "detail": "kit_eligibility_rejection_rate was 4 of 48 over 3 days for delivery_750."
+      },
+      {
+        "source_id": "secondary-report_820",
+        "detail": "kit_eligibility_rejection_rate was 4 of 45 over 3 days for delivery_751."
+      },
+      {
+        "source_id": "secondary-report_821",
+        "detail": "kit_eligibility_rejection_rate was 8 of 56 over 3 days for delivery_752."
+      },
+      {
+        "source_id": "ad-limit_10",
+        "detail": "ad_01 in scope_287: max_spend=$47.0, Signed placement clearance for the current rollout. The separate New York test slot is January 28. The agreed media floor is $22 for each arm and the experiment readout setup is $6 once. Each arm must book 15 distinct eligible recipients, with 34 available per arm in total and 18 assigned per arm per day. Allow two days after delivery for fulfillment and eligibility reports. Compute the result date by adding full delivery days and then full review days to the start date. The start date is day zero."
+      }
+    ],
+    "rationale": "Ad_05 in scope_287 is blocked because its kit eligibility rejection rate of 14.29% exceeds the 12.0% limit. Ad_01 in scope_287 and ad_05 in scope_288 meet all criteria and are funded up to their respective limits. The remaining budget is unallocated as no other eligible placements comply with both the performance constraints and regional limits."
+  }
+}

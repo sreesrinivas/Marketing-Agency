@@ -1,0 +1,193 @@
+{
+  "case_id": "case_367",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-03",
+  "mode": "deterministic-offline",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_03"
+      },
+      "summary": "Loaded brief for campaign_03",
+      "source_ids": [
+        "campaign_03"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_367"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_879",
+        "scope_880"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-06-03"
+      },
+      "summary": "Retrieved 2 active ad limits at cutoff",
+      "source_ids": [
+        "ad-limit_303",
+        "ad-limit_301"
+      ]
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-06-03"
+      },
+      "summary": "Retrieved 2 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_1664",
+        "delivery_1665"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 2 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$65.0",
+      "source_ids": [
+        "scope_880"
+      ]
+    }
+  ],
+  "llm_calls": [],
+  "warnings": [
+    "LLM semantic pass failed, using deterministic fallback: LLM call failed after 4 attempts: Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+  ],
+  "plan": {
+    "case_id": "case_367",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_880"
+        },
+        "allocation_usd": 65.0
+      }
+    ],
+    "unallocated_budget_usd": 65.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_879"
+        },
+        "spend_usd": 742.91,
+        "qualifying_outcomes": 133,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.59,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 42,
+          "denominator": 567
+        }
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_880"
+        },
+        "spend_usd": 742.91,
+        "qualifying_outcomes": 91,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.16,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 14,
+          "denominator": 217
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_367",
+        "detail": "Objective cost_per_outcome (first_fulfilled_attributed_app_order); budget $130; cutoff 2026-06-03; secondary seven_day_uninstall_rate <= 10.0%."
+      },
+      {
+        "source_id": "scope_879",
+        "detail": "Eligible placement in Seattle (Facebook/facebook_feed, iOS). cap $130."
+      },
+      {
+        "source_id": "scope_880",
+        "detail": "Eligible placement in Boston (Facebook/facebook_feed, iOS). cap $130."
+      },
+      {
+        "source_id": "delivery_1664",
+        "detail": "ad_13 ran in scope_879 on 2026-05-15; spend $742.91, 62703 impressions, 1646 clicks."
+      },
+      {
+        "source_id": "delivery_1665",
+        "detail": "ad_12 ran in scope_880 on 2026-05-15; spend $742.91, 59982 impressions, 1490 clicks."
+      },
+      {
+        "source_id": "outcome-report_3499",
+        "detail": "Qualifying outcome first_fulfilled_attributed_app_order=133 for delivery_1664 (reported 2026-05-19)."
+      },
+      {
+        "source_id": "outcome-report_3501",
+        "detail": "Qualifying outcome first_fulfilled_attributed_app_order=91 for delivery_1665 (reported 2026-05-19)."
+      },
+      {
+        "source_id": "secondary-report_1733",
+        "detail": "seven_day_uninstall_rate was 42 of 567 over 7 days for delivery_1664."
+      },
+      {
+        "source_id": "secondary-report_1734",
+        "detail": "seven_day_uninstall_rate was 14 of 217 over 7 days for delivery_1665."
+      },
+      {
+        "source_id": "ad-limit_303",
+        "detail": "ad_12 in scope_880: max_spend=$65.0, Approved local backup capacity."
+      },
+      {
+        "source_id": "ad-limit_301",
+        "detail": "ad_13 in scope_879: max_spend=$0.0, Updated operations approval for participating store pickup slots. Availability is local and cannot be transferred."
+      }
+    ],
+    "rationale": "Evaluated 2 ad-placement cohorts as of 2026-06-03: 2 passed seven_day_uninstall_rate <= 10.0%, 0 failed the secondary constraint, and 0 remain pending/unavailable. Allocated $65.0 to the strongest qualifying placements within caps and held $65.0 unallocated."
+  }
+}

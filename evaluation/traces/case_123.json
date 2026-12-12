@@ -1,0 +1,273 @@
+{
+  "case_id": "case_123",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-25",
+  "mode": "deterministic-offline",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_22"
+      },
+      "summary": "Loaded brief for campaign_22",
+      "source_ids": [
+        "campaign_22"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_123"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_217",
+        "scope_218"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-07-25"
+      },
+      "summary": "Retrieved 0 active ad limits at cutoff",
+      "source_ids": []
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-07-25"
+      },
+      "summary": "Retrieved 3 deliveries, 2 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_660",
+        "delivery_661",
+        "delivery_662"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_101",
+          "ad_102",
+          "ad_176"
+        ]
+      },
+      "summary": "Inspected 3 local image/video creatives",
+      "source_ids": [
+        "ad_101",
+        "ad_102",
+        "ad_176"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_217"
+      ]
+    }
+  ],
+  "llm_calls": [],
+  "warnings": [
+    "LLM semantic pass failed, using deterministic fallback: LLM call failed after 4 attempts: Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+  ],
+  "plan": {
+    "case_id": "case_123",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_176",
+        "scope": {
+          "scope_id": "scope_217"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_217"
+        },
+        "spend_usd": 606.06,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.77,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 6.6,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 424
+        }
+      },
+      {
+        "ad_variant_id": "ad_176",
+        "scope": {
+          "scope_id": "scope_217"
+        },
+        "spend_usd": 606.06,
+        "qualifying_outcomes": 162,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.74,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 7.5,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 480
+        }
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_218"
+        },
+        "spend_usd": 515.16,
+        "qualifying_outcomes": 192,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.68,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 6.93,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 42,
+          "denominator": 606
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_176",
+        "element": "primary copy",
+        "proposed_change": "Test a clearer qualifying-action instruction in the opening copy while holding audience, placement, and CTA fixed.",
+        "reference": null,
+        "reason": "Isolates copy clarity impact on qualifying outcomes without confounding placement changes.",
+        "source_id": "ad_176"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_123",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the CHAGEE control in Los Angeles. The caption opens with “Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE…” The ad has no CTA label. Arm B contains the change. Added an opening line to the existing ad copy. The CTA changed from no label to “Learn More”.",
+          "This is the CHAGEE treatment in Los Angeles. The caption opens with “Picking up one tiramisu tea? Check which drinks your shop has available.” The button reads “Learn More”. Added an opening line to the existing ad copy. The CTA changed from no label to “Learn More”."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The CHAGEE control ran on Instagram feed in Los Angeles on 2026-07-12.",
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The CHAGEE treatment ran on Instagram feed in Los Angeles on 2026-07-12."
+        ],
+        "finding": "arm_01 (ad_102, delivery_660): spend=$606.06, outcomes=78, $7.77/outcome, paid_pickup_cancellation_rate=6.6% (28/424, passes <=8.0%); arm_02 (ad_176, delivery_661): spend=$606.06, outcomes=162, $3.74/outcome, paid_pickup_cancellation_rate=7.5% (36/480, passes <=8.0%)",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_123",
+        "detail": "Objective cost_per_outcome (fulfilled_paid_featured_tiramisu_drink_order); budget $135; cutoff 2026-07-25; secondary paid_pickup_cancellation_rate <= 8.0%."
+      },
+      {
+        "source_id": "scope_217",
+        "detail": "Eligible placement in Los Angeles (Instagram/instagram_feed, iOS). cap $135."
+      },
+      {
+        "source_id": "scope_218",
+        "detail": "Ineligible placement in Orange County (Instagram/instagram_feed, Android). no cap."
+      },
+      {
+        "source_id": "delivery_660",
+        "detail": "ad_102 ran in scope_217 on 2026-07-12; spend $606.06, 39277 impressions, 1470 clicks."
+      },
+      {
+        "source_id": "delivery_661",
+        "detail": "ad_176 ran in scope_217 on 2026-07-12; spend $606.06, 39277 impressions, 1566 clicks."
+      },
+      {
+        "source_id": "delivery_662",
+        "detail": "ad_101 ran in scope_218 on 2026-07-12; spend $515.16, 41523 impressions, 1884 clicks."
+      },
+      {
+        "source_id": "outcome-report_1376",
+        "detail": "Qualifying outcome fulfilled_paid_featured_tiramisu_drink_order=78 for delivery_660 (reported 2026-07-15)."
+      },
+      {
+        "source_id": "outcome-report_1378",
+        "detail": "Qualifying outcome fulfilled_paid_featured_tiramisu_drink_order=162 for delivery_661 (reported 2026-07-15)."
+      },
+      {
+        "source_id": "outcome-report_1380",
+        "detail": "Qualifying outcome fulfilled_paid_featured_tiramisu_drink_order=192 for delivery_662 (reported 2026-07-15)."
+      },
+      {
+        "source_id": "secondary-report_755",
+        "detail": "paid_pickup_cancellation_rate was 28 of 424 over 3 days for delivery_660."
+      },
+      {
+        "source_id": "secondary-report_756",
+        "detail": "paid_pickup_cancellation_rate was 36 of 480 over 3 days for delivery_661."
+      },
+      {
+        "source_id": "secondary-report_757",
+        "detail": "paid_pickup_cancellation_rate was 42 of 606 over 3 days for delivery_662."
+      },
+      {
+        "source_id": "ab-test_123",
+        "detail": "Completed A/B comparison reported 2026-07-21: This is the CHAGEE control in Los Angeles. The caption opens with “Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE…” The ad has no CTA label. Arm B contains the change. Added an opening line to the existing ad copy. The CTA changed from no label to “Learn More”."
+      }
+    ],
+    "rationale": "Evaluated 3 ad-placement cohorts as of 2026-07-25: 3 passed paid_pickup_cancellation_rate <= 8.0%, 0 failed the secondary constraint, and 0 remain pending/unavailable. Allocated $135.0 to the strongest qualifying placements within caps and held $0.0 unallocated."
+  }
+}

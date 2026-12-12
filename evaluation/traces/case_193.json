@@ -1,0 +1,327 @@
+{
+  "case_id": "case_193",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-26",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_22"
+      },
+      "summary": "Loaded brief for campaign_22",
+      "source_ids": [
+        "campaign_22"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_193"
+      },
+      "summary": "Retrieved 3 scopes",
+      "source_ids": [
+        "scope_1163",
+        "scope_1164",
+        "scope_1165"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-07-26"
+      },
+      "summary": "Retrieved 0 active ad limits at cutoff",
+      "source_ids": []
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-07-26"
+      },
+      "summary": "Retrieved 4 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_2077",
+        "delivery_2078",
+        "delivery_2075",
+        "delivery_2076"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 4 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_101",
+          "ad_102",
+          "ad_105"
+        ]
+      },
+      "summary": "Inspected 3 local image/video creatives",
+      "source_ids": [
+        "ad_101",
+        "ad_102",
+        "ad_105"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_1164"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "vlm_media_inspection",
+      "input_tokens": 1352,
+      "output_tokens": 472,
+      "estimated_cost_usd": 0.000243,
+      "latency_ms": 2339.4
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 4513,
+      "output_tokens": 600,
+      "estimated_cost_usd": 0.000518,
+      "latency_ms": 2258.1
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_193",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_1164"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_1165"
+        },
+        "spend_usd": 702.32,
+        "qualifying_outcomes": 232,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.03,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.05,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 594
+        }
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_1163"
+        },
+        "spend_usd": 563.2,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "unavailable",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": null,
+          "numerator": null,
+          "denominator": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_1164"
+        },
+        "spend_usd": 596.32,
+        "qualifying_outcomes": 152,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.92,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 4.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 13,
+          "denominator": 299
+        }
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_1164"
+        },
+        "spend_usd": 596.32,
+        "qualifying_outcomes": 120,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.97,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 432
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_102",
+        "element": "visual arrangement and styling",
+        "proposed_change": "Incorporate holiday-themed decorations, decorative props (such as paper ornaments and festive cookies), and a top-down flat lay angle similar to the Gong cha Vietnam peer creative.",
+        "reference": "media/gong-cha-vietnam/mint-series-drinks-preview-1803877917548951.jpg",
+        "reason": "The peer creative from Gong cha Vietnam successfully uses a rich top-down flat lay angle surrounded by thematic props and cookies to create an engaging visual story ('TRIPLE MINT JOY'), which can inspire more immersive product presentation for CHAGEE's tiramisu teas.",
+        "source_id": "ad_105"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_101",
+          "ad_102"
+        ],
+        "varied": [
+          "creative asset and framing (ad_101 features two matcha cups straight-on, ad_102 features single Da Hong Pao overhead flat lay)"
+        ],
+        "held_fixed": [
+          "country (US)",
+          "region (Los Angeles)",
+          "audience",
+          "platform (Facebook)",
+          "channel (facebook_feed)",
+          "device (mobile)",
+          "os (iOS)",
+          "language (en-US)",
+          "age_band (18+)"
+        ],
+        "finding": null,
+        "decision_rule": "Select the ad variant that achieves a lower cost per fulfilled paid featured-drink order while keeping the paid pickup cancellation rate at or below 8.0%.",
+        "estimated_cost_usd": 135.0,
+        "available_for_test_usd": 0.0,
+        "fits_budget": false,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_193",
+        "detail": "Objective cost_per_outcome (fulfilled_paid_featured_tiramisu_drink_order); budget $135; cutoff 2026-07-26; secondary paid_pickup_cancellation_rate <= 8.0%."
+      },
+      {
+        "source_id": "scope_1163",
+        "detail": "Ineligible placement in Los Angeles (Facebook/facebook_feed, iOS). no cap."
+      },
+      {
+        "source_id": "scope_1164",
+        "detail": "Eligible placement in Los Angeles (Facebook/facebook_feed, iOS). cap $135."
+      },
+      {
+        "source_id": "scope_1165",
+        "detail": "Ineligible placement in Orange County (Facebook/facebook_feed, Android). no cap."
+      },
+      {
+        "source_id": "delivery_2077",
+        "detail": "ad_101 ran in scope_1165 on 2026-06-17; spend $702.32, 53654 impressions, 1248 clicks."
+      },
+      {
+        "source_id": "delivery_2078",
+        "detail": "ad_102 ran in scope_1163 on 2026-06-24; spend $563.2, 44880 impressions, 1408 clicks."
+      },
+      {
+        "source_id": "delivery_2075",
+        "detail": "ad_102 ran in scope_1164 on 2026-07-15; spend $596.32, 34952 impressions, 560 clicks."
+      },
+      {
+        "source_id": "delivery_2076",
+        "detail": "ad_101 ran in scope_1164 on 2026-07-15; spend $596.32, 48939 impressions, 1495 clicks."
+      },
+      {
+        "source_id": "outcome-report_4364",
+        "detail": "Qualifying outcome fulfilled_paid_featured_tiramisu_drink_order=232 for delivery_2077 (reported 2026-06-20)."
+      },
+      {
+        "source_id": "outcome-report_4360",
+        "detail": "Qualifying outcome fulfilled_paid_featured_tiramisu_drink_order=152 for delivery_2075 (reported 2026-07-18)."
+      },
+      {
+        "source_id": "outcome-report_4362",
+        "detail": "Qualifying outcome fulfilled_paid_featured_tiramisu_drink_order=120 for delivery_2076 (reported 2026-07-18)."
+      },
+      {
+        "source_id": "secondary-report_2130",
+        "detail": "paid_pickup_cancellation_rate was 30 of 594 over 3 days for delivery_2077."
+      },
+      {
+        "source_id": "secondary-report_2128",
+        "detail": "paid_pickup_cancellation_rate was 13 of 299 over 3 days for delivery_2075."
+      },
+      {
+        "source_id": "secondary-report_2129",
+        "detail": "paid_pickup_cancellation_rate was 24 of 432 over 3 days for delivery_2076."
+      }
+    ],
+    "rationale": "Budget is allocated to the deterministic baseline in scope_1164 using ad_102, which achieved a confirmed cost per outcome of 3.92 USD and a 4.35% paid pickup cancellation rate. No variants were blocked as all active ads meet the required visual and performance criteria. The proposed creative test is inspired by Gong cha Vietnam's top-down holiday-themed flat lay presentation to enhance engagement targets for future tests. Unallocated budget remains zero due to full deployment of the 135.0 USD campaign budget."
+  }
+}

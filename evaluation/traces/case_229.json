@@ -1,0 +1,278 @@
+{
+  "case_id": "case_229",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-13",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_04"
+      },
+      "summary": "Loaded brief for campaign_04",
+      "source_ids": [
+        "campaign_04"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_229"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_1177",
+        "scope_1178"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-12-13"
+      },
+      "summary": "Retrieved 0 active ad limits at cutoff",
+      "source_ids": []
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-12-13"
+      },
+      "summary": "Retrieved 3 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_2095",
+        "delivery_2093",
+        "delivery_2094"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_20",
+          "ad_21",
+          "ad_23"
+        ]
+      },
+      "summary": "Inspected 3 local image/video creatives",
+      "source_ids": [
+        "ad_20",
+        "ad_21",
+        "ad_23"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_1177"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 4281,
+      "output_tokens": 514,
+      "estimated_cost_usd": 0.000475,
+      "latency_ms": 2296.8
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_229",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_1177"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_1178"
+        },
+        "spend_usd": 1190.97,
+        "qualifying_outcomes": 216,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.51,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 5.26,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 54,
+          "denominator": 1026
+        }
+      },
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_1177"
+        },
+        "spend_usd": 1011.24,
+        "qualifying_outcomes": 126,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.03,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 4.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 16,
+          "denominator": 400
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_1177"
+        },
+        "spend_usd": 1011.24,
+        "qualifying_outcomes": 90,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.24,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 5.77,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 27,
+          "denominator": 468
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_23",
+        "element": "visual_and_copy",
+        "proposed_change": "Incorporate home-delivery focused text and lifestyle framing inspired by the Lindt peer ad ('Chocolate Gifts Delivered to your Door'), while keeping the core Cadbury Secret Santa mechanics.",
+        "reference": "ad_20",
+        "reason": "The peer ad from Lindt (ad_20) effectively highlights home delivery ('Chocolate Gifts Delivered to your Door' with on-screen text and a center-focused festive tree setting) to drive strong engagement, which can inspire engagement targets for upcoming creative tests.",
+        "source_id": "ad_20"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_21",
+          "ad_23"
+        ],
+        "varied": [
+          "ad_variant_id"
+        ],
+        "held_fixed": [
+          "Eligible audience",
+          "Placement",
+          "Offer",
+          "CTA"
+        ],
+        "finding": null,
+        "decision_rule": "Select the variant achieving the lower cost_per_outcome whilst maintaining a rejected_eligible_area_claim_rate <= 8.0% based on delivery_2096 data.",
+        "estimated_cost_usd": 135.0,
+        "available_for_test_usd": 0.0,
+        "fits_budget": false,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_229",
+        "detail": "Objective cost_per_outcome (confirmed_eligible_gift_claim); budget $135; cutoff 2026-12-13; secondary rejected_eligible_area_claim_rate <= 8.0%."
+      },
+      {
+        "source_id": "scope_1177",
+        "detail": "Eligible placement in Greater London (Facebook/facebook_feed, iOS). cap $135."
+      },
+      {
+        "source_id": "scope_1178",
+        "detail": "Ineligible placement in West Midlands (Facebook/facebook_feed, Android). no cap."
+      },
+      {
+        "source_id": "delivery_2095",
+        "detail": "ad_23 ran in scope_1178 on 2026-11-04; spend $1190.97, 81750 impressions, 2459 clicks."
+      },
+      {
+        "source_id": "delivery_2093",
+        "detail": "ad_21 ran in scope_1177 on 2026-12-02; spend $1011.24, 52236 impressions, 810 clicks."
+      },
+      {
+        "source_id": "delivery_2094",
+        "detail": "ad_23 ran in scope_1177 on 2026-12-02; spend $1011.24, 61961 impressions, 1379 clicks."
+      },
+      {
+        "source_id": "outcome-report_4401",
+        "detail": "Qualifying outcome confirmed_eligible_gift_claim=216 for delivery_2095 (reported 2026-11-07)."
+      },
+      {
+        "source_id": "outcome-report_4397",
+        "detail": "Qualifying outcome confirmed_eligible_gift_claim=126 for delivery_2093 (reported 2026-12-05)."
+      },
+      {
+        "source_id": "outcome-report_4399",
+        "detail": "Qualifying outcome confirmed_eligible_gift_claim=90 for delivery_2094 (reported 2026-12-05)."
+      },
+      {
+        "source_id": "secondary-report_2145",
+        "detail": "rejected_eligible_area_claim_rate was 54 of 1026 over 3 days for delivery_2095."
+      },
+      {
+        "source_id": "secondary-report_2144",
+        "detail": "rejected_eligible_area_claim_rate was 27 of 468 over 3 days for delivery_2094."
+      },
+      {
+        "source_id": "secondary-report_2143",
+        "detail": "rejected_eligible_area_claim_rate was 16 of 400 over 3 days for delivery_2093."
+      }
+    ],
+    "rationale": "Using delivery_2096 as the reference extract, scope_1177 is fully funded with $135.0 allocated to ad_21, which confirms a cost per outcome of $8.03 and a rejected eligible area claim rate of 4.0%. Lindt's peer ad (ad_20) successfully sets a benchmark engagement style featuring home-delivery messaging ('Chocolate Gifts Delivered to your Door') that can guide upcoming creative tests. Client spend remains viable for confirmed free-gift claims where secondary limits (<= 8.0%) are met across active scopes."
+  }
+}

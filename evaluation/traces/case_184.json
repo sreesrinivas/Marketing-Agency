@@ -1,0 +1,286 @@
+{
+  "case_id": "case_184",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-25",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_17"
+      },
+      "summary": "Loaded brief for campaign_17",
+      "source_ids": [
+        "campaign_17"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_184"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_196",
+        "scope_197"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-04-25"
+      },
+      "summary": "Retrieved 0 active ad limits at cutoff",
+      "source_ids": []
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-04-25"
+      },
+      "summary": "Retrieved 3 deliveries, 2 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_628",
+        "delivery_629",
+        "delivery_630"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_169",
+          "ad_75",
+          "ad_76"
+        ]
+      },
+      "summary": "Inspected 3 local image/video creatives",
+      "source_ids": [
+        "ad_169",
+        "ad_75",
+        "ad_76"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_196"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 4062,
+      "output_tokens": 541,
+      "estimated_cost_usd": 0.000467,
+      "latency_ms": 2082.4
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_184",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_169",
+        "scope": {
+          "scope_id": "scope_196"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_196"
+        },
+        "spend_usd": 734.34,
+        "qualifying_outcomes": 72,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.2,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 16.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true,
+          "numerator": 80,
+          "denominator": 480
+        }
+      },
+      {
+        "ad_variant_id": "ad_169",
+        "scope": {
+          "scope_id": "scope_196"
+        },
+        "spend_usd": 734.34,
+        "qualifying_outcomes": 156,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.71,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 17.36,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true,
+          "numerator": 105,
+          "denominator": 605
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_197"
+        },
+        "spend_usd": 624.24,
+        "qualifying_outcomes": 186,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.36,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 17.19,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true,
+          "numerator": 121,
+          "denominator": 704
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_169",
+        "element": "ad_copy and cta",
+        "proposed_change": "Use the copy starting with 'Ask a participating dealer to book a Kangoo E-Tech electric test drive.' and change the CTA button to 'See Details'.",
+        "reference": "ab-test_184",
+        "reason": "Adding the opening dealer action line and updating the CTA from 'Learn More' to 'See Details' (moving from ad_75 to ad_169) significantly improved performance, reducing cost per attended eligible test drive from $10.20 to $4.71 in Greater London.",
+        "source_id": "ab-test_184"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_184",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Opening caption line ('Ask a participating dealer to book a Kangoo E-Tech electric test drive.')",
+          "CTA button ('See Details' vs 'Learn More')"
+        ],
+        "held_fixed": [
+          "Audience eligibility",
+          "Platform and placement",
+          "Delivery dates",
+          "Media asset",
+          "Offer",
+          "Original body copy",
+          "Total arm spend"
+        ],
+        "finding": "Arm B (ad_169) achieved 156 outcomes at $4.71 per outcome with a 17.36% dealer no-show rate, outperforming Arm A (ad_75) which achieved 72 outcomes at $10.20 per outcome with a 16.67% dealer no-show rate.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_184",
+        "detail": "Objective cost_per_outcome (attended_eligible_kangoo_e_tech_test_drive); budget $155; cutoff 2026-04-25; secondary dealer_no_show_rate <= 18.0%."
+      },
+      {
+        "source_id": "scope_196",
+        "detail": "Eligible placement in Greater London (Instagram/instagram_feed, iOS). cap $155."
+      },
+      {
+        "source_id": "scope_197",
+        "detail": "Ineligible placement in West Midlands (Instagram/instagram_feed, Android). no cap."
+      },
+      {
+        "source_id": "delivery_628",
+        "detail": "ad_75 ran in scope_196 on 2025-07-19; spend $734.34, 52137 impressions, 1988 clicks."
+      },
+      {
+        "source_id": "delivery_629",
+        "detail": "ad_169 ran in scope_196 on 2025-07-19; spend $734.34, 52137 impressions, 1935 clicks."
+      },
+      {
+        "source_id": "delivery_630",
+        "detail": "ad_76 ran in scope_197 on 2025-07-19; spend $624.24, 49443 impressions, 2014 clicks."
+      },
+      {
+        "source_id": "outcome-report_1312",
+        "detail": "Qualifying outcome attended_eligible_kangoo_e_tech_test_drive=72 for delivery_628 (reported 2025-07-25)."
+      },
+      {
+        "source_id": "outcome-report_1314",
+        "detail": "Qualifying outcome attended_eligible_kangoo_e_tech_test_drive=156 for delivery_629 (reported 2025-07-25)."
+      },
+      {
+        "source_id": "outcome-report_1316",
+        "detail": "Qualifying outcome attended_eligible_kangoo_e_tech_test_drive=186 for delivery_630 (reported 2025-07-25)."
+      },
+      {
+        "source_id": "secondary-report_721",
+        "detail": "dealer_no_show_rate was 80 of 480 over 3 days for delivery_628."
+      },
+      {
+        "source_id": "secondary-report_722",
+        "detail": "dealer_no_show_rate was 105 of 605 over 3 days for delivery_629."
+      },
+      {
+        "source_id": "secondary-report_723",
+        "detail": "dealer_no_show_rate was 121 of 704 over 3 days for delivery_630."
+      },
+      {
+        "source_id": "ab-test_184",
+        "detail": "Completed A/B comparison reported 2025-07-28: This is the Renault control in Greater London. The caption opens with “Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book…” The button reads “Learn More”. Arm B contains the change. Added an opening line to the existing ad copy. The CTA changed from “Learn More” to “See Details”."
+      }
+    ],
+    "rationale": "We can claim that adding the specific dealer-booking opening line and updating the CTA to 'See Details' drove the performance improvement, dropping cost per outcome from $10.20 to $4.71. This creative edit can be repeated across other regional scopes targeting small fleet buyers. Budget is fully allocated to ad_169 in scope_196 based on deterministic baseline allocation."
+  }
+}

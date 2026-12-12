@@ -1,0 +1,298 @@
+{
+  "case_id": "case_131",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-20",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_02"
+      },
+      "summary": "Loaded brief for campaign_02",
+      "source_ids": [
+        "campaign_02"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_131"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_1125",
+        "scope_1126"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-12-20"
+      },
+      "summary": "Retrieved 0 active ad limits at cutoff",
+      "source_ids": []
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-12-20"
+      },
+      "summary": "Retrieved 3 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_2023",
+        "delivery_2021",
+        "delivery_2022"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "max_confirmed_outcomes"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_09",
+          "ad_10",
+          "ad_11"
+        ]
+      },
+      "summary": "Inspected 3 local image/video creatives",
+      "source_ids": [
+        "ad_09",
+        "ad_10",
+        "ad_11"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_1125"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "vlm_media_inspection",
+      "input_tokens": 1354,
+      "output_tokens": 318,
+      "estimated_cost_usd": 0.000197,
+      "latency_ms": 12641.4
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "vlm_media_inspection",
+      "input_tokens": 1342,
+      "output_tokens": 374,
+      "estimated_cost_usd": 0.000213,
+      "latency_ms": 1475.5
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 3653,
+      "output_tokens": 461,
+      "estimated_cost_usd": 0.000412,
+      "latency_ms": 1881.2
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_131",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_1125"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_1126"
+        },
+        "spend_usd": 960.2,
+        "qualifying_outcomes": 300,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 300.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 3.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 900
+        }
+      },
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_1125"
+        },
+        "spend_usd": 815.2,
+        "qualifying_outcomes": 200,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 200.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 2.7,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true,
+          "numerator": 10,
+          "denominator": 370
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_1125"
+        },
+        "spend_usd": 815.2,
+        "qualifying_outcomes": 160,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 160.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 4.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 500
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_09",
+        "element": "on_screen_text",
+        "proposed_change": "Incorporate a distinct promotional savings badge or tag similar to Best Buy's ad to highlight discount value.",
+        "reference": "ad_10",
+        "reason": "Peer ad from Best Buy (ad_10) successfully uses a prominent yellow price tag with clear savings callouts ('Save $250') to drive consumer attention.",
+        "source_id": "ad_10"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_09",
+          "ad_11"
+        ],
+        "varied": [
+          "ad_variant_id"
+        ],
+        "held_fixed": [
+          "scope_id",
+          "channel",
+          "platform",
+          "device",
+          "country",
+          "region"
+        ],
+        "finding": null,
+        "decision_rule": "Select the variant that achieves the highest net fulfilled featured Apple units while keeping the late gift fulfillment rate <= 6.0%.",
+        "estimated_cost_usd": 125.0,
+        "available_for_test_usd": 0.0,
+        "fits_budget": false,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_131",
+        "detail": "Objective max_confirmed_outcomes (net_fulfilled_featured_apple_unit); budget $125; cutoff 2026-12-20; secondary late_gift_fulfillment_rate <= 6.0%."
+      },
+      {
+        "source_id": "scope_1125",
+        "detail": "Eligible placement in Twin Cities (Facebook/facebook_feed, iOS). cap $125."
+      },
+      {
+        "source_id": "scope_1126",
+        "detail": "Ineligible placement in Chicago (Facebook/facebook_feed, Android). no cap."
+      },
+      {
+        "source_id": "delivery_2023",
+        "detail": "ad_11 ran in scope_1126 on 2026-11-11; spend $960.2, 97030 impressions, 3472 clicks."
+      },
+      {
+        "source_id": "delivery_2021",
+        "detail": "ad_09 ran in scope_1125 on 2026-12-09; spend $815.2, 63340 impressions, 1870 clicks."
+      },
+      {
+        "source_id": "delivery_2022",
+        "detail": "ad_11 ran in scope_1125 on 2026-12-09; spend $815.2, 63107 impressions, 1926 clicks."
+      },
+      {
+        "source_id": "outcome-report_4250",
+        "detail": "Qualifying outcome net_fulfilled_featured_apple_unit=300 for delivery_2023 (reported 2026-11-16)."
+      },
+      {
+        "source_id": "outcome-report_4246",
+        "detail": "Qualifying outcome net_fulfilled_featured_apple_unit=200 for delivery_2021 (reported 2026-12-14)."
+      },
+      {
+        "source_id": "outcome-report_4248",
+        "detail": "Qualifying outcome net_fulfilled_featured_apple_unit=160 for delivery_2022 (reported 2026-12-14)."
+      },
+      {
+        "source_id": "secondary-report_2085",
+        "detail": "late_gift_fulfillment_rate was 30 of 900 over 3 days for delivery_2023."
+      },
+      {
+        "source_id": "secondary-report_2083",
+        "detail": "late_gift_fulfillment_rate was 10 of 370 over 3 days for delivery_2021."
+      },
+      {
+        "source_id": "secondary-report_2084",
+        "detail": "late_gift_fulfillment_rate was 20 of 500 over 3 days for delivery_2022."
+      }
+    ],
+    "rationale": "Best Buy's ad uses a competitor brand (Garmin) and a different product category, so it cannot be used to set an engagement target for Target's Apple campaigns. Client spend is allocated entirely to ad_09 within scope_1125, exhausting the $125.00 budget while maintaining a late gift fulfillment rate of 2.7% (well below the 6.0% ceiling). Unallocated budget is $0.0, and further funding adjustments would require empirical data from additional scope allocations or updated delivery extracts."
+  }
+}

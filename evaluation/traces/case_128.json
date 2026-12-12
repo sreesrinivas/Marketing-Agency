@@ -1,0 +1,295 @@
+{
+  "case_id": "case_128",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-19",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_02"
+      },
+      "summary": "Loaded brief for campaign_02",
+      "source_ids": [
+        "campaign_02"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_128"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_133",
+        "scope_134"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-12-19"
+      },
+      "summary": "Retrieved 0 active ad limits at cutoff",
+      "source_ids": []
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-12-19"
+      },
+      "summary": "Retrieved 3 deliveries, 2 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_532",
+        "delivery_533",
+        "delivery_534"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "max_confirmed_outcomes"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_09",
+          "ad_11",
+          "ad_145"
+        ]
+      },
+      "summary": "Inspected 3 local image/video creatives",
+      "source_ids": [
+        "ad_09",
+        "ad_11",
+        "ad_145"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_133"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "vlm_media_inspection",
+      "input_tokens": 1354,
+      "output_tokens": 319,
+      "estimated_cost_usd": 0.000197,
+      "latency_ms": 12738.3
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "vlm_media_inspection",
+      "input_tokens": 1356,
+      "output_tokens": 245,
+      "estimated_cost_usd": 0.000175,
+      "latency_ms": 1539.8
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 4017,
+      "output_tokens": 356,
+      "estimated_cost_usd": 0.000408,
+      "latency_ms": 1638.3
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_128",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_133"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_133"
+        },
+        "spend_usd": 814.87,
+        "qualifying_outcomes": 91,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 91.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 5.49,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 637
+        }
+      },
+      {
+        "ad_variant_id": "ad_145",
+        "scope": {
+          "scope_id": "scope_133"
+        },
+        "spend_usd": 814.87,
+        "qualifying_outcomes": 154,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 154.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": null,
+          "numerator": null,
+          "denominator": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_134"
+        },
+        "spend_usd": 692.65,
+        "qualifying_outcomes": 189,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 189.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 4.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true,
+          "numerator": 42,
+          "denominator": 868
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_128",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Added an opening line to the existing ad copy ('Check holiday pickup availability for this Apple Watch before you order.')"
+        ],
+        "held_fixed": [
+          "Audience eligibility",
+          "Platform and placement",
+          "Delivery dates",
+          "Media asset",
+          "Offer",
+          "Original body copy",
+          "CTA label",
+          "Total arm spend"
+        ],
+        "finding": "Arm B (ad_145) achieved 154 qualifying outcomes compared to Arm A's (ad_09) 91 outcomes within scope_133 in Twin Cities, though secondary fulfillment metrics for ad_145 remain pending.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_128",
+        "detail": "Objective max_confirmed_outcomes (net_fulfilled_featured_apple_unit); budget $125; cutoff 2026-12-19; secondary late_gift_fulfillment_rate <= 6.0%."
+      },
+      {
+        "source_id": "scope_133",
+        "detail": "Eligible placement in Twin Cities (Facebook/facebook_feed, iOS). cap $125."
+      },
+      {
+        "source_id": "scope_134",
+        "detail": "Ineligible placement in Chicago (Facebook/facebook_feed, Android). no cap."
+      },
+      {
+        "source_id": "delivery_532",
+        "detail": "ad_09 ran in scope_133 on 2026-12-05; spend $814.87, 50095 impressions, 1838 clicks."
+      },
+      {
+        "source_id": "delivery_533",
+        "detail": "ad_145 ran in scope_133 on 2026-12-05; spend $814.87, 50095 impressions, 2129 clicks."
+      },
+      {
+        "source_id": "delivery_534",
+        "detail": "ad_11 ran in scope_134 on 2026-12-05; spend $692.65, 53901 impressions, 2510 clicks."
+      },
+      {
+        "source_id": "outcome-report_1120",
+        "detail": "Qualifying outcome net_fulfilled_featured_apple_unit=91 for delivery_532 (reported 2026-12-13)."
+      },
+      {
+        "source_id": "outcome-report_1122",
+        "detail": "Qualifying outcome net_fulfilled_featured_apple_unit=154 for delivery_533 (reported 2026-12-13)."
+      },
+      {
+        "source_id": "outcome-report_1124",
+        "detail": "Qualifying outcome net_fulfilled_featured_apple_unit=189 for delivery_534 (reported 2026-12-13)."
+      },
+      {
+        "source_id": "secondary-report_621",
+        "detail": "late_gift_fulfillment_rate was 35 of 637 over 3 days for delivery_532."
+      },
+      {
+        "source_id": "secondary-report_622",
+        "detail": "late_gift_fulfillment_rate pending for delivery_533 (expected 2026-12-23)."
+      },
+      {
+        "source_id": "secondary-report_624",
+        "detail": "late_gift_fulfillment_rate was 42 of 868 over 3 days for delivery_534."
+      },
+      {
+        "source_id": "ab-test_128",
+        "detail": "Completed A/B comparison reported 2026-12-17: This is the Target control in Twin Cities. The caption opens with “Apple Watch Series 12. Buy now & save 5% with Target Circle Card. Restrictions apply. See…” The button reads “Shop Now”. Arm B contains the change. Added an opening line to the existing ad copy."
+      }
+    ],
+    "rationale": "The team reviewed the A/B report for net fulfilled featured Apple units in Twin Cities (scope_133) comparing ad_09 (Arm A) and ad_145 (Arm B). Since ad_145's late gift fulfillment rate is currently pending, full confirmation of secondary performance is awaited before a permanent rollout, and budget is allocated according to baseline deterministic rules. Further deployment depends on the final settlement of late fulfillment rates meeting the <= 6.0% threshold."
+  }
+}

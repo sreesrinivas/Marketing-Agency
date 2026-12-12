@@ -1,0 +1,191 @@
+{
+  "case_id": "case_87",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-02",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_03"
+      },
+      "summary": "Loaded brief for campaign_03",
+      "source_ids": [
+        "campaign_03"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_87"
+      },
+      "summary": "Retrieved 1 scopes",
+      "source_ids": [
+        "scope_360"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-06-02"
+      },
+      "summary": "Retrieved 1 active ad limits at cutoff",
+      "source_ids": [
+        "ad-limit_77"
+      ]
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-06-02"
+      },
+      "summary": "Retrieved 2 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_861",
+        "delivery_862"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 2 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$65.0",
+      "source_ids": [
+        "scope_360"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 2685,
+      "output_tokens": 203,
+      "estimated_cost_usd": 0.000262,
+      "latency_ms": 1631.1
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_87",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_360"
+        },
+        "allocation_usd": 65.0
+      }
+    ],
+    "unallocated_budget_usd": 65.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_360"
+        },
+        "spend_usd": 77.87,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 9,
+          "denominator": 122
+        }
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_360"
+        },
+        "spend_usd": 77.87,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.99,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 8,
+          "denominator": 102
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_87",
+        "detail": "Objective cost_per_outcome (first_fulfilled_attributed_app_order); budget $130; cutoff 2026-06-02; secondary seven_day_uninstall_rate <= 10.0%."
+      },
+      {
+        "source_id": "scope_360",
+        "detail": "Eligible placement in Seattle (Facebook/facebook_feed, iOS). cap $130."
+      },
+      {
+        "source_id": "delivery_861",
+        "detail": "ad_13 ran in scope_360 on 2026-05-22; spend $77.87, 5365 impressions, 260 clicks."
+      },
+      {
+        "source_id": "delivery_862",
+        "detail": "ad_12 ran in scope_360 on 2026-05-22; spend $77.87, 6585 impressions, 300 clicks."
+      },
+      {
+        "source_id": "outcome-report_1737",
+        "detail": "Qualifying outcome first_fulfilled_attributed_app_order=13 for delivery_862 (reported 2026-05-26)."
+      },
+      {
+        "source_id": "outcome-report_1738",
+        "detail": "Qualifying outcome first_fulfilled_attributed_app_order=None for delivery_861 (reported 2026-05-30)."
+      },
+      {
+        "source_id": "secondary-report_930",
+        "detail": "seven_day_uninstall_rate was 9 of 122 over 7 days for delivery_861."
+      },
+      {
+        "source_id": "secondary-report_931",
+        "detail": "seven_day_uninstall_rate was 8 of 102 over 7 days for delivery_862."
+      },
+      {
+        "source_id": "ad-limit_77",
+        "detail": "ad_12 in scope_360: max_spend=$65.0, Current approved ceiling for this delivery line."
+      }
+    ],
+    "rationale": "We fund ad_12 with $65.00 since it has 13 confirmed qualifying outcomes (exceeding the requirement of 11) and a confirmed cost per outcome of $5.99 within the secondary uninstall rate limit. Ad_13 is pending with null qualifying outcomes and does not meet the minimum confirmed outcome requirement of 11. $65.00 of the total $130.00 budget remains unallocated because only ad_12 is proven and approved for spend up to its ceiling. Additional budget allocation would require further settled performance data or approved higher spending limits for other options."
+  }
+}

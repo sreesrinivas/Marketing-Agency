@@ -1,0 +1,249 @@
+{
+  "case_id": "case_210",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-06",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_29"
+      },
+      "summary": "Loaded brief for campaign_29",
+      "source_ids": [
+        "campaign_29"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_210"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_427",
+        "scope_428"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-10-06"
+      },
+      "summary": "Retrieved 1 active ad limits at cutoff",
+      "source_ids": [
+        "ad-limit_90"
+      ]
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-10-06"
+      },
+      "summary": "Retrieved 3 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_966",
+        "delivery_964",
+        "delivery_965"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_135",
+          "ad_136"
+        ]
+      },
+      "summary": "Inspected 2 local image/video creatives",
+      "source_ids": [
+        "ad_135",
+        "ad_136"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$63.0",
+      "source_ids": [
+        "scope_427"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 3866,
+      "output_tokens": 194,
+      "estimated_cost_usd": 0.000348,
+      "latency_ms": 1454.9
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_210",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_427"
+        },
+        "allocation_usd": 62.0
+      }
+    ],
+    "unallocated_budget_usd": 63.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_428"
+        },
+        "spend_usd": 293.9,
+        "qualifying_outcomes": 10,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 29.39,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 8.47,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 25,
+          "denominator": 295
+        }
+      },
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_427"
+        },
+        "spend_usd": 587.85,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 10.16,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 65,
+          "denominator": 640
+        }
+      },
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_427"
+        },
+        "spend_usd": 698.05,
+        "qualifying_outcomes": 55,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 12.69,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 10.47,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 45,
+          "denominator": 430
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_210",
+        "detail": "Objective cost_per_outcome (first_submitted_review_of_passing_agent_change); budget $125; cutoff 2026-10-06; secondary first_exercise_test_failure_rate <= 12.0%."
+      },
+      {
+        "source_id": "scope_427",
+        "detail": "Eligible placement in Northeast (YouTube/youtube_in_feed, Windows). no cap."
+      },
+      {
+        "source_id": "scope_428",
+        "detail": "Ineligible placement in West Coast (YouTube/youtube_in_feed, Windows). no cap."
+      },
+      {
+        "source_id": "delivery_966",
+        "detail": "ad_135 ran in scope_428 on 2026-09-15; spend $293.9, 30772 impressions, 727 clicks."
+      },
+      {
+        "source_id": "delivery_964",
+        "detail": "ad_135 ran in scope_427 on 2026-09-24; spend $587.85, 43184 impressions, 1337 clicks."
+      },
+      {
+        "source_id": "delivery_965",
+        "detail": "ad_136 ran in scope_427 on 2026-09-24; spend $698.05, 41566 impressions, 1361 clicks."
+      },
+      {
+        "source_id": "outcome-report_1978",
+        "detail": "Qualifying outcome first_submitted_review_of_passing_agent_change=10 for delivery_966 (reported 2026-09-20)."
+      },
+      {
+        "source_id": "outcome-report_1974",
+        "detail": "Qualifying outcome first_submitted_review_of_passing_agent_change=55 for delivery_965 (reported 2026-09-29)."
+      },
+      {
+        "source_id": "outcome-report_1975",
+        "detail": "Qualifying outcome first_submitted_review_of_passing_agent_change=None for delivery_964 (reported 2026-10-03)."
+      },
+      {
+        "source_id": "secondary-report_1035",
+        "detail": "first_exercise_test_failure_rate was 25 of 295 over 3 days for delivery_966."
+      },
+      {
+        "source_id": "secondary-report_1033",
+        "detail": "first_exercise_test_failure_rate was 65 of 640 over 3 days for delivery_964."
+      },
+      {
+        "source_id": "secondary-report_1034",
+        "detail": "first_exercise_test_failure_rate was 45 of 430 over 3 days for delivery_965."
+      },
+      {
+        "source_id": "ad-limit_90",
+        "detail": "ad_136 in scope_427: max_spend=$62.0, Current approved ceiling for this delivery line."
+      }
+    ],
+    "rationale": "We fund the baseline allocation for ad_136 on scope_427 up to its approved limit of $62.00, leaving $63.00 unallocated due to strict eligibility and scope constraints. Ad_135 has a settled qualifying outcome count of 10 on scope_428 (greater than zero), so per account notes, no follow-up creative test is recommended for ad_135. No active ads are blocked as they satisfy all required visual and copy parameters. Additional evidence regarding broader audience eligibility would be required to alter the current funding plan."
+  }
+}

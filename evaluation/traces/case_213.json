@@ -1,0 +1,347 @@
+{
+  "case_id": "case_213",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-10",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_13"
+      },
+      "summary": "Loaded brief for campaign_13",
+      "source_ids": [
+        "campaign_13"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_213"
+      },
+      "summary": "Retrieved 3 scopes",
+      "source_ids": [
+        "scope_774",
+        "scope_775",
+        "scope_776"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-04-10"
+      },
+      "summary": "Retrieved 0 active ad limits at cutoff",
+      "source_ids": []
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-04-10"
+      },
+      "summary": "Retrieved 6 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_1499",
+        "delivery_1500",
+        "delivery_1501",
+        "delivery_1502",
+        "delivery_1503",
+        "delivery_1504"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 6 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_774"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 2953,
+      "output_tokens": 165,
+      "estimated_cost_usd": 0.000271,
+      "latency_ms": 1308.8
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_213",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_774"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_774"
+        },
+        "spend_usd": 209.01,
+        "qualifying_outcomes": 57,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.67,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 9.71,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 309
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_774"
+        },
+        "spend_usd": 209.01,
+        "qualifying_outcomes": 33,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.33,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 10.53,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 171
+        }
+      },
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_775"
+        },
+        "spend_usd": 209.01,
+        "qualifying_outcomes": 30,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.97,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 9.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 18,
+          "denominator": 192
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_775"
+        },
+        "spend_usd": 209.01,
+        "qualifying_outcomes": 69,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.03,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 9.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 243
+        }
+      },
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_776"
+        },
+        "spend_usd": 557.37,
+        "qualifying_outcomes": 66,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.45,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 8.93,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 336
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_776"
+        },
+        "spend_usd": 394.8,
+        "qualifying_outcomes": 93,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.25,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 9.49,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 45,
+          "denominator": 474
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_213",
+        "detail": "Objective cost_per_outcome (first_confirmed_two_channel_cross_post); budget $135; cutoff 2026-04-10; secondary two_channel_publication_failure_rate <= 12.0%."
+      },
+      {
+        "source_id": "scope_774",
+        "detail": "Eligible placement in US Eastern (Fanout/onboarding_after_channel_connection, web). cap $135."
+      },
+      {
+        "source_id": "scope_775",
+        "detail": "Ineligible placement in US Eastern (Fanout/dashboard_before_channel_connection, web). no cap."
+      },
+      {
+        "source_id": "scope_776",
+        "detail": "Ineligible placement in US Pacific (Fanout/workspace_prompt, web). no cap."
+      },
+      {
+        "source_id": "delivery_1499",
+        "detail": "ad_58 ran in scope_774 on 2026-03-27; spend $209.01, 21020 impressions, 756 clicks."
+      },
+      {
+        "source_id": "delivery_1500",
+        "detail": "ad_61 ran in scope_774 on 2026-03-27; spend $209.01, 22171 impressions, 816 clicks."
+      },
+      {
+        "source_id": "delivery_1501",
+        "detail": "ad_58 ran in scope_775 on 2026-03-27; spend $209.01, 25938 impressions, 882 clicks."
+      },
+      {
+        "source_id": "delivery_1502",
+        "detail": "ad_61 ran in scope_775 on 2026-03-27; spend $209.01, 17231 impressions, 777 clicks."
+      },
+      {
+        "source_id": "delivery_1503",
+        "detail": "ad_58 ran in scope_776 on 2026-03-27; spend $557.37, 45029 impressions, 1261 clicks."
+      },
+      {
+        "source_id": "delivery_1504",
+        "detail": "ad_61 ran in scope_776 on 2026-03-27; spend $394.8, 30601 impressions, 1540 clicks."
+      },
+      {
+        "source_id": "outcome-report_3154",
+        "detail": "Qualifying outcome first_confirmed_two_channel_cross_post=57 for delivery_1499 (reported 2026-03-30)."
+      },
+      {
+        "source_id": "outcome-report_3156",
+        "detail": "Qualifying outcome first_confirmed_two_channel_cross_post=33 for delivery_1500 (reported 2026-03-30)."
+      },
+      {
+        "source_id": "outcome-report_3158",
+        "detail": "Qualifying outcome first_confirmed_two_channel_cross_post=30 for delivery_1501 (reported 2026-03-30)."
+      },
+      {
+        "source_id": "outcome-report_3160",
+        "detail": "Qualifying outcome first_confirmed_two_channel_cross_post=69 for delivery_1502 (reported 2026-03-30)."
+      },
+      {
+        "source_id": "outcome-report_3162",
+        "detail": "Qualifying outcome first_confirmed_two_channel_cross_post=66 for delivery_1503 (reported 2026-03-30)."
+      },
+      {
+        "source_id": "outcome-report_3164",
+        "detail": "Qualifying outcome first_confirmed_two_channel_cross_post=93 for delivery_1504 (reported 2026-03-30)."
+      },
+      {
+        "source_id": "secondary-report_1570",
+        "detail": "two_channel_publication_failure_rate was 18 of 192 over 3 days for delivery_1501."
+      },
+      {
+        "source_id": "secondary-report_1573",
+        "detail": "two_channel_publication_failure_rate was 45 of 474 over 3 days for delivery_1504."
+      },
+      {
+        "source_id": "secondary-report_1569",
+        "detail": "two_channel_publication_failure_rate was 18 of 171 over 3 days for delivery_1500."
+      },
+      {
+        "source_id": "secondary-report_1571",
+        "detail": "two_channel_publication_failure_rate was 24 of 243 over 3 days for delivery_1502."
+      },
+      {
+        "source_id": "secondary-report_1572",
+        "detail": "two_channel_publication_failure_rate was 30 of 336 over 3 days for delivery_1503."
+      },
+      {
+        "source_id": "secondary-report_1568",
+        "detail": "two_channel_publication_failure_rate was 30 of 309 over 3 days for delivery_1499."
+      }
+    ],
+    "rationale": "Based on the deterministic baseline allocation for scope_774, the next spend of $135.00 is backed by ad_58 at a confirmed cost per outcome of $3.67 with a two-channel publication failure rate of 9.71%, which meets the <= 12.0% limit. Scope_774 is the only eligible scope for this campaign with a max spend limit. No unallocated budget remains."
+  }
+}

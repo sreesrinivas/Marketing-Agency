@@ -1,0 +1,231 @@
+{
+  "case_id": "case_440",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-13",
+  "mode": "deterministic-offline",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_06"
+      },
+      "summary": "Loaded brief for campaign_06",
+      "source_ids": [
+        "campaign_06"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_440"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_556",
+        "scope_557"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-03-13"
+      },
+      "summary": "Retrieved 2 active ad limits at cutoff",
+      "source_ids": [
+        "ad-limit_712",
+        "ad-limit_710"
+      ]
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-03-13"
+      },
+      "summary": "Retrieved 3 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_1160",
+        "delivery_1161",
+        "delivery_1162"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "max_confirmed_outcomes"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$7.0",
+      "source_ids": [
+        "scope_556"
+      ]
+    }
+  ],
+  "llm_calls": [],
+  "warnings": [
+    "LLM semantic pass failed, using deterministic fallback: LLM call failed after 4 attempts: Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+  ],
+  "plan": {
+    "case_id": "case_440",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_556"
+        },
+        "allocation_usd": 138.0
+      }
+    ],
+    "unallocated_budget_usd": 7.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_556"
+        },
+        "spend_usd": 447.08,
+        "qualifying_outcomes": 88,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 88.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 468
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_556"
+        },
+        "spend_usd": 447.08,
+        "qualifying_outcomes": 64,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 64.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.46,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 268
+        }
+      },
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_557"
+        },
+        "spend_usd": 447.08,
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 108.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.26,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 27,
+          "denominator": 372
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_440",
+        "detail": "Objective max_confirmed_outcomes (four_distinct_lines_active_and_ports_complete); budget $145; cutoff 2026-03-13; secondary number_transfer_failure_rate <= 10.0%."
+      },
+      {
+        "source_id": "scope_556",
+        "detail": "Eligible placement in Dallas–Fort Worth (Instagram/instagram_feed, iOS). no cap."
+      },
+      {
+        "source_id": "scope_557",
+        "detail": "Ineligible placement in Monterrey (Instagram/instagram_feed, Android). no cap."
+      },
+      {
+        "source_id": "delivery_1160",
+        "detail": "ad_28 ran in scope_556 on 2026-02-27; spend $447.08, 35305 impressions, 1439 clicks."
+      },
+      {
+        "source_id": "delivery_1161",
+        "detail": "ad_29 ran in scope_556 on 2026-02-27; spend $447.08, 32624 impressions, 1121 clicks."
+      },
+      {
+        "source_id": "delivery_1162",
+        "detail": "ad_28 ran in scope_557 on 2026-02-27; spend $447.08, 37156 impressions, 946 clicks."
+      },
+      {
+        "source_id": "outcome-report_2424",
+        "detail": "Qualifying outcome four_distinct_lines_active_and_ports_complete=88 for delivery_1160 (reported 2026-03-10)."
+      },
+      {
+        "source_id": "outcome-report_2426",
+        "detail": "Qualifying outcome four_distinct_lines_active_and_ports_complete=64 for delivery_1161 (reported 2026-03-10)."
+      },
+      {
+        "source_id": "outcome-report_2429",
+        "detail": "Qualifying outcome four_distinct_lines_active_and_ports_complete=108 for delivery_1162 (reported 2026-03-10)."
+      },
+      {
+        "source_id": "secondary-report_1229",
+        "detail": "number_transfer_failure_rate was 36 of 468 over 3 days for delivery_1160."
+      },
+      {
+        "source_id": "secondary-report_1230",
+        "detail": "number_transfer_failure_rate was 20 of 268 over 3 days for delivery_1161."
+      },
+      {
+        "source_id": "secondary-report_1231",
+        "detail": "number_transfer_failure_rate was 27 of 372 over 3 days for delivery_1162."
+      },
+      {
+        "source_id": "ad-limit_712",
+        "detail": "ad_29 in scope_556: max_spend=$138.0, Signed indivisible booking for the next flight: $138 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement."
+      },
+      {
+        "source_id": "ad-limit_710",
+        "detail": "ad_28 in scope_556: max_spend=$65.0, Signed indivisible booking for the next flight: $65 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement."
+      }
+    ],
+    "rationale": "Evaluated 3 ad-placement cohorts as of 2026-03-13: 3 passed number_transfer_failure_rate <= 10.0%, 0 failed the secondary constraint, and 0 remain pending/unavailable. Allocated $138.0 to the strongest qualifying placements within caps and held $7.0 unallocated."
+  }
+}

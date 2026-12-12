@@ -1,0 +1,193 @@
+{
+  "case_id": "case_576",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-08",
+  "mode": "deterministic-offline",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_13"
+      },
+      "summary": "Loaded brief for campaign_13",
+      "source_ids": [
+        "campaign_13"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_576"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_1031",
+        "scope_1032"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-04-08"
+      },
+      "summary": "Retrieved 2 active ad limits at cutoff",
+      "source_ids": [
+        "ad-limit_455",
+        "ad-limit_453"
+      ]
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-04-08"
+      },
+      "summary": "Retrieved 2 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_1880",
+        "delivery_1881"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 2 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$68.0",
+      "source_ids": [
+        "scope_1032"
+      ]
+    }
+  ],
+  "llm_calls": [],
+  "warnings": [
+    "LLM semantic pass failed, using deterministic fallback: LLM call failed after 4 attempts: Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+  ],
+  "plan": {
+    "case_id": "case_576",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_1032"
+        },
+        "allocation_usd": 67.0
+      }
+    ],
+    "unallocated_budget_usd": 68.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_1031"
+        },
+        "spend_usd": 465.85,
+        "qualifying_outcomes": 95,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.9,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 8.75,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 400
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_1032"
+        },
+        "spend_usd": 465.85,
+        "qualifying_outcomes": 65,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 9.21,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 380
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_576",
+        "detail": "Objective cost_per_outcome (first_confirmed_two_channel_cross_post); budget $135; cutoff 2026-04-08; secondary two_channel_publication_failure_rate <= 12.0%."
+      },
+      {
+        "source_id": "scope_1031",
+        "detail": "Eligible placement in US Eastern (Fanout/composer_setup_prompt, web). cap $135."
+      },
+      {
+        "source_id": "scope_1032",
+        "detail": "Eligible placement in US Pacific (Fanout/composer_setup_prompt, web). cap $135."
+      },
+      {
+        "source_id": "delivery_1880",
+        "detail": "ad_58 ran in scope_1031 on 2025-08-09; spend $465.85, 31398 impressions, 959 clicks."
+      },
+      {
+        "source_id": "delivery_1881",
+        "detail": "ad_61 ran in scope_1032 on 2025-08-09; spend $465.85, 41480 impressions, 860 clicks."
+      },
+      {
+        "source_id": "outcome-report_3953",
+        "detail": "Qualifying outcome first_confirmed_two_channel_cross_post=95 for delivery_1880 (reported 2025-08-12)."
+      },
+      {
+        "source_id": "outcome-report_3955",
+        "detail": "Qualifying outcome first_confirmed_two_channel_cross_post=65 for delivery_1881 (reported 2025-08-12)."
+      },
+      {
+        "source_id": "secondary-report_1949",
+        "detail": "two_channel_publication_failure_rate was 35 of 400 over 3 days for delivery_1880."
+      },
+      {
+        "source_id": "secondary-report_1950",
+        "detail": "two_channel_publication_failure_rate was 35 of 380 over 3 days for delivery_1881."
+      },
+      {
+        "source_id": "ad-limit_455",
+        "detail": "ad_61 in scope_1032: max_spend=$67.0, Approved local backup capacity."
+      },
+      {
+        "source_id": "ad-limit_453",
+        "detail": "ad_58 in scope_1031: max_spend=$0.0, Updated operations approval for workspaces that can connect both assigned test channels. Availability is local and cannot be transferred."
+      }
+    ],
+    "rationale": "Evaluated 2 ad-placement cohorts as of 2026-04-08: 2 passed two_channel_publication_failure_rate <= 12.0%, 0 failed the secondary constraint, and 0 remain pending/unavailable. Allocated $67.0 to the strongest qualifying placements within caps and held $68.0 unallocated."
+  }
+}

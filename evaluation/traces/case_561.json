@@ -1,0 +1,297 @@
+{
+  "case_id": "case_561",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-19",
+  "mode": "deterministic-offline",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_15"
+      },
+      "summary": "Loaded brief for campaign_15",
+      "source_ids": [
+        "campaign_15"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_561"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_187",
+        "scope_188"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-12-19"
+      },
+      "summary": "Retrieved 0 active ad limits at cutoff",
+      "source_ids": []
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-12-19"
+      },
+      "summary": "Retrieved 3 deliveries, 2 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_614",
+        "delivery_615",
+        "delivery_616"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_166",
+          "ad_67",
+          "ad_68"
+        ]
+      },
+      "summary": "Inspected 3 local image/video creatives",
+      "source_ids": [
+        "ad_166",
+        "ad_67",
+        "ad_68"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_187"
+      ]
+    }
+  ],
+  "llm_calls": [],
+  "warnings": [
+    "LLM semantic pass failed, using deterministic fallback: LLM call failed after 4 attempts: Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+  ],
+  "plan": {
+    "case_id": "case_561",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_187"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_187"
+        },
+        "spend_usd": 641.41,
+        "qualifying_outcomes": 98,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.54,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 7.29,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 49,
+          "denominator": 672
+        }
+      },
+      {
+        "ad_variant_id": "ad_166",
+        "scope": {
+          "scope_id": "scope_187"
+        },
+        "spend_usd": 641.41,
+        "qualifying_outcomes": 161,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.98,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": null,
+          "numerator": null,
+          "denominator": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_188"
+        },
+        "spend_usd": 545.16,
+        "qualifying_outcomes": 196,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.78,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 6.54,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 49,
+          "denominator": 749
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_67",
+        "element": "primary copy",
+        "proposed_change": "Test a clearer qualifying-action instruction in the opening copy while holding audience, placement, and CTA fixed.",
+        "reference": null,
+        "reason": "Isolates copy clarity impact on qualifying outcomes without confounding placement changes.",
+        "source_id": "ad_67"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_561",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "This is the Red Bull control in Greater London. Arm B contains the change. Added an opening line to the existing ad copy. The caption opens with “Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.” The button reads “Learn more”.",
+          "This is the Red Bull treatment in Greater London. Added an opening line to the existing ad copy. The caption opens with “Check participating retailers for the featured multipack before the holidays.” The button reads “Learn more”."
+        ],
+        "held_fixed": [
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Red Bull control ran on Instagram feed in Greater London on 2026-12-05.",
+          "Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Red Bull treatment ran on Instagram feed in Greater London on 2026-12-05."
+        ],
+        "finding": "arm_01 (ad_67, delivery_614): spend=$641.41, outcomes=98, $6.54/outcome, stock_related_cancellation_rate=7.29% (49/672, passes <=8.0%); arm_02 (ad_166, delivery_615): spend=$641.41, outcomes=161, $3.98/outcome, stock_related_cancellation_rate=pending/unavailable",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Control (current rollout creative)",
+          "Treatment (proposed single-element edit)"
+        ],
+        "varied": [
+          "Single isolated creative element"
+        ],
+        "held_fixed": [
+          "Eligible audience",
+          "Placement",
+          "Offer",
+          "CTA",
+          "Arm spend"
+        ],
+        "finding": null,
+        "decision_rule": "Switch only if cost_per_outcome improves and stock_related_cancellation_rate stays <= 8.0% after both arms settle.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_561",
+        "detail": "Objective cost_per_outcome (fulfilled_featured_multipack_order); budget $145; cutoff 2026-12-19; secondary stock_related_cancellation_rate <= 8.0%."
+      },
+      {
+        "source_id": "scope_187",
+        "detail": "Eligible placement in Greater London (Instagram/instagram_feed, iOS). cap $145."
+      },
+      {
+        "source_id": "scope_188",
+        "detail": "Ineligible placement in West Midlands (Instagram/instagram_feed, Android). no cap."
+      },
+      {
+        "source_id": "delivery_614",
+        "detail": "ad_67 ran in scope_187 on 2026-12-05; spend $641.41, 53365 impressions, 2048 clicks."
+      },
+      {
+        "source_id": "delivery_615",
+        "detail": "ad_166 ran in scope_187 on 2026-12-05; spend $641.41, 53365 impressions, 2525 clicks."
+      },
+      {
+        "source_id": "delivery_616",
+        "detail": "ad_68 ran in scope_188 on 2026-12-05; spend $545.16, 32797 impressions, 2480 clicks."
+      },
+      {
+        "source_id": "outcome-report_1284",
+        "detail": "Qualifying outcome fulfilled_featured_multipack_order=98 for delivery_614 (reported 2026-12-13)."
+      },
+      {
+        "source_id": "outcome-report_1286",
+        "detail": "Qualifying outcome fulfilled_featured_multipack_order=161 for delivery_615 (reported 2026-12-13)."
+      },
+      {
+        "source_id": "outcome-report_1288",
+        "detail": "Qualifying outcome fulfilled_featured_multipack_order=196 for delivery_616 (reported 2026-12-13)."
+      },
+      {
+        "source_id": "secondary-report_706",
+        "detail": "stock_related_cancellation_rate was 49 of 672 over 3 days for delivery_614."
+      },
+      {
+        "source_id": "secondary-report_707",
+        "detail": "stock_related_cancellation_rate pending for delivery_615 (expected 2026-12-23)."
+      },
+      {
+        "source_id": "secondary-report_709",
+        "detail": "stock_related_cancellation_rate was 49 of 749 over 3 days for delivery_616."
+      },
+      {
+        "source_id": "ab-test_561",
+        "detail": "Completed A/B comparison reported 2026-12-17: This is the Red Bull control in Greater London. Arm B contains the change. Added an opening line to the existing ad copy. The caption opens with “Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.” The button reads “Learn more”."
+      }
+    ],
+    "rationale": "Evaluated 3 ad-placement cohorts as of 2026-12-19: 2 passed stock_related_cancellation_rate <= 8.0%, 0 failed the secondary constraint, and 1 remain pending/unavailable. Allocated $145.0 to the strongest qualifying placements within caps and held $0.0 unallocated."
+  }
+}

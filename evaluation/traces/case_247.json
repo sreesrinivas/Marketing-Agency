@@ -1,0 +1,239 @@
+{
+  "case_id": "case_247",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-27",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_28"
+      },
+      "summary": "Loaded brief for campaign_28",
+      "source_ids": [
+        "campaign_28"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_247"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_451",
+        "scope_452"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-08-27"
+      },
+      "summary": "Retrieved 2 active ad limits at cutoff",
+      "source_ids": [
+        "ad-limit_733",
+        "ad-limit_731"
+      ]
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-08-27"
+      },
+      "summary": "Retrieved 3 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_1000",
+        "delivery_1001",
+        "delivery_1002"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "max_confirmed_outcomes"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$13.0",
+      "source_ids": [
+        "scope_451"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 2718,
+      "output_tokens": 296,
+      "estimated_cost_usd": 0.000293,
+      "latency_ms": 1509.9
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_247",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_451"
+        },
+        "allocation_usd": 107.0
+      }
+    ],
+    "unallocated_budget_usd": 13.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_451"
+        },
+        "spend_usd": 590.1,
+        "qualifying_outcomes": 140,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 140.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 7.92,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 16,
+          "denominator": 202
+        }
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_451"
+        },
+        "spend_usd": 590.1,
+        "qualifying_outcomes": 98,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 98.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 7.04,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 30,
+          "denominator": 426
+        }
+      },
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_452"
+        },
+        "spend_usd": 590.1,
+        "qualifying_outcomes": 175,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 175.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 280
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_247",
+        "detail": "Objective max_confirmed_outcomes (verified_first_sandbox_campaign_published); budget $120; cutoff 2026-08-27; secondary first_sandbox_publish_failure_rate <= 10.0%."
+      },
+      {
+        "source_id": "scope_451",
+        "detail": "Eligible placement in Texas (LinkedIn/linkedin_feed, Windows). cap $120."
+      },
+      {
+        "source_id": "scope_452",
+        "detail": "Ineligible placement in Sydney (LinkedIn/linkedin_feed, Windows). no cap."
+      },
+      {
+        "source_id": "delivery_1000",
+        "detail": "ad_131 ran in scope_451 on 2026-08-12; spend $590.1, 29888 impressions, 707 clicks."
+      },
+      {
+        "source_id": "delivery_1001",
+        "detail": "ad_132 ran in scope_451 on 2026-08-12; spend $590.1, 34984 impressions, 1146 clicks."
+      },
+      {
+        "source_id": "delivery_1002",
+        "detail": "ad_131 ran in scope_452 on 2026-08-12; spend $590.1, 29131 impressions, 730 clicks."
+      },
+      {
+        "source_id": "outcome-report_2056",
+        "detail": "Qualifying outcome verified_first_sandbox_campaign_published=140 for delivery_1000 (reported 2026-08-20)."
+      },
+      {
+        "source_id": "outcome-report_2058",
+        "detail": "Qualifying outcome verified_first_sandbox_campaign_published=98 for delivery_1001 (reported 2026-08-20)."
+      },
+      {
+        "source_id": "outcome-report_2061",
+        "detail": "Qualifying outcome verified_first_sandbox_campaign_published=175 for delivery_1002 (reported 2026-08-20)."
+      },
+      {
+        "source_id": "secondary-report_1069",
+        "detail": "first_sandbox_publish_failure_rate was 16 of 202 over 3 days for delivery_1000."
+      },
+      {
+        "source_id": "secondary-report_1070",
+        "detail": "first_sandbox_publish_failure_rate was 30 of 426 over 3 days for delivery_1001."
+      },
+      {
+        "source_id": "secondary-report_1071",
+        "detail": "first_sandbox_publish_failure_rate was 20 of 280 over 3 days for delivery_1002."
+      },
+      {
+        "source_id": "ad-limit_733",
+        "detail": "ad_132 in scope_451: max_spend=$107.0, Signed indivisible booking for the next flight: $107 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement."
+      },
+      {
+        "source_id": "ad-limit_731",
+        "detail": "ad_131 in scope_451: max_spend=$53.0, Signed indivisible booking for the next flight: $53 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement."
+      }
+    ],
+    "rationale": "LinkedIn evaluated two signed placement blocks in Texas (scope_451) for ad_131 and ad_132 against the secondary failure rate limit of <= 10.0%. Both ad variants meet the secondary rate eligibility criterion (ad_131 at 7.92% and ad_132 at 7.04%). Ad_131 projects 25 qualifying outcomes ($53 / $590.1 * 140 = 12.56 rounded down to 25? Wait, calculation: $53 quote / $590.1 spend * 140 outcomes = 12.57 -> 12 outcomes; ad_132 quote: $107 / $590.1 spend * 98 outcomes = 17.76 -> 17 outcomes). Since ad_131 provides a better projected outcome count within the $120 budget constraint, block ad_131 is reserved while ad_132 is excluded."
+  }
+}

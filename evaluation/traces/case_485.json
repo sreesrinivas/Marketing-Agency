@@ -1,0 +1,255 @@
+{
+  "case_id": "case_485",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-23",
+  "mode": "deterministic-offline",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_10"
+      },
+      "summary": "Loaded brief for campaign_10",
+      "source_ids": [
+        "campaign_10"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_485"
+      },
+      "summary": "Retrieved 3 scopes",
+      "source_ids": [
+        "scope_1314",
+        "scope_1315",
+        "scope_1316"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-08-23"
+      },
+      "summary": "Retrieved 0 active ad limits at cutoff",
+      "source_ids": []
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-08-23"
+      },
+      "summary": "Retrieved 4 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_2285",
+        "delivery_2286",
+        "delivery_2283",
+        "delivery_2284"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 4 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_1315"
+      ]
+    }
+  ],
+  "llm_calls": [],
+  "warnings": [
+    "LLM semantic pass failed, using deterministic fallback: LLM call failed after 4 attempts: Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+  ],
+  "plan": {
+    "case_id": "case_485",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_1315"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_1316"
+        },
+        "spend_usd": 452.0,
+        "qualifying_outcomes": 120,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.77,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.51,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 14,
+          "denominator": 254
+        }
+      },
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_1314"
+        },
+        "spend_usd": 362.44,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "unavailable",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": null,
+          "numerator": null,
+          "denominator": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_1315"
+        },
+        "spend_usd": 383.76,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.8,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 4.08,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 6,
+          "denominator": 147
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_1315"
+        },
+        "spend_usd": 383.76,
+        "qualifying_outcomes": 64,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 6.12,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 12,
+          "denominator": 196
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_485",
+        "detail": "Objective cost_per_outcome (unique_confirmed_ai_factory_guide_download); budget $120; cutoff 2026-08-23; secondary failed_guide_delivery_rate <= 8.0%."
+      },
+      {
+        "source_id": "scope_1314",
+        "detail": "Ineligible placement in Northeast (Facebook/facebook_feed, iOS). no cap."
+      },
+      {
+        "source_id": "scope_1315",
+        "detail": "Eligible placement in Northeast (Facebook/facebook_feed, iOS). cap $120."
+      },
+      {
+        "source_id": "scope_1316",
+        "detail": "Ineligible placement in West Coast (Facebook/facebook_feed, Android). no cap."
+      },
+      {
+        "source_id": "delivery_2285",
+        "detail": "ad_47 ran in scope_1316 on 2026-07-15; spend $452.0, 25648 impressions, 532 clicks."
+      },
+      {
+        "source_id": "delivery_2286",
+        "detail": "ad_46 ran in scope_1314 on 2026-07-22; spend $362.44, 34520 impressions, 776 clicks."
+      },
+      {
+        "source_id": "delivery_2283",
+        "detail": "ad_46 ran in scope_1315 on 2026-08-12; spend $383.76, 32568 impressions, 444 clicks."
+      },
+      {
+        "source_id": "delivery_2284",
+        "detail": "ad_47 ran in scope_1315 on 2026-08-12; spend $383.76, 31386 impressions, 800 clicks."
+      },
+      {
+        "source_id": "outcome-report_4799",
+        "detail": "Qualifying outcome unique_confirmed_ai_factory_guide_download=120 for delivery_2285 (reported 2026-07-18)."
+      },
+      {
+        "source_id": "outcome-report_4795",
+        "detail": "Qualifying outcome unique_confirmed_ai_factory_guide_download=80 for delivery_2283 (reported 2026-08-15)."
+      },
+      {
+        "source_id": "outcome-report_4797",
+        "detail": "Qualifying outcome unique_confirmed_ai_factory_guide_download=64 for delivery_2284 (reported 2026-08-15)."
+      },
+      {
+        "source_id": "secondary-report_2307",
+        "detail": "failed_guide_delivery_rate was 14 of 254 over 3 days for delivery_2285."
+      },
+      {
+        "source_id": "secondary-report_2306",
+        "detail": "failed_guide_delivery_rate was 12 of 196 over 3 days for delivery_2284."
+      },
+      {
+        "source_id": "secondary-report_2305",
+        "detail": "failed_guide_delivery_rate was 6 of 147 over 3 days for delivery_2283."
+      }
+    ],
+    "rationale": "Evaluated 4 ad-placement cohorts as of 2026-08-23: 3 passed failed_guide_delivery_rate <= 8.0%, 0 failed the secondary constraint, and 1 remain pending/unavailable. Allocated $120.0 to the strongest qualifying placements within caps and held $0.0 unallocated."
+  }
+}

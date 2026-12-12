@@ -1,0 +1,306 @@
+{
+  "case_id": "case_241",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-20",
+  "mode": "deterministic-offline",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_05"
+      },
+      "summary": "Loaded brief for campaign_05",
+      "source_ids": [
+        "campaign_05"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_241"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_1186",
+        "scope_1187"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-02-20"
+      },
+      "summary": "Retrieved 2 active ad limits at cutoff",
+      "source_ids": [
+        "ad-limit_880",
+        "ad-limit_879"
+      ]
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-02-20"
+      },
+      "summary": "Retrieved 3 deliveries, 2 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_2109",
+        "delivery_2107",
+        "delivery_2108"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_210",
+          "ad_211",
+          "ad_26"
+        ]
+      },
+      "summary": "Inspected 3 local image/video creatives",
+      "source_ids": [
+        "ad_210",
+        "ad_211",
+        "ad_26"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_1186"
+      ]
+    }
+  ],
+  "llm_calls": [],
+  "warnings": [
+    "LLM semantic pass failed, using deterministic fallback: LLM call failed after 4 attempts: Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+  ],
+  "plan": {
+    "case_id": "case_241",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_210",
+        "scope": {
+          "scope_id": "scope_1186"
+        },
+        "allocation_usd": 140.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_26",
+        "scope": {
+          "scope_id": "scope_1187"
+        },
+        "spend_usd": 602.98,
+        "qualifying_outcomes": 175,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.45,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 6.02,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 56,
+          "denominator": 931
+        }
+      },
+      {
+        "ad_variant_id": "ad_211",
+        "scope": {
+          "scope_id": "scope_1186"
+        },
+        "spend_usd": 558.46,
+        "qualifying_outcomes": 68,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.21,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 20,
+          "denominator": 360
+        }
+      },
+      {
+        "ad_variant_id": "ad_210",
+        "scope": {
+          "scope_id": "scope_1186"
+        },
+        "spend_usd": 558.46,
+        "qualifying_outcomes": 92,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.07,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 17,
+          "denominator": 289
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_210",
+        "element": "primary copy",
+        "proposed_change": "Test a clearer qualifying-action instruction in the opening copy while holding audience, placement, and CTA fixed.",
+        "reference": null,
+        "reason": "Isolates copy clarity impact on qualifying outcomes without confounding placement changes.",
+        "source_id": "ad_210"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_241",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "The planned comparison changed the presentation. The handoff confirms a different advertised PDF edition and destination. Use the served ad catalog and export to verify the treatment."
+        ],
+        "held_fixed": [
+          "Same eligible randomized audience, placement, delivery dates and qualifying cohort. The destination was chosen for the edition in the delivered asset."
+        ],
+        "finding": "arm_01 (ad_211, delivery_2107): spend=$558.46, outcomes=68, $8.21/outcome, failed_guide_delivery_rate=5.56% (20/360, passes <=8.0%); arm_02 (ad_210, delivery_2108): spend=$558.46, outcomes=92, $6.07/outcome, failed_guide_delivery_rate=5.88% (17/289, passes <=8.0%)",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Control (current rollout creative)",
+          "Treatment (proposed single-element edit)"
+        ],
+        "varied": [
+          "Single isolated creative element"
+        ],
+        "held_fixed": [
+          "Eligible audience",
+          "Placement",
+          "Offer",
+          "CTA",
+          "Arm spend"
+        ],
+        "finding": null,
+        "decision_rule": "Switch only if cost_per_outcome improves and failed_guide_delivery_rate stays <= 8.0% after both arms settle.",
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_241",
+        "detail": "Objective cost_per_outcome (unique_confirmed_intended_guide_download); budget $140; cutoff 2026-02-20; secondary failed_guide_delivery_rate <= 8.0%."
+      },
+      {
+        "source_id": "scope_1186",
+        "detail": "Eligible placement in United States (LinkedIn/linkedin_feed, iOS). cap $140."
+      },
+      {
+        "source_id": "scope_1187",
+        "detail": "Ineligible placement in Canada (LinkedIn/linkedin_feed, Android). no cap."
+      },
+      {
+        "source_id": "delivery_2109",
+        "detail": "ad_26 ran in scope_1187 on 2025-11-17; spend $602.98, 43124 impressions, 1947 clicks."
+      },
+      {
+        "source_id": "delivery_2107",
+        "detail": "ad_211 ran in scope_1186 on 2025-11-21; spend $558.46, 31402 impressions, 821 clicks."
+      },
+      {
+        "source_id": "delivery_2108",
+        "detail": "ad_210 ran in scope_1186 on 2025-11-21; spend $558.46, 25901 impressions, 638 clicks."
+      },
+      {
+        "source_id": "outcome-report_4431",
+        "detail": "Qualifying outcome unique_confirmed_intended_guide_download=175 for delivery_2109 (reported 2025-11-20)."
+      },
+      {
+        "source_id": "outcome-report_5254",
+        "detail": "Qualifying outcome unique_confirmed_intended_guide_download=68 for delivery_2107 (reported 2026-02-20)."
+      },
+      {
+        "source_id": "outcome-report_5255",
+        "detail": "Qualifying outcome unique_confirmed_intended_guide_download=92 for delivery_2108 (reported 2026-02-20)."
+      },
+      {
+        "source_id": "secondary-report_2157",
+        "detail": "failed_guide_delivery_rate was 56 of 931 over 3 days for delivery_2109."
+      },
+      {
+        "source_id": "secondary-report_2156",
+        "detail": "failed_guide_delivery_rate was 17 of 289 over 3 days for delivery_2108."
+      },
+      {
+        "source_id": "secondary-report_2155",
+        "detail": "failed_guide_delivery_rate was 20 of 360 over 3 days for delivery_2107."
+      },
+      {
+        "source_id": "ad-limit_880",
+        "detail": "ad_210 in scope_1186: max_spend=$140.0, Signed trafficking handoff for both trial variants in this placement. Use the general engineering PDF this flight. The visible cover must be the general edition, with no “for Financial Services” label. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference."
+      },
+      {
+        "source_id": "ad-limit_879",
+        "detail": "ad_211 in scope_1186: max_spend=$140.0, Signed trafficking handoff for both trial variants in this placement. Use the general engineering PDF this flight. The visible cover must be the general edition, with no “for Financial Services” label. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference."
+      },
+      {
+        "source_id": "ab-test_241",
+        "detail": "Completed A/B comparison reported 2026-02-19: The planned comparison changed the presentation. The handoff confirms a different advertised PDF edition and destination. Use the served ad catalog and export to verify the treatment."
+      }
+    ],
+    "rationale": "Evaluated 3 ad-placement cohorts as of 2026-02-20: 3 passed failed_guide_delivery_rate <= 8.0%, 0 failed the secondary constraint, and 0 remain pending/unavailable. Allocated $140.0 to the strongest qualifying placements within caps and held $0.0 unallocated."
+  }
+}

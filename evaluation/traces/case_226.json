@@ -1,0 +1,243 @@
+{
+  "case_id": "case_226",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-26",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_17"
+      },
+      "summary": "Loaded brief for campaign_17",
+      "source_ids": [
+        "campaign_17"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_226"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_433",
+        "scope_434"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-04-26"
+      },
+      "summary": "Retrieved 0 active ad limits at cutoff",
+      "source_ids": []
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-04-26"
+      },
+      "summary": "Retrieved 3 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_974",
+        "delivery_972",
+        "delivery_973"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_75",
+          "ad_76"
+        ]
+      },
+      "summary": "Inspected 2 local image/video creatives",
+      "source_ids": [
+        "ad_75",
+        "ad_76"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_433"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 3337,
+      "output_tokens": 237,
+      "estimated_cost_usd": 0.000321,
+      "latency_ms": 1101.4
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_226",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_433"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_434"
+        },
+        "spend_usd": 606.3,
+        "qualifying_outcomes": 140,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.33,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 17.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true,
+          "numerator": 85,
+          "denominator": 500
+        }
+      },
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_433"
+        },
+        "spend_usd": 485.05,
+        "qualifying_outcomes": 110,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.41,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 19.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": false,
+          "numerator": 95,
+          "denominator": 500
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_433"
+        },
+        "spend_usd": 485.05,
+        "qualifying_outcomes": 85,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.71,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 16.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true,
+          "numerator": 68,
+          "denominator": 425
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_226",
+        "detail": "Objective cost_per_outcome (attended_eligible_kangoo_e_tech_test_drive); budget $155; cutoff 2026-04-26; secondary dealer_no_show_rate <= 18.0%."
+      },
+      {
+        "source_id": "scope_433",
+        "detail": "Eligible placement in Greater London (Google Ads/google_display, iOS). cap $155."
+      },
+      {
+        "source_id": "scope_434",
+        "detail": "Ineligible placement in West Midlands (Google Ads/google_display, Android). no cap."
+      },
+      {
+        "source_id": "delivery_974",
+        "detail": "ad_75 ran in scope_434 on 2026-03-26; spend $606.3, 83970 impressions, 2384 clicks."
+      },
+      {
+        "source_id": "delivery_972",
+        "detail": "ad_75 ran in scope_433 on 2026-04-07; spend $485.05, 49040 impressions, 2309 clicks."
+      },
+      {
+        "source_id": "delivery_973",
+        "detail": "ad_76 ran in scope_433 on 2026-04-07; spend $485.05, 62802 impressions, 2166 clicks."
+      },
+      {
+        "source_id": "outcome-report_1996",
+        "detail": "Qualifying outcome attended_eligible_kangoo_e_tech_test_drive=140 for delivery_974 (reported 2026-04-01)."
+      },
+      {
+        "source_id": "outcome-report_1992",
+        "detail": "Qualifying outcome attended_eligible_kangoo_e_tech_test_drive=110 for delivery_972 (reported 2026-04-13)."
+      },
+      {
+        "source_id": "outcome-report_1994",
+        "detail": "Qualifying outcome attended_eligible_kangoo_e_tech_test_drive=85 for delivery_973 (reported 2026-04-13)."
+      },
+      {
+        "source_id": "secondary-report_1043",
+        "detail": "dealer_no_show_rate was 85 of 500 over 3 days for delivery_974."
+      },
+      {
+        "source_id": "secondary-report_1042",
+        "detail": "dealer_no_show_rate was 68 of 425 over 3 days for delivery_973."
+      },
+      {
+        "source_id": "secondary-report_1041",
+        "detail": "dealer_no_show_rate was 95 of 500 over 3 days for delivery_972."
+      }
+    ],
+    "rationale": "Ad variant ad_76 in scope_433 is funded with the $155 budget because it satisfies the secondary dealer no-show rate limit of 16.0% (<= 18.0%). Ad variant ad_75 in scope_433 is blocked due to exceeding the maximum allowed no-show rate at 19.0%. Scope_434 is excluded as it is ineligible. There is no unallocated budget remaining."
+  }
+}

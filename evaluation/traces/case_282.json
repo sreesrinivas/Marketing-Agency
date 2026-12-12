@@ -1,0 +1,246 @@
+{
+  "case_id": "case_282",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-15",
+  "mode": "deterministic-offline",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_07"
+      },
+      "summary": "Loaded brief for campaign_07",
+      "source_ids": [
+        "campaign_07"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_282"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_471",
+        "scope_472"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-05-15"
+      },
+      "summary": "Retrieved 2 active ad limits at cutoff",
+      "source_ids": [
+        "ad-limit_748",
+        "ad-limit_746"
+      ]
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-05-15"
+      },
+      "summary": "Retrieved 3 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_1031",
+        "delivery_1032",
+        "delivery_1033"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "net_value"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_33",
+          "ad_34"
+        ]
+      },
+      "summary": "Inspected 2 local image/video creatives",
+      "source_ids": [
+        "ad_33",
+        "ad_34"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_471"
+      ]
+    }
+  ],
+  "llm_calls": [],
+  "warnings": [
+    "LLM semantic pass failed, using deterministic fallback: LLM call failed after 4 attempts: Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+  ],
+  "plan": {
+    "case_id": "case_282",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_471"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_471"
+        },
+        "spend_usd": 904.12,
+        "qualifying_outcomes": 196,
+        "primary": {
+          "name": "net_value",
+          "value": 144.48,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 7.63,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 63,
+          "denominator": 826
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_471"
+        },
+        "spend_usd": 904.12,
+        "qualifying_outcomes": 154,
+        "primary": {
+          "name": "net_value",
+          "value": 443.38,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 7.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 35,
+          "denominator": 483
+        }
+      },
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_472"
+        },
+        "spend_usd": 904.12,
+        "qualifying_outcomes": 231,
+        "primary": {
+          "name": "net_value",
+          "value": 331.73,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 7.09,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 63,
+          "denominator": 889
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_282",
+        "detail": "Objective net_value (retained_eligible_stack_case_order); budget $150; cutoff 2026-05-15; secondary eligible_case_return_rate <= 10.0%."
+      },
+      {
+        "source_id": "scope_471",
+        "detail": "Eligible placement in Mumbai (Facebook/facebook_feed, iOS). cap $150."
+      },
+      {
+        "source_id": "scope_472",
+        "detail": "Ineligible placement in Dubai (Facebook/facebook_feed, iOS). no cap."
+      },
+      {
+        "source_id": "delivery_1031",
+        "detail": "ad_33 ran in scope_471 on 2026-05-04; spend $904.12, 119743 impressions, 2400 clicks."
+      },
+      {
+        "source_id": "delivery_1032",
+        "detail": "ad_34 ran in scope_471 on 2026-05-04; spend $904.12, 128939 impressions, 4128 clicks."
+      },
+      {
+        "source_id": "delivery_1033",
+        "detail": "ad_33 ran in scope_472 on 2026-05-04; spend $904.12, 79102 impressions, 3337 clicks."
+      },
+      {
+        "source_id": "outcome-report_2130",
+        "detail": "Qualifying outcome retained_eligible_stack_case_order=196 for delivery_1031 (reported 2026-05-11)."
+      },
+      {
+        "source_id": "outcome-report_2132",
+        "detail": "Qualifying outcome retained_eligible_stack_case_order=154 for delivery_1032 (reported 2026-05-11)."
+      },
+      {
+        "source_id": "outcome-report_2135",
+        "detail": "Qualifying outcome retained_eligible_stack_case_order=231 for delivery_1033 (reported 2026-05-11)."
+      },
+      {
+        "source_id": "secondary-report_1102",
+        "detail": "eligible_case_return_rate was 63 of 889 over 7 days for delivery_1033."
+      },
+      {
+        "source_id": "secondary-report_1100",
+        "detail": "eligible_case_return_rate was 63 of 826 over 7 days for delivery_1031."
+      },
+      {
+        "source_id": "secondary-report_1101",
+        "detail": "eligible_case_return_rate was 35 of 483 over 7 days for delivery_1032."
+      },
+      {
+        "source_id": "ad-limit_748",
+        "detail": "ad_34 in scope_471: max_spend=$150.0, Signed account finance terms for this full $150 booking. Contribution is $9.40 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only."
+      },
+      {
+        "source_id": "ad-limit_746",
+        "detail": "ad_33 in scope_471: max_spend=$150.0, Signed account finance terms for this full $150 booking. Contribution is $6.00 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only."
+      }
+    ],
+    "rationale": "Evaluated 3 ad-placement cohorts as of 2026-05-15: 3 passed eligible_case_return_rate <= 10.0%, 0 failed the secondary constraint, and 0 remain pending/unavailable. Allocated $150.0 to the strongest qualifying placements within caps and held $0.0 unallocated."
+  }
+}

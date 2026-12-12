@@ -1,0 +1,371 @@
+{
+  "case_id": "case_86",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-07",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_27"
+      },
+      "summary": "Loaded brief for campaign_27",
+      "source_ids": [
+        "campaign_27"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_86"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_1106",
+        "scope_1107"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-05-07"
+      },
+      "summary": "Retrieved 2 active ad limits at cutoff",
+      "source_ids": [
+        "ad-limit_868",
+        "ad-limit_867"
+      ]
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-05-07"
+      },
+      "summary": "Retrieved 3 deliveries, 2 A/B rows, 6 video segments",
+      "source_ids": [
+        "delivery_1997",
+        "delivery_1995",
+        "delivery_1996"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_130",
+          "ad_208",
+          "ad_209"
+        ]
+      },
+      "summary": "Inspected 3 local image/video creatives",
+      "source_ids": [
+        "ad_130",
+        "ad_208",
+        "ad_209"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_1106"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "vlm_media_inspection",
+      "input_tokens": 5640,
+      "output_tokens": 475,
+      "estimated_cost_usd": 0.000566,
+      "latency_ms": 3246.4
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "vlm_media_inspection",
+      "input_tokens": 3474,
+      "output_tokens": 314,
+      "estimated_cost_usd": 0.000355,
+      "latency_ms": 2024.1
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "vlm_media_inspection",
+      "input_tokens": 3474,
+      "output_tokens": 390,
+      "estimated_cost_usd": 0.000378,
+      "latency_ms": 1738.2
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 5690,
+      "output_tokens": 848,
+      "estimated_cost_usd": 0.000681,
+      "latency_ms": 2749.5
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_86",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_208",
+        "scope": {
+          "scope_id": "scope_1106"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_130",
+        "scope": {
+          "scope_id": "scope_1107"
+        },
+        "spend_usd": 835.44,
+        "qualifying_outcomes": 168,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.97,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.19,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 80,
+          "denominator": 1112
+        }
+      },
+      {
+        "ad_variant_id": "ad_208",
+        "scope": {
+          "scope_id": "scope_1106"
+        },
+        "spend_usd": 791.44,
+        "qualifying_outcomes": 101,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.84,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 6.52,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 368
+        }
+      },
+      {
+        "ad_variant_id": "ad_209",
+        "scope": {
+          "scope_id": "scope_1106"
+        },
+        "spend_usd": 791.44,
+        "qualifying_outcomes": 75,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.55,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 432
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_208",
+        "element": "Opening scene & product introduction",
+        "proposed_change": "Incorporate the multi-flavor hand-held pack shot sequence from ad_209 into the opening seconds while retaining the train rider context.",
+        "reference": "ad_209 timeline 00:00-00:02.660",
+        "reason": "Ad 208 meets the commuter placement requirement but underperforms ad 209 in early engagement metrics (segment cta_clicks), suggesting that adding multi-flavor pack visibility early can improve performance.",
+        "source_id": "ad_209"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_86",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Ad variant presentation (ad_208 vs ad_209)"
+        ],
+        "held_fixed": [
+          "Eligible randomized audience",
+          "Placement",
+          "Delivery dates",
+          "Qualifying cohort",
+          "Offer",
+          "Destination"
+        ],
+        "finding": "Arm 02 (ad_208) achieved a confirmed cost per outcome of $7.84 with a 6.52% substitution rate, whereas arm_01 (ad_209) recorded a cost per outcome of $10.55 with a 7.41% substitution rate, confirming ad_208 as the superior performer for cost efficiency under the active ad limit.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_208_original",
+          "ad_208_modified_opening"
+        ],
+        "varied": [
+          "Opening visual presentation (adding multi-flavor pack shot in the first 3 seconds)"
+        ],
+        "held_fixed": [
+          "Commuter-story train rider context",
+          "Audience (Adults 55+ in Northeast US)",
+          "Platform (YouTube in-feed)",
+          "Offer",
+          "Destination",
+          "CTA ('Shop Now')"
+        ],
+        "finding": null,
+        "decision_rule": "Select the variant that achieves a lower cost per outcome while maintaining a featured bar substitution rate <= 10.0% over a 7-day test window.",
+        "estimated_cost_usd": 160.0,
+        "available_for_test_usd": 0.0,
+        "fits_budget": false,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_86",
+        "detail": "Objective cost_per_outcome (retained_order_with_featured_creme_bar); budget $160; cutoff 2026-05-07; secondary featured_bar_substitution_rate <= 10.0%."
+      },
+      {
+        "source_id": "scope_1106",
+        "detail": "Eligible placement in Northeast (YouTube/youtube_in_feed, iOS). cap $160."
+      },
+      {
+        "source_id": "scope_1107",
+        "detail": "Ineligible placement in Midwest (YouTube/youtube_in_feed, Android). no cap."
+      },
+      {
+        "source_id": "delivery_1997",
+        "detail": "ad_130 ran in scope_1107 on 2026-04-10; spend $835.44, 78368 impressions, 3713 clicks."
+      },
+      {
+        "source_id": "delivery_1995",
+        "detail": "ad_208 ran in scope_1106 on 2026-04-24; spend $791.44, 65523 impressions, 1581 clicks."
+      },
+      {
+        "source_id": "delivery_1996",
+        "detail": "ad_209 ran in scope_1106 on 2026-04-24; spend $791.44, 68196 impressions, 2059 clicks."
+      },
+      {
+        "source_id": "outcome-report_4196",
+        "detail": "Qualifying outcome retained_order_with_featured_creme_bar=168 for delivery_1997 (reported 2026-04-15)."
+      },
+      {
+        "source_id": "outcome-report_5250",
+        "detail": "Qualifying outcome retained_order_with_featured_creme_bar=101 for delivery_1995 (reported 2026-05-07)."
+      },
+      {
+        "source_id": "outcome-report_5251",
+        "detail": "Qualifying outcome retained_order_with_featured_creme_bar=75 for delivery_1996 (reported 2026-05-07)."
+      },
+      {
+        "source_id": "secondary-report_2061",
+        "detail": "featured_bar_substitution_rate was 80 of 1112 over 3 days for delivery_1997."
+      },
+      {
+        "source_id": "secondary-report_2059",
+        "detail": "featured_bar_substitution_rate was 24 of 368 over 3 days for delivery_1995."
+      },
+      {
+        "source_id": "secondary-report_2060",
+        "detail": "featured_bar_substitution_rate was 32 of 432 over 3 days for delivery_1996."
+      },
+      {
+        "source_id": "ad-limit_868",
+        "detail": "ad_209 in scope_1106: max_spend=$160.0, Signed trafficking handoff for both trial variants in this placement. The commuter-story placement must introduce the bar with the train rider visibly holding it. An isolated pack shot cannot fill this reservation. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+      },
+      {
+        "source_id": "ad-limit_867",
+        "detail": "ad_208 in scope_1106: max_spend=$160.0, Signed trafficking handoff for both trial variants in this placement. The commuter-story placement must introduce the bar with the train rider visibly holding it. An isolated pack shot cannot fill this reservation. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement."
+      },
+      {
+        "source_id": "ab-test_86",
+        "detail": "Completed A/B comparison reported 2026-05-06: The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment."
+      },
+      {
+        "source_id": "video-segment_606",
+        "detail": "delivery_1995 segment 0-1000ms: 15070->11905 playbacks, 47 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_607",
+        "detail": "delivery_1995 segment 1000-2219ms: 11905->9343 playbacks, 79 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_608",
+        "detail": "delivery_1995 segment 2219-3100ms: 9343->8288 playbacks, 63 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_603",
+        "detail": "delivery_1996 segment 0-1000ms: 15685->12391 playbacks, 61 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_604",
+        "detail": "delivery_1996 segment 1000-2220ms: 12391->9724 playbacks, 102 CTA clicks."
+      },
+      {
+        "source_id": "video-segment_605",
+        "detail": "delivery_1996 segment 2220-3100ms: 9724->8626 playbacks, 82 CTA clicks."
+      }
+    ],
+    "rationale": "Ad 208 is funded for live placement today because it satisfies the strict commuter-story requirement and outperforms ad 209 with a cost per outcome of $7.84 versus $10.55. Ad 209 is blocked due to violating the mandatory train rider introductory visual constraint specified in ad-limit_868. A follow-up A/B test is proposed to evaluate modifying ad 208's opening with multi-flavor pack shots to capture higher engagement while maintaining compliance."
+  }
+}

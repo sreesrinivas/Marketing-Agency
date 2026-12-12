@@ -1,0 +1,239 @@
+{
+  "case_id": "case_54",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-26",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_09"
+      },
+      "summary": "Loaded brief for campaign_09",
+      "source_ids": [
+        "campaign_09"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_54"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_336",
+        "scope_337"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-03-26"
+      },
+      "summary": "Retrieved 2 active ad limits at cutoff",
+      "source_ids": [
+        "ad-limit_715",
+        "ad-limit_713"
+      ]
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-03-26"
+      },
+      "summary": "Retrieved 3 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_825",
+        "delivery_826",
+        "delivery_827"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "max_confirmed_outcomes"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$10.0",
+      "source_ids": [
+        "scope_336"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 3096,
+      "output_tokens": 152,
+      "estimated_cost_usd": 0.000278,
+      "latency_ms": 72419.4
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_54",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_336"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 10.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_336"
+        },
+        "spend_usd": 1453.08,
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 108.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.63,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 90,
+          "denominator": 1180
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_336"
+        },
+        "spend_usd": 1453.08,
+        "qualifying_outcomes": 156,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 156.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 72,
+          "denominator": 972
+        }
+      },
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_337"
+        },
+        "spend_usd": 1453.08,
+        "qualifying_outcomes": 288,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 288.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.02,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 60,
+          "denominator": 855
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_54",
+        "detail": "Objective max_confirmed_outcomes (retained_eligible_fold8_switcher_order); budget $160; cutoff 2026-03-26; secondary eligible_fold8_return_rate <= 10.0%."
+      },
+      {
+        "source_id": "scope_336",
+        "detail": "Eligible placement in California (YouTube/youtube_in_feed, iOS). cap $160."
+      },
+      {
+        "source_id": "scope_337",
+        "detail": "Ineligible placement in Seoul (YouTube/youtube_in_feed, Android). no cap."
+      },
+      {
+        "source_id": "delivery_825",
+        "detail": "ad_41 ran in scope_336 on 2026-03-08; spend $1453.08, 120388 impressions, 3309 clicks."
+      },
+      {
+        "source_id": "delivery_826",
+        "detail": "ad_42 ran in scope_336 on 2026-03-08; spend $1453.08, 149825 impressions, 4276 clicks."
+      },
+      {
+        "source_id": "delivery_827",
+        "detail": "ad_41 ran in scope_337 on 2026-03-08; spend $1453.08, 114191 impressions, 2519 clicks."
+      },
+      {
+        "source_id": "outcome-report_1654",
+        "detail": "Qualifying outcome retained_eligible_fold8_switcher_order=108 for delivery_825 (reported 2026-03-18)."
+      },
+      {
+        "source_id": "outcome-report_1653",
+        "detail": "Qualifying outcome retained_eligible_fold8_switcher_order=156 for delivery_826 (reported 2026-03-16)."
+      },
+      {
+        "source_id": "outcome-report_1656",
+        "detail": "Qualifying outcome retained_eligible_fold8_switcher_order=288 for delivery_827 (reported 2026-03-16)."
+      },
+      {
+        "source_id": "secondary-report_895",
+        "detail": "eligible_fold8_return_rate was 72 of 972 over 7 days for delivery_826."
+      },
+      {
+        "source_id": "secondary-report_894",
+        "detail": "eligible_fold8_return_rate was 90 of 1180 over 7 days for delivery_825."
+      },
+      {
+        "source_id": "secondary-report_896",
+        "detail": "eligible_fold8_return_rate was 60 of 855 over 7 days for delivery_827."
+      },
+      {
+        "source_id": "ad-limit_715",
+        "detail": "ad_42 in scope_336: max_spend=$71.0, Signed indivisible booking for the next flight: $71 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement."
+      },
+      {
+        "source_id": "ad-limit_713",
+        "detail": "ad_41 in scope_336: max_spend=$150.0, Signed indivisible booking for the next flight: $150 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement."
+      }
+    ],
+    "rationale": "Ad 42 supports 15|quol_outcomes with a 7.41% return rate in scope_336, outperforming Ad 41's 11 outcomes for its $150 block. Both options satisfy the return ceiling limit of <=10.0%. Ad 42 is the optimal booking choice under the objective of max confirmed outcomes."
+  }
+}

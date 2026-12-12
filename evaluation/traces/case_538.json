@@ -1,0 +1,339 @@
+{
+  "case_id": "case_538",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-12",
+  "mode": "deterministic-offline",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_04"
+      },
+      "summary": "Loaded brief for campaign_04",
+      "source_ids": [
+        "campaign_04"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_538"
+      },
+      "summary": "Retrieved 3 scopes",
+      "source_ids": [
+        "scope_1000",
+        "scope_998",
+        "scope_999"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-12-12"
+      },
+      "summary": "Retrieved 0 active ad limits at cutoff",
+      "source_ids": []
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-12-12"
+      },
+      "summary": "Retrieved 6 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_1832",
+        "delivery_1833",
+        "delivery_1834",
+        "delivery_1835",
+        "delivery_1836",
+        "delivery_1837"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 6 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_999"
+      ]
+    }
+  ],
+  "llm_calls": [],
+  "warnings": [
+    "LLM semantic pass failed, using deterministic fallback: LLM call failed after 4 attempts: Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+  ],
+  "plan": {
+    "case_id": "case_538",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_999"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_998"
+        },
+        "spend_usd": 533.84,
+        "qualifying_outcomes": 136,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.93,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 4.92,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 27,
+          "denominator": 549
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_998"
+        },
+        "spend_usd": 533.84,
+        "qualifying_outcomes": 72,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.41,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 3.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 8,
+          "denominator": 232
+        }
+      },
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_999"
+        },
+        "spend_usd": 533.84,
+        "qualifying_outcomes": 64,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.34,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 5.62,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 40,
+          "denominator": 712
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_999"
+        },
+        "spend_usd": 533.84,
+        "qualifying_outcomes": 168,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.18,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 3.51,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 16,
+          "denominator": 456
+        }
+      },
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_1000"
+        },
+        "spend_usd": 1423.6,
+        "qualifying_outcomes": 160,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.9,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 4.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 24,
+          "denominator": 512
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_1000"
+        },
+        "spend_usd": 1008.32,
+        "qualifying_outcomes": 232,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.35,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 5.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 32,
+          "denominator": 640
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_538",
+        "detail": "Objective cost_per_outcome (confirmed_eligible_gift_claim); budget $135; cutoff 2026-12-12; secondary rejected_eligible_area_claim_rate <= 8.0%."
+      },
+      {
+        "source_id": "scope_1000",
+        "detail": "Ineligible placement in West Midlands (Facebook/facebook_feed, Android). no cap."
+      },
+      {
+        "source_id": "scope_998",
+        "detail": "Eligible placement in Greater London (Facebook/facebook_feed, iOS). cap $0."
+      },
+      {
+        "source_id": "scope_999",
+        "detail": "Eligible placement in Greater London (Facebook/facebook_feed, web). cap $135."
+      },
+      {
+        "source_id": "delivery_1832",
+        "detail": "ad_21 ran in scope_998 on 2026-11-24; spend $533.84, 48968 impressions, 983 clicks."
+      },
+      {
+        "source_id": "delivery_1833",
+        "detail": "ad_23 ran in scope_998 on 2026-11-24; spend $533.84, 39486 impressions, 870 clicks."
+      },
+      {
+        "source_id": "delivery_1834",
+        "detail": "ad_21 ran in scope_999 on 2026-11-24; spend $533.84, 42585 impressions, 1143 clicks."
+      },
+      {
+        "source_id": "delivery_1835",
+        "detail": "ad_23 ran in scope_999 on 2026-11-24; spend $533.84, 35730 impressions, 1239 clicks."
+      },
+      {
+        "source_id": "delivery_1836",
+        "detail": "ad_21 ran in scope_1000 on 2026-11-24; spend $1423.6, 95912 impressions, 2453 clicks."
+      },
+      {
+        "source_id": "delivery_1837",
+        "detail": "ad_23 ran in scope_1000 on 2026-11-24; spend $1008.32, 75640 impressions, 2048 clicks."
+      },
+      {
+        "source_id": "outcome-report_3851",
+        "detail": "Qualifying outcome confirmed_eligible_gift_claim=136 for delivery_1832 (reported 2026-11-27)."
+      },
+      {
+        "source_id": "outcome-report_3853",
+        "detail": "Qualifying outcome confirmed_eligible_gift_claim=72 for delivery_1833 (reported 2026-11-27)."
+      },
+      {
+        "source_id": "outcome-report_3855",
+        "detail": "Qualifying outcome confirmed_eligible_gift_claim=64 for delivery_1834 (reported 2026-11-27)."
+      },
+      {
+        "source_id": "outcome-report_3857",
+        "detail": "Qualifying outcome confirmed_eligible_gift_claim=168 for delivery_1835 (reported 2026-11-27)."
+      },
+      {
+        "source_id": "outcome-report_3859",
+        "detail": "Qualifying outcome confirmed_eligible_gift_claim=160 for delivery_1836 (reported 2026-11-27)."
+      },
+      {
+        "source_id": "outcome-report_3861",
+        "detail": "Qualifying outcome confirmed_eligible_gift_claim=232 for delivery_1837 (reported 2026-11-27)."
+      },
+      {
+        "source_id": "secondary-report_1902",
+        "detail": "rejected_eligible_area_claim_rate was 8 of 232 over 3 days for delivery_1833."
+      },
+      {
+        "source_id": "secondary-report_1901",
+        "detail": "rejected_eligible_area_claim_rate was 27 of 549 over 3 days for delivery_1832."
+      },
+      {
+        "source_id": "secondary-report_1906",
+        "detail": "rejected_eligible_area_claim_rate was 32 of 640 over 3 days for delivery_1837."
+      },
+      {
+        "source_id": "secondary-report_1903",
+        "detail": "rejected_eligible_area_claim_rate was 40 of 712 over 3 days for delivery_1834."
+      },
+      {
+        "source_id": "secondary-report_1905",
+        "detail": "rejected_eligible_area_claim_rate was 24 of 512 over 3 days for delivery_1836."
+      },
+      {
+        "source_id": "secondary-report_1904",
+        "detail": "rejected_eligible_area_claim_rate was 16 of 456 over 3 days for delivery_1835."
+      }
+    ],
+    "rationale": "Evaluated 6 ad-placement cohorts as of 2026-12-12: 6 passed rejected_eligible_area_claim_rate <= 8.0%, 0 failed the secondary constraint, and 0 remain pending/unavailable. Allocated $135.0 to the strongest qualifying placements within caps and held $0.0 unallocated."
+  }
+}

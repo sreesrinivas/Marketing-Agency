@@ -1,0 +1,239 @@
+{
+  "case_id": "case_245",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-15",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_07"
+      },
+      "summary": "Loaded brief for campaign_07",
+      "source_ids": [
+        "campaign_07"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_245"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_449",
+        "scope_450"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-05-15"
+      },
+      "summary": "Retrieved 2 active ad limits at cutoff",
+      "source_ids": [
+        "ad-limit_745",
+        "ad-limit_743"
+      ]
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-05-15"
+      },
+      "summary": "Retrieved 3 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_997",
+        "delivery_998",
+        "delivery_999"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "net_value"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_449"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 3668,
+      "output_tokens": 197,
+      "estimated_cost_usd": 0.000334,
+      "latency_ms": 12328.2
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_245",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_449"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_449"
+        },
+        "spend_usd": 661.25,
+        "qualifying_outcomes": 90,
+        "primary": {
+          "name": "net_value",
+          "value": 216.25,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 7.63,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 472
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_449"
+        },
+        "spend_usd": 661.25,
+        "qualifying_outcomes": 110,
+        "primary": {
+          "name": "net_value",
+          "value": 70.25,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 7.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 25,
+          "denominator": 345
+        }
+      },
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_450"
+        },
+        "spend_usd": 661.25,
+        "qualifying_outcomes": 165,
+        "primary": {
+          "name": "net_value",
+          "value": 947.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 7.09,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 36,
+          "denominator": 508
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_245",
+        "detail": "Objective net_value (retained_eligible_stack_case_order); budget $150; cutoff 2026-05-15; secondary eligible_case_return_rate <= 10.0%."
+      },
+      {
+        "source_id": "scope_449",
+        "detail": "Eligible placement in Mumbai (Facebook/facebook_feed, iOS). cap $150."
+      },
+      {
+        "source_id": "scope_450",
+        "detail": "Ineligible placement in Dubai (Facebook/facebook_feed, iOS). no cap."
+      },
+      {
+        "source_id": "delivery_997",
+        "detail": "ad_33 ran in scope_449 on 2025-11-07; spend $661.25, 92043 impressions, 2105 clicks."
+      },
+      {
+        "source_id": "delivery_998",
+        "detail": "ad_34 ran in scope_449 on 2025-11-07; spend $661.25, 85213 impressions, 2610 clicks."
+      },
+      {
+        "source_id": "delivery_999",
+        "detail": "ad_33 ran in scope_450 on 2025-11-07; spend $661.25, 65603 impressions, 2501 clicks."
+      },
+      {
+        "source_id": "outcome-report_2052",
+        "detail": "Qualifying outcome retained_eligible_stack_case_order=90 for delivery_997 (reported 2025-11-17)."
+      },
+      {
+        "source_id": "outcome-report_2051",
+        "detail": "Qualifying outcome retained_eligible_stack_case_order=110 for delivery_998 (reported 2025-11-14)."
+      },
+      {
+        "source_id": "outcome-report_2054",
+        "detail": "Qualifying outcome retained_eligible_stack_case_order=165 for delivery_999 (reported 2025-11-14)."
+      },
+      {
+        "source_id": "secondary-report_1067",
+        "detail": "eligible_case_return_rate was 25 of 345 over 7 days for delivery_998."
+      },
+      {
+        "source_id": "secondary-report_1068",
+        "detail": "eligible_case_return_rate was 36 of 508 over 7 days for delivery_999."
+      },
+      {
+        "source_id": "secondary-report_1066",
+        "detail": "eligible_case_return_rate was 36 of 472 over 7 days for delivery_997."
+      },
+      {
+        "source_id": "ad-limit_745",
+        "detail": "ad_34 in scope_449: max_spend=$150.0, Signed account finance terms for this full $150 booking. Contribution is $7.40 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only."
+      },
+      {
+        "source_id": "ad-limit_743",
+        "detail": "ad_33 in scope_449: max_spend=$150.0, Signed account finance terms for this full $150 booking. Contribution is $10.50 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only."
+      }
+    ],
+    "rationale": "DailyObjects allocates the $150 Mumbai budget to ad_33 in scope_449, as it satisfies the eligible case return rate limit of 7.63% <= 10.0% and yields positive net value under its signed finance terms. Ad_33 projects 20 qualifying outcomes based on historical performance, generating a net contribution of $195.00 after accounting for the $0.75 per-order incentive and $150 reservation price. Ad_34 is excluded because its net value contribution is lower, leaving $0.00 unallocated."
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "case_id": "case_514",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-24",
+  "mode": "deterministic-offline",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_20"
+      },
+      "summary": "Loaded brief for campaign_20",
+      "source_ids": [
+        "campaign_20"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_514"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_982",
+        "scope_983"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-09-24"
+      },
+      "summary": "Retrieved 2 active ad limits at cutoff",
+      "source_ids": [
+        "ad-limit_403",
+        "ad-limit_401"
+      ]
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-09-24"
+      },
+      "summary": "Retrieved 2 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_1812",
+        "delivery_1813"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 2 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$63.0",
+      "source_ids": [
+        "scope_983"
+      ]
+    }
+  ],
+  "llm_calls": [],
+  "warnings": [
+    "LLM semantic pass failed, using deterministic fallback: LLM call failed after 4 attempts: Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+  ],
+  "plan": {
+    "case_id": "case_514",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_983"
+        },
+        "allocation_usd": 62.0
+      }
+    ],
+    "unallocated_budget_usd": 63.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_982"
+        },
+        "spend_usd": 811.25,
+        "qualifying_outcomes": 198,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 66,
+          "denominator": 891
+        }
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_983"
+        },
+        "spend_usd": 811.25,
+        "qualifying_outcomes": 132,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.15,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.64,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 72,
+          "denominator": 942
+        }
+      }
+    ],
+    "creative_recommendations": [],
+    "comparisons": [],
+    "evidence_refs": [
+      {
+        "source_id": "case_514",
+        "detail": "Objective cost_per_outcome (retained_eligible_air_monarch_iv_order); budget $125; cutoff 2026-09-24; secondary eligible_air_monarch_iv_return_rate <= 10.0%."
+      },
+      {
+        "source_id": "scope_982",
+        "detail": "Eligible placement in California (Instagram/instagram_feed, iOS). no cap."
+      },
+      {
+        "source_id": "scope_983",
+        "detail": "Eligible placement in New York (Instagram/instagram_feed, Android). cap $80."
+      },
+      {
+        "source_id": "delivery_1812",
+        "detail": "ad_92 ran in scope_982 on 2025-10-18; spend $811.25, 71297 impressions, 4008 clicks."
+      },
+      {
+        "source_id": "delivery_1813",
+        "detail": "ad_93 ran in scope_983 on 2025-10-18; spend $811.25, 54308 impressions, 4082 clicks."
+      },
+      {
+        "source_id": "outcome-report_3807",
+        "detail": "Qualifying outcome retained_eligible_air_monarch_iv_order=198 for delivery_1812 (reported 2025-10-26)."
+      },
+      {
+        "source_id": "outcome-report_3809",
+        "detail": "Qualifying outcome retained_eligible_air_monarch_iv_order=132 for delivery_1813 (reported 2025-10-26)."
+      },
+      {
+        "source_id": "secondary-report_1881",
+        "detail": "eligible_air_monarch_iv_return_rate was 66 of 891 over 7 days for delivery_1812."
+      },
+      {
+        "source_id": "secondary-report_1882",
+        "detail": "eligible_air_monarch_iv_return_rate was 72 of 942 over 7 days for delivery_1813."
+      },
+      {
+        "source_id": "ad-limit_403",
+        "detail": "ad_93 in scope_983: max_spend=$62.0, Approved local backup capacity."
+      },
+      {
+        "source_id": "ad-limit_401",
+        "detail": "ad_92 in scope_982: max_spend=$0.0, Updated operations approval for approved colorway and sizes available to ship. Availability is local and cannot be transferred."
+      }
+    ],
+    "rationale": "Evaluated 2 ad-placement cohorts as of 2026-09-24: 2 passed eligible_air_monarch_iv_return_rate <= 10.0%, 0 failed the secondary constraint, and 0 remain pending/unavailable. Allocated $62.0 to the strongest qualifying placements within caps and held $63.0 unallocated."
+  }
+}

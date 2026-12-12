@@ -1,0 +1,283 @@
+{
+  "case_id": "case_244",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-21",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_05"
+      },
+      "summary": "Loaded brief for campaign_05",
+      "source_ids": [
+        "campaign_05"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_244"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_146",
+        "scope_147"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-02-21"
+      },
+      "summary": "Retrieved 0 active ad limits at cutoff",
+      "source_ids": []
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-02-21"
+      },
+      "summary": "Retrieved 3 deliveries, 2 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_552",
+        "delivery_553",
+        "delivery_554"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_150",
+          "ad_24",
+          "ad_25"
+        ]
+      },
+      "summary": "Inspected 3 local image/video creatives",
+      "source_ids": [
+        "ad_150",
+        "ad_24",
+        "ad_25"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 1
+      },
+      "summary": "Validated 1 allocations, unallocated=$0.0",
+      "source_ids": [
+        "scope_146"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 4171,
+      "output_tokens": 587,
+      "estimated_cost_usd": 0.000489,
+      "latency_ms": 13182.7
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_244",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_150",
+        "scope": {
+          "scope_id": "scope_146"
+        },
+        "allocation_usd": 140.0
+      }
+    ],
+    "unallocated_budget_usd": 0.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_146"
+        },
+        "spend_usd": 484.32,
+        "qualifying_outcomes": 72,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.73,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 7.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 28,
+          "denominator": 376
+        }
+      },
+      {
+        "ad_variant_id": "ad_150",
+        "scope": {
+          "scope_id": "scope_146"
+        },
+        "spend_usd": 484.32,
+        "qualifying_outcomes": 156,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 6.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 40,
+          "denominator": 585
+        }
+      },
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_147"
+        },
+        "spend_usd": 411.6,
+        "qualifying_outcomes": 186,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.21,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 7.29,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 42,
+          "denominator": 576
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_150",
+        "element": "ad copy opening line and call-to-action button",
+        "proposed_change": "Prepend the opening line 'Find out who owns each API before your next platform review.' and change the CTA button from 'Download' to 'Learn More'.",
+        "reference": "ab-test_244",
+        "reason": "The A/B test demonstrated that adding the opening copy hook and changing the CTA to 'Learn More' improved unique intended guide downloads from 72 (ad_24) to 156 (ad_150) under identical spend and audience conditions.",
+        "source_id": "ab-test_244"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_244",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Opening line added to ad copy ('Find out who owns each API before your next platform review.')",
+          "CTA button text changed from 'Download' to 'Learn More'"
+        ],
+        "held_fixed": [
+          "Audience eligibility ('Platform engineering leads reviewing API ownership')",
+          "Platform and placement (LinkedIn feed)",
+          "Delivery dates and total arm spend",
+          "Media asset and original body copy"
+        ],
+        "finding": "Arm B (ad_150) achieved 156 qualifying outcomes at a cost per outcome of $3.10 and a failed guide delivery rate of 6.84%, outperforming Arm A (ad_24, ad_variant_id ad_24) which yielded 72 outcomes at a cost per outcome of $6.73 and a failed guide delivery rate of 7.45%.",
+        "decision_rule": null,
+        "estimated_cost_usd": null,
+        "available_for_test_usd": null,
+        "fits_budget": null,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_244",
+        "detail": "Objective cost_per_outcome (unique_confirmed_intended_guide_download); budget $140; cutoff 2026-02-21; secondary failed_guide_delivery_rate <= 8.0%."
+      },
+      {
+        "source_id": "scope_146",
+        "detail": "Eligible placement in United States (LinkedIn/linkedin_feed, iOS). cap $140."
+      },
+      {
+        "source_id": "scope_147",
+        "detail": "Ineligible placement in Canada (LinkedIn/linkedin_feed, Android). no cap."
+      },
+      {
+        "source_id": "delivery_552",
+        "detail": "ad_24 ran in scope_146 on 2026-01-16; spend $484.32, 35401 impressions, 1233 clicks."
+      },
+      {
+        "source_id": "delivery_553",
+        "detail": "ad_150 ran in scope_146 on 2026-01-16; spend $484.32, 35401 impressions, 1560 clicks."
+      },
+      {
+        "source_id": "delivery_554",
+        "detail": "ad_25 ran in scope_147 on 2026-01-16; spend $411.6, 35123 impressions, 2372 clicks."
+      },
+      {
+        "source_id": "outcome-report_1160",
+        "detail": "Qualifying outcome unique_confirmed_intended_guide_download=72 for delivery_552 (reported 2026-01-19)."
+      },
+      {
+        "source_id": "outcome-report_1162",
+        "detail": "Qualifying outcome unique_confirmed_intended_guide_download=156 for delivery_553 (reported 2026-01-19)."
+      },
+      {
+        "source_id": "outcome-report_1164",
+        "detail": "Qualifying outcome unique_confirmed_intended_guide_download=186 for delivery_554 (reported 2026-01-19)."
+      },
+      {
+        "source_id": "secondary-report_642",
+        "detail": "failed_guide_delivery_rate was 28 of 376 over 3 days for delivery_552."
+      },
+      {
+        "source_id": "secondary-report_643",
+        "detail": "failed_guide_delivery_rate was 40 of 585 over 3 days for delivery_553."
+      },
+      {
+        "source_id": "secondary-report_644",
+        "detail": "failed_guide_delivery_rate was 42 of 576 over 3 days for delivery_554."
+      },
+      {
+        "source_id": "ab-test_244",
+        "detail": "Completed A/B comparison reported 2026-01-25: This is the Postman control in United States. The caption opens with “Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API…” The button reads “Download”. Arm B contains the change. Added an opening line to the existing ad copy. The CTA changed from “Download” to “Learn More”."
+      }
+    ],
+    "rationale": "The deterministic baseline allocation funds ad_150 with the entire $140.00 budget on scope_146, as it successfully achieved 156 confirmed downloads at a superior cost per outcome of $3.10 while maintaining a failed guide delivery rate of 6.84% (well below the 8.0% limit). No ad variants are blocked since all active allocations satisfy visual and policy constraints. Evidence from completed A/B test ab-test_244 directly supports repeating the winning creative edit across eligible US placements."
+  }
+}

@@ -1,0 +1,268 @@
+{
+  "case_id": "case_426",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-09",
+  "mode": "deterministic-offline",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_04"
+      },
+      "summary": "Loaded brief for campaign_04",
+      "source_ids": [
+        "campaign_04"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_426"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_297",
+        "scope_298"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-12-09"
+      },
+      "summary": "Retrieved 1 active ad limits at cutoff",
+      "source_ids": [
+        "ad-limit_25"
+      ]
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-12-09"
+      },
+      "summary": "Retrieved 3 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_765",
+        "delivery_766",
+        "delivery_767"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 2
+      },
+      "summary": "Validated 2 allocations, unallocated=$46.0",
+      "source_ids": [
+        "scope_297",
+        "scope_298"
+      ]
+    }
+  ],
+  "llm_calls": [],
+  "warnings": [
+    "LLM semantic pass failed, using deterministic fallback: LLM call failed after 4 attempts: Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+  ],
+  "plan": {
+    "case_id": "case_426",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_297"
+        },
+        "allocation_usd": 58.0
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_298"
+        },
+        "allocation_usd": 77.0
+      }
+    ],
+    "unallocated_budget_usd": 46.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_297"
+        },
+        "spend_usd": 112.0,
+        "qualifying_outcomes": 24,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.67,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 3,
+          "denominator": 51
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_298"
+        },
+        "spend_usd": 112.0,
+        "qualifying_outcomes": 18,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.22,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 3,
+          "denominator": 48
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_297"
+        },
+        "spend_usd": 112.0,
+        "qualifying_outcomes": 31,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.61,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 10.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": false,
+          "numerator": 6,
+          "denominator": 59
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_21",
+        "element": "primary copy",
+        "proposed_change": "Test a clearer qualifying-action instruction in the opening copy while holding audience, placement, and CTA fixed.",
+        "reference": null,
+        "reason": "Isolates copy clarity impact on qualifying outcomes without confounding placement changes.",
+        "source_id": "ad_21"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Control (current rollout creative)",
+          "Treatment (proposed single-element edit)"
+        ],
+        "varied": [
+          "Single isolated creative element"
+        ],
+        "held_fixed": [
+          "Eligible audience",
+          "Placement",
+          "Offer",
+          "CTA",
+          "Arm spend"
+        ],
+        "finding": null,
+        "decision_rule": "Switch only if cost_per_outcome improves and rejected_eligible_area_claim_rate stays <= 8.0% after both arms settle.",
+        "estimated_cost_usd": 46.0,
+        "available_for_test_usd": 46.0,
+        "fits_budget": true,
+        "fits_deadline": null
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_426",
+        "detail": "Objective cost_per_outcome (confirmed_eligible_gift_claim); budget $181; cutoff 2026-12-09; secondary rejected_eligible_area_claim_rate <= 8.0%."
+      },
+      {
+        "source_id": "scope_297",
+        "detail": "Eligible placement in Greater London (Facebook/facebook_feed, iOS). cap $76."
+      },
+      {
+        "source_id": "scope_298",
+        "detail": "Eligible placement in West Midlands (Facebook/facebook_feed, Android). cap $77."
+      },
+      {
+        "source_id": "delivery_765",
+        "detail": "ad_21 ran in scope_297 on 2026-11-28; spend $112.0, 6010 impressions, 186 clicks."
+      },
+      {
+        "source_id": "delivery_766",
+        "detail": "ad_23 ran in scope_298 on 2026-11-28; spend $112.0, 6420 impressions, 225 clicks."
+      },
+      {
+        "source_id": "delivery_767",
+        "detail": "ad_23 ran in scope_297 on 2026-11-28; spend $112.0, 6830 impressions, 264 clicks."
+      },
+      {
+        "source_id": "outcome-report_1529",
+        "detail": "Qualifying outcome confirmed_eligible_gift_claim=24 for delivery_765 (reported 2026-12-01)."
+      },
+      {
+        "source_id": "outcome-report_1531",
+        "detail": "Qualifying outcome confirmed_eligible_gift_claim=18 for delivery_766 (reported 2026-12-01)."
+      },
+      {
+        "source_id": "outcome-report_1533",
+        "detail": "Qualifying outcome confirmed_eligible_gift_claim=31 for delivery_767 (reported 2026-12-01)."
+      },
+      {
+        "source_id": "secondary-report_834",
+        "detail": "rejected_eligible_area_claim_rate was 3 of 51 over 3 days for delivery_765."
+      },
+      {
+        "source_id": "secondary-report_835",
+        "detail": "rejected_eligible_area_claim_rate was 3 of 48 over 3 days for delivery_766."
+      },
+      {
+        "source_id": "secondary-report_836",
+        "detail": "rejected_eligible_area_claim_rate was 6 of 59 over 3 days for delivery_767."
+      },
+      {
+        "source_id": "ad-limit_25",
+        "detail": "ad_21 in scope_297: max_spend=$58.0, Signed placement clearance for the current rollout. London talent clearance for the new overlay begins 2026-12-11. The existing booth cut remains approved for rollout. Media is $23 per arm with no setup charge. The slot takes 19 unique eligible people per arm, with 24 available per arm and room to assign 21 per arm each day. Allow two days after delivery for the claims review. Compute the result date by adding full delivery days and then full review days to the start date. The start date is day zero."
+      }
+    ],
+    "rationale": "Evaluated 3 ad-placement cohorts as of 2026-12-09: 2 passed rejected_eligible_area_claim_rate <= 8.0%, 1 failed the secondary constraint, and 0 remain pending/unavailable. Allocated $135.0 to the strongest qualifying placements within caps and held $46.0 unallocated."
+  }
+}

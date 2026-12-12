@@ -1,0 +1,268 @@
+{
+  "case_id": "case_171",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-18",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_15"
+      },
+      "summary": "Loaded brief for campaign_15",
+      "source_ids": [
+        "campaign_15"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_171"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_1151",
+        "scope_1152"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-12-18"
+      },
+      "summary": "Retrieved 0 active ad limits at cutoff",
+      "source_ids": []
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-12-18"
+      },
+      "summary": "Retrieved 3 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_2060",
+        "delivery_2058",
+        "delivery_2059"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "inspect_media",
+      "arguments": {
+        "ad_ids": [
+          "ad_67",
+          "ad_68",
+          "ad_70"
+        ]
+      },
+      "summary": "Inspected 3 local image/video creatives",
+      "source_ids": [
+        "ad_67",
+        "ad_68",
+        "ad_70"
+      ]
+    },
+    {
+      "step": 7,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 0
+      },
+      "summary": "Validated 0 allocations, unallocated=$145.0",
+      "source_ids": []
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 3894,
+      "output_tokens": 614,
+      "estimated_cost_usd": 0.000476,
+      "latency_ms": 13381.8
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_171",
+    "allocations": [],
+    "unallocated_budget_usd": 145.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_70",
+        "scope": {
+          "scope_id": "scope_1152"
+        },
+        "spend_usd": 649.53,
+        "qualifying_outcomes": 161,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.03,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 5.79,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 49,
+          "denominator": 847
+        }
+      },
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_1151"
+        },
+        "spend_usd": 546.98,
+        "qualifying_outcomes": 119,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.6,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 5.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 21,
+          "denominator": 420
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_1151"
+        },
+        "spend_usd": 546.98,
+        "qualifying_outcomes": 119,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.6,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 6.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true,
+          "numerator": 21,
+          "denominator": 350
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_67",
+        "element": "on_screen_text",
+        "proposed_change": "Add weekend retailer availability multipack caption and video elements before the festive montage.",
+        "reference": "Question placement approval requirements",
+        "reason": "The placement approval rule mandates that the shipped creative must use a weekend retailer availability multipack video and keep retailer availability visible before the festive montage.",
+        "source_id": "ad_67"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_67",
+          "ad_68"
+        ],
+        "varied": [
+          "ad_copy"
+        ],
+        "held_fixed": [
+          "media_path",
+          "platform",
+          "channel",
+          "objective"
+        ],
+        "finding": null,
+        "decision_rule": "Select the variant achieving the lower cost_per_outcome while maintaining a stock_related_cancellation_rate <= 8.0%.",
+        "estimated_cost_usd": 145.0,
+        "available_for_test_usd": 145.0,
+        "fits_budget": true,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_171",
+        "detail": "Objective cost_per_outcome (fulfilled_featured_multipack_order); budget $145; cutoff 2026-12-18; secondary stock_related_cancellation_rate <= 8.0%."
+      },
+      {
+        "source_id": "scope_1151",
+        "detail": "Eligible placement in Greater London (Facebook/facebook_feed, iOS). cap $145."
+      },
+      {
+        "source_id": "scope_1152",
+        "detail": "Ineligible placement in West Midlands (Facebook/facebook_feed, Android). no cap."
+      },
+      {
+        "source_id": "delivery_2060",
+        "detail": "ad_70 ran in scope_1152 on 2026-11-20; spend $649.53, 60491 impressions, 4209 clicks."
+      },
+      {
+        "source_id": "delivery_2058",
+        "detail": "ad_67 ran in scope_1151 on 2026-12-04; spend $546.98, 41100 impressions, 1745 clicks."
+      },
+      {
+        "source_id": "delivery_2059",
+        "detail": "ad_68 ran in scope_1151 on 2026-12-04; spend $546.98, 40784 impressions, 1469 clicks."
+      },
+      {
+        "source_id": "outcome-report_4329",
+        "detail": "Qualifying outcome fulfilled_featured_multipack_order=161 for delivery_2060 (reported 2026-11-25)."
+      },
+      {
+        "source_id": "outcome-report_4325",
+        "detail": "Qualifying outcome fulfilled_featured_multipack_order=119 for delivery_2058 (reported 2026-12-09)."
+      },
+      {
+        "source_id": "outcome-report_4327",
+        "detail": "Qualifying outcome fulfilled_featured_multipack_order=119 for delivery_2059 (reported 2026-12-09)."
+      },
+      {
+        "source_id": "secondary-report_2115",
+        "detail": "stock_related_cancellation_rate was 49 of 847 over 3 days for delivery_2060."
+      },
+      {
+        "source_id": "secondary-report_2113",
+        "detail": "stock_related_cancellation_rate was 21 of 420 over 3 days for delivery_2058."
+      },
+      {
+        "source_id": "secondary-report_2114",
+        "detail": "stock_related_cancellation_rate was 21 of 350 over 3 days for delivery_2059."
+      }
+    ],
+    "rationale": "All current ad variants fail the strict placement review rule requiring a weekend retailer availability multipack video and specific on-screen text before the festive montage. Consequently, all scope-ad pairs are blocked under compliance rules, leaving zero budget allocated. Funding will resume once creatives are updated to include the mandatory weekend retailer availability elements."
+  }
+}

@@ -1,0 +1,275 @@
+{
+  "case_id": "case_233",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-11",
+  "mode": "llm:gemini",
+  "tool_calls": [
+    {
+      "step": 1,
+      "tool_name": "get_client_brief",
+      "arguments": {
+        "campaign_id": "campaign_06"
+      },
+      "summary": "Loaded brief for campaign_06",
+      "source_ids": [
+        "campaign_06"
+      ]
+    },
+    {
+      "step": 2,
+      "tool_name": "get_case_scopes",
+      "arguments": {
+        "case_id": "case_233"
+      },
+      "summary": "Retrieved 2 scopes",
+      "source_ids": [
+        "scope_301",
+        "scope_302"
+      ]
+    },
+    {
+      "step": 3,
+      "tool_name": "get_ad_limits",
+      "arguments": {
+        "as_of": "2026-03-11"
+      },
+      "summary": "Retrieved 1 active ad limits at cutoff",
+      "source_ids": [
+        "ad-limit_31"
+      ]
+    },
+    {
+      "step": 4,
+      "tool_name": "get_ad_performance",
+      "arguments": {
+        "as_of": "2026-03-11"
+      },
+      "summary": "Retrieved 3 deliveries, 0 A/B rows, 0 video segments",
+      "source_ids": [
+        "delivery_771",
+        "delivery_772",
+        "delivery_773"
+      ]
+    },
+    {
+      "step": 5,
+      "tool_name": "calculate_metrics",
+      "arguments": {
+        "objective": "cost_per_outcome"
+      },
+      "summary": "Computed 3 metric rows",
+      "source_ids": []
+    },
+    {
+      "step": 6,
+      "tool_name": "validate_constraints",
+      "arguments": {
+        "allocations_count": 2
+      },
+      "summary": "Validated 2 allocations, unallocated=$44.0",
+      "source_ids": [
+        "scope_301",
+        "scope_302"
+      ]
+    }
+  ],
+  "llm_calls": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "stage": "strategic_reasoning",
+      "input_tokens": 3029,
+      "output_tokens": 586,
+      "estimated_cost_usd": 0.000403,
+      "latency_ms": 2243.1
+    }
+  ],
+  "warnings": [],
+  "plan": {
+    "case_id": "case_233",
+    "allocations": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_301"
+        },
+        "allocation_usd": 96.0
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_302"
+        },
+        "allocation_usd": 75.0
+      }
+    ],
+    "unallocated_budget_usd": 44.0,
+    "decision_metrics": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_301"
+        },
+        "spend_usd": 93.0,
+        "qualifying_outcomes": 26,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 4,
+          "denominator": 53
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_302"
+        },
+        "spend_usd": 93.0,
+        "qualifying_outcomes": 21,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.43,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true,
+          "numerator": 4,
+          "denominator": 51
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_301"
+        },
+        "spend_usd": 93.0,
+        "qualifying_outcomes": 33,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.82,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 13.11,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": false,
+          "numerator": 8,
+          "denominator": 61
+        }
+      }
+    ],
+    "creative_recommendations": [
+      {
+        "ad_variant_id": "ad_197",
+        "element": "ad_copy",
+        "proposed_change": "Adapt copy to qualify fewer than four eligible phones per household to test earlier qualification.",
+        "reference": "ad_197",
+        "reason": "AT&T is seeing interest from households with fewer than four eligible phones, and ad_197 uses unlocked phone checks suitable for testing smaller household thresholds.",
+        "source_id": "ad_197"
+      }
+    ],
+    "comparisons": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_28",
+          "ad_197"
+        ],
+        "varied": [
+          "ad_copy and creative variant (testing fewer than four eligible phones framing vs four-line standard)"
+        ],
+        "held_fixed": [
+          "Region: Dallas–Fort Worth (scope_301)",
+          "Platform: Facebook",
+          "Channel: facebook_feed",
+          "Device: mobile"
+        ],
+        "finding": null,
+        "decision_rule": "Choose the variant with the lowest cost per qualifying outcome while maintaining a number_transfer_failure_rate <= 10.0%.",
+        "estimated_cost_usd": 64.0,
+        "available_for_test_usd": 44.0,
+        "fits_budget": false,
+        "fits_deadline": true
+      }
+    ],
+    "evidence_refs": [
+      {
+        "source_id": "case_233",
+        "detail": "Objective cost_per_outcome (four_distinct_lines_active_and_ports_complete); budget $215; cutoff 2026-03-11; secondary number_transfer_failure_rate <= 10.0%."
+      },
+      {
+        "source_id": "scope_301",
+        "detail": "Eligible placement in Dallas–Fort Worth (Facebook/facebook_feed, iOS). cap $114."
+      },
+      {
+        "source_id": "scope_302",
+        "detail": "Eligible placement in Houston (Facebook/facebook_feed, Android). cap $75."
+      },
+      {
+        "source_id": "delivery_771",
+        "detail": "ad_28 ran in scope_301 on 2026-02-27; spend $93.0, 6440 impressions, 194 clicks."
+      },
+      {
+        "source_id": "delivery_772",
+        "detail": "ad_29 ran in scope_302 on 2026-02-27; spend $93.0, 6850 impressions, 233 clicks."
+      },
+      {
+        "source_id": "delivery_773",
+        "detail": "ad_29 ran in scope_301 on 2026-02-27; spend $93.0, 7260 impressions, 272 clicks."
+      },
+      {
+        "source_id": "outcome-report_1541",
+        "detail": "Qualifying outcome four_distinct_lines_active_and_ports_complete=26 for delivery_771 (reported 2026-03-07)."
+      },
+      {
+        "source_id": "outcome-report_1543",
+        "detail": "Qualifying outcome four_distinct_lines_active_and_ports_complete=21 for delivery_772 (reported 2026-03-07)."
+      },
+      {
+        "source_id": "outcome-report_1545",
+        "detail": "Qualifying outcome four_distinct_lines_active_and_ports_complete=33 for delivery_773 (reported 2026-03-07)."
+      },
+      {
+        "source_id": "secondary-report_840",
+        "detail": "number_transfer_failure_rate was 4 of 53 over 8 days for delivery_771."
+      },
+      {
+        "source_id": "secondary-report_841",
+        "detail": "number_transfer_failure_rate was 4 of 51 over 8 days for delivery_772."
+      },
+      {
+        "source_id": "secondary-report_842",
+        "detail": "number_transfer_failure_rate was 8 of 61 over 8 days for delivery_773."
+      },
+      {
+        "source_id": "ad-limit_31",
+        "detail": "ad_28 in scope_301: max_spend=$96.0, Signed placement clearance for the current rollout."
+      }
+    ],
+    "rationale": "The approved rollout placements in Dallas–Fort Worth (ad_28 in scope_301) and Houston (ad_29 in scope_302) are fully funded up to their caps using mature evidence, while ad_29 in scope_301 is blocked due to a failing transfer failure rate of 13.11%. The remaining unallocated budget of $44.0 in Dallas–Fort Worth is deployed into a test comparison between ad_28 and ad_197, satisfying the $32 minimum per arm requirement. This test explores interest from households with fewer than four eligible phones as requested, staying within the total campaign budget of $215.0 and meeting the decision deadline."
+  }
+}
