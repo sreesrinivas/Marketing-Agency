@@ -152,3 +152,26 @@ def test_review_edge_cases_regression() -> None:
     meta33 = inspector.extract_technical_metadata(ad33["media_path"])
     assert meta33["media_type"] == "carousel" and meta33["exists"] is True
 
+
+def test_submission_packagers_redaction_and_scored_ids() -> None:
+    from scripts.package_submission import _load_scored_case_ids
+    from scripts.package_transcript import _sanitize_line
+
+    scored = _load_scored_case_ids()
+    assert len(scored) == 500
+
+    dummy_gemini_key = "AQ" + ".DummyTestTokenValue1234"
+    raw_sample = (
+        f'{{"msg": "Hello Alice, key {dummy_gemini_key} '
+        'path C:/Users/DemoUser/.gemini/config.json '
+        'email demo@gmail.com \\"SELLER_PASSWORD\\": \\"SecretVal\\" "}'
+    )
+    cleaned = _sanitize_line(raw_sample)
+    assert dummy_gemini_key not in cleaned
+    assert "DemoUser" not in cleaned
+    assert "demo@gmail.com" not in cleaned
+    assert "SecretVal" not in cleaned
+    assert "[REDACTED_GEMINI_API_KEY]" in cleaned
+    assert "%USERPROFILE%" in cleaned
+
+
